@@ -8,3 +8,8 @@ cd_work/plots/
 cd_work/experiment_payload.json
 data/bench_shards/
 .scratch/
+cd_work/baseline_outputs.json
+cd_work/validation_report.html
+cd_work/dipper_opt_*
+data/raw_cache/
+data/harvest_cache/
