@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nihan-dipper-lab"
+version = "0.1.0"
+description = "Project Eclipse-Ice: Multi-Archive Gaia DR4 x ZTF/ASAS-SN/NEOWISE x SPHEREx DR1 Dusty-Disk & Cold-Ice Dipper Discovery Engine"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "astropy>=6.0",
+    "scikit-learn>=1.3",
+    "matplotlib>=3.8",
+    "pyarrow>=14.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

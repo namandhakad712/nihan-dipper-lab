@@ -1,0 +1,38 @@
+{
+  "n_total": 187,
+  "n_opt": 112,
+  "n_holdout": 75,
+  "n_pos_total": 81,
+  "n_neg_total": 106,
+  "n_pos_opt": 48,
+  "n_neg_opt": 64,
+  "n_pos_holdout": 33,
+  "n_neg_holdout": 42,
+  "role_counts_by_split": {
+    "holdout": {
+      "impostor_agn": 3,
+      "impostor_eb": 10,
+      "impostor_flare": 5,
+      "impostor_lpv": 3,
+      "impostor_quiet": 6,
+      "impostor_rot": 7,
+      "impostor_spurious": 8,
+      "injected_dipper": 25,
+      "real_dipper": 8
+    },
+    "opt": {
+      "impostor_agn": 6,
+      "impostor_eb": 14,
+      "impostor_flare": 8,
+      "impostor_lpv": 5,
+      "impostor_quiet": 10,
+      "impostor_rot": 10,
+      "impostor_spurious": 11,
+      "injected_dipper": 37,
+      "real_dipper": 11
+    }
+  },
+  "n_sed_rows_total": 2290,
+  "n_lc_arrays_total": 1497,
+  "anchor_420785642573832576_split": "opt"
+}

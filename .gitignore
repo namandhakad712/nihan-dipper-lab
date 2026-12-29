@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.DS_Store
+cd_work/_combined_notebook.py
+cd_work/plots/
+cd_work/experiment_payload.json
+data/bench_shards/
+.scratch/
