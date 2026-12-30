@@ -10,7 +10,9 @@ import pytest
 
 from nihan_dipper_lab.physics_dipper import (
     analyze_spherex_dust_ice_pah,
+    audit_long_period_recurrence,
     audit_periodicity_alias_free,
+    ccm89_a_lambda_over_av,
     compute_chromatic_reddening_slope,
     compute_periodicity_metrics,
     is_sidereal_alias,
@@ -86,6 +88,24 @@ def test_alias_free_bls_distinguishes_aperiodic_dipper_from_eb() -> None:
     assert res_eb["transit_consistency"] >= 0.60
 
 
+def test_long_period_recurrence_detects_1040d_cycle() -> None:
+    rng = np.random.default_rng(104)
+    mjd = np.sort(rng.uniform(57000.0, 61000.0, 650))
+    dm = rng.normal(0.0, 0.02, len(mjd))
+    for t_c in (57780.0, 58820.0, 59860.0, 60900.0):
+        dm += 0.9 * np.exp(-0.5 * ((mjd - t_c) / 28.0) ** 2)
+    lp = audit_long_period_recurrence(mjd, dm, p_min_d=180.0, p_max_d=2500.0)
+    assert lp["lp_n_episodes"] == 4
+    assert lp["lp_is_recurring_long_period"] is True
+    assert 990.0 <= lp["lp_linear_ephemeris_p_d"] <= 1090.0
+    assert lp["lp_rayleigh_r"] >= 0.90
+
+    # Single isolated eclipse must NOT trigger recurring long-period flag
+    dm_one = rng.normal(0.0, 0.02, len(mjd)) + 1.1 * np.exp(-0.5 * ((mjd - 59200.0) / 30.0) ** 2)
+    lp_one = audit_long_period_recurrence(mjd, dm_one, p_min_d=180.0, p_max_d=2500.0)
+    assert lp_one["lp_is_recurring_long_period"] is False
+
+
 def test_chromatic_reddening_slope_recovery() -> None:
     rng = np.random.default_rng(23)
     mjd = np.sort(rng.uniform(58300.0, 60100.0, 180))
@@ -115,6 +135,41 @@ def test_spherex_dust_and_water_ice_detection() -> None:
     assert res1["delta_bic_dust"] > 20.0
     assert res1["tau_305"] > 0.30
     assert res1["z_305"] > 3.0
+
+
+def test_spherex_ccm89_extinction_prevents_false_dust_and_recovers_av() -> None:
+    # Check CCM89 normalization at V (0.55 um) and IR bands
+    kv = float(ccm89_a_lambda_over_av(np.array([0.55]))[0])
+    kj = float(ccm89_a_lambda_over_av(np.array([1.235]))[0])
+    kw1 = float(ccm89_a_lambda_over_av(np.array([3.353]))[0])
+    assert abs(kv - 1.0) < 0.02
+    assert 0.25 <= kj <= 0.32
+    assert 0.04 <= kw1 <= 0.08
+
+    lam = np.concatenate([np.array([0.504, 0.622, 0.762, 1.235, 1.662, 2.159, 3.353, 4.603]), np.linspace(0.80, 4.90, 40)])
+    k_lam = ccm89_a_lambda_over_av(lam)
+
+    # 1. Pure 6700 K F-star with heavy A_V = 3.0 mag foreground extinction (ZERO warm dust)
+    f_reddened = 15.0 * planck_nu_shape(lam, 6700.0) * (10.0 ** (-0.4 * 3.0 * k_lam))
+    res_pure = analyze_spherex_dust_ice_pah(
+        lam, f_reddened, 0.03 * f_reddened, teff_init_k=6700.0, av_max=5.0, teff_prior_k=6700.0, teff_prior_sigma_k=300.0
+    )
+    assert res_pure["delta_bic_dust"] < 5.0
+    assert 2.6 <= res_pure["av_fit_h0"] <= 3.4
+    assert 6200.0 <= res_pure["teff_h0_k"] <= 7200.0
+
+    # 2. Same reddened 6700 K star (A_V = 2.5 mag) PLUS genuine 900 K warm dust disk
+    f_star_i = 15.0 * planck_nu_shape(lam, 6700.0)
+    f_dust_i = 2.2 * f_star_i[np.argmin(np.abs(lam - 3.5))] * (
+        planck_nu_shape(lam, 900.0) / planck_nu_shape(np.array([3.5]), 900.0)[0]
+    )
+    f_disk = (f_star_i + f_dust_i) * (10.0 ** (-0.4 * 2.5 * k_lam))
+    res_disk = analyze_spherex_dust_ice_pah(
+        lam, f_disk, 0.03 * f_disk, teff_init_k=6700.0, av_max=5.0, teff_prior_k=6700.0, teff_prior_sigma_k=300.0
+    )
+    assert res_disk["delta_bic_dust"] > 20.0
+    assert 2.0 <= res_disk["av_fit_h1"] <= 3.0
+    assert 700.0 <= res_disk["t_dust_k"] <= 1150.0
 
 
 def test_scoring_metric_exact_and_penalizes_fp() -> None:

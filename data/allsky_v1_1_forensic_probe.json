@@ -1,0 +1,884 @@
+{
+  "targets": {
+    "2536139400439072384": {
+      "ra": 15.843757,
+      "dec": -0.592805,
+      "tier": "GOLD_NOVEL",
+      "teff_gaia_k": 3334.3
+    },
+    "2061363785601201280": {
+      "ra": 304.57503,
+      "dec": 39.186203,
+      "tier": "GOLD_NOVEL",
+      "teff_gaia_k": 6722.3
+    },
+    "3340997133336271232": {
+      "ra": 83.026716,
+      "dec": 12.48947,
+      "tier": "GOLD_NOVEL",
+      "teff_gaia_k": 5538.6
+    },
+    "446000815749652608": {
+      "ra": 49.491838,
+      "dec": 52.23691,
+      "tier": "GOLD_VSX_REFUTATION",
+      "teff_gaia_k": 7237.9
+    },
+    "2058938331676835328": {
+      "ra": 302.526404,
+      "dec": 35.603432,
+      "tier": "GOLD_VSX_REFUTATION",
+      "teff_gaia_k": 5121.1
+    },
+    "1836886632662855680": {
+      "ra": 302.597483,
+      "dec": 28.370356,
+      "tier": "GOLD_VSX_REFUTATION",
+      "teff_gaia_k": 6911.4
+    },
+    "2067758820083073280": {
+      "ra": 308.330405,
+      "dec": 40.964199,
+      "tier": "REFERENCE_YSO",
+      "teff_gaia_k": 4544.7
+    },
+    "2061031389476860928": {
+      "ra": 304.786535,
+      "dec": 37.625087,
+      "tier": "REFERENCE_YSO",
+      "teff_gaia_k": 8042.1
+    },
+    "3019964958073539840": {
+      "ra": 92.045255,
+      "dec": -6.330429,
+      "tier": "WATCHLIST_SILVER",
+      "teff_gaia_k": 5312.8
+    }
+  },
+  "gaia_dr4_params": {
+    "_gaia_source_error": "HTTP Error 400: Bad Request",
+    "_astrophysical_parameters_error": "HTTP Error 400: Bad Request",
+    "_vari_classifier_error": "HTTP Error 400: Bad Request",
+    "_vari_yso_error": "HTTP Error 503: Service Unavailable"
+  },
+  "irsa_dust": {
+    "2536139400439072384": {
+      "ebv_sandf": 0.0288,
+      "av_sandf": 0.08928,
+      "ebv_sfd": 0.0335,
+      "av_sfd": 0.10385000000000001
+    },
+    "2061363785601201280": {
+      "ebv_sandf": 2.0002,
+      "av_sandf": 6.20062,
+      "ebv_sfd": 2.3258,
+      "av_sfd": 7.209980000000001
+    },
+    "3340997133336271232": {
+      "ebv_sandf": 1.502,
+      "av_sandf": 4.6562,
+      "ebv_sfd": 1.7465,
+      "av_sfd": 5.41415
+    },
+    "446000815749652608": {
+      "ebv_sandf": 0.8095,
+      "av_sandf": 2.50945,
+      "ebv_sfd": 0.9413,
+      "av_sfd": 2.9180300000000003
+    },
+    "2058938331676835328": {
+      "ebv_sandf": 2.7455,
+      "av_sandf": 8.51105,
+      "ebv_sfd": 3.1925,
+      "av_sfd": 9.89675
+    },
+    "1836886632662855680": {
+      "ebv_sandf": 1.9331,
+      "av_sandf": 5.99261,
+      "ebv_sfd": 2.2478,
+      "av_sfd": 6.968179999999999
+    },
+    "2067758820083073280": {
+      "ebv_sandf": 3.8629,
+      "av_sandf": 11.97499,
+      "ebv_sfd": 4.4918,
+      "av_sfd": 13.924579999999999
+    },
+    "2061031389476860928": {
+      "ebv_sandf": 2.6193,
+      "av_sandf": 8.11983,
+      "ebv_sfd": 3.0457,
+      "av_sfd": 9.44167
+    },
+    "3019964958073539840": {
+      "ebv_sandf": 2.5978,
+      "av_sandf": 8.05318,
+      "ebv_sfd": 3.0207,
+      "av_sfd": 9.364170000000001
+    }
+  },
+  "prior_art_dedup": {
+    "Frostbyrne_2026_Zenodo24943347": {
+      "title": "Gaia DR4 Fading Stars: an all-sky search of Gaia DR4 epoch photometry for long-duration stellar dimming events",
+      "creators": [
+        "Frostbyrne"
+      ],
+      "files": [
+        {
+          "key": "Frostbyrne/gaia-dr4-fading-stars-v1.2.1.zip",
+          "size": 5879009
+        }
+      ],
+      "hits": [],
+      "n_rows_scanned": 0
+    },
+    "Xu_2026_Zenodo25037381": {
+      "title": "Gaia DR4 All-Sky Variable Star & Dust Dipper Discovery Pipeline",
+      "creators": [
+        "Xu, Ruizhe"
+      ],
+      "files": [
+        {
+          "key": "Ryze-ai/gaia-dr4-allsky-variable-discovery-v1.0.0.zip",
+          "size": 15526393
+        }
+      ],
+      "hits": [],
+      "n_rows_scanned": 0
+    },
+    "Pinho_2026_Zenodo25106902": {
+      "title": "Gaia DR4 'On/Off' and high-latitude dusty dippers: an all-sky search and one new candidate (release v3.2)",
+      "creators": [
+        "Pinho, Ricardo"
+      ],
+      "files": [
+        {
+          "key": "on-off-stars-2026-v3.2.zip",
+          "size": 20651628
+        }
+      ],
+      "hits": [],
+      "n_rows_scanned": 0
+    },
+    "Mathur_2026_Zenodo25104247": {
+      "title": "A New Dipping-Star Candidate From All 403 Million Gaia DR4 Variability Summaries",
+      "creators": [
+        "Mathur, Varun"
+      ],
+      "files": [
+        {
+          "key": "Mathur_2026_new_dipping_star_candidate_gaia_dr4.pdf",
+          "size": 172289
+        },
+        {
+          "key": "new_dipping_star_candidate_gaia_dr4_summary_figure.png",
+          "size": 218009
+        }
+      ],
+      "hits": [],
+      "n_rows_scanned": 0
+    },
+    "rpinho/on-off-stars-2026": {
+      "n_files": 332,
+      "checked": 291,
+      "hits": [
+        {
+          "sid": "2536139400439072384",
+          "match": "source_id",
+          "file": "LAUNCH_FACTS.md",
+          "snippet": ", Zenodo 25104247 (it does not include our star). - Olof Lindh (@lindh) posted `2536139400439072384` the same day; it is not in our sweep.  ## Do not say  - \"discovered\" or \"new\" about Rank 1 (Frostby"
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "source_id",
+          "file": "README.md",
+          "snippet": " 25104247), posted after our scan. It does not mention any of our objects. - **`2536139400439072384`** (Olof Lindh, @lindh): not in our sweep, so there is no overlap. Frostbyrne already lists it. - **"
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "source_id",
+          "file": "REPORT_ON_OFF_STARS.md",
+          "snippet": ". TYC 2505-672-1: Rodriguez et al. (2016). VVV-WIT-08: Smith et al. (2021) | | `2536139400439072384` (Olof Lindh, @lindh, 2026-12-11) | **Not in our sweep.** It is absent from our 12,914 raw hits and "
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "source_id",
+          "file": "data/v3/archive_file_manifest.csv",
+          "snippet": "r4-fading-stars-v1.2.1.zip::Frostbyrne-gaia-dr4-fading-stars-635e446/docs/plots/2536139400439072384.png,30506 zenodo_24943347,Frostbyrne/gaia-dr4-fading-stars-v1.2.1.zip::Frostbyrne-gaia-dr4-fading-st"
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "source_id",
+          "file": "data/v3/archive_file_manifest.csv",
+          "snippet": "r4-fading-stars-v1.2.1.zip::Frostbyrne-gaia-dr4-fading-stars-635e446/docs/plots/2061363785601201280.png,39257 zenodo_24943347,Frostbyrne/gaia-dr4-fading-stars-v1.2.1.zip::Frostbyrne-gaia-dr4-fading-st"
+        }
+      ],
+      "skydex_coords_parsed": 0
+    },
+    "macrogrants/skydex": {
+      "n_files": 48074,
+      "checked": 3173,
+      "hits": [],
+      "skydex_coords_parsed": 1530
+    }
+  },
+  "catch1_aw1_ar_2536": {
+    "neowise_dip_mjd": 58671.17,
+    "w1_dip_mag": 12.234,
+    "w2_dip_mag": 11.664,
+    "w1_w2_dip": 0.57,
+    "w1_pre2019_base": 11.7775,
+    "w2_pre2019_base": 11.533999999999999,
+    "w1_all_median_base": 11.74625,
+    "w1_p50_base": 11.634,
+    "a_w1_pre2019": 0.4565,
+    "a_w2_pre2019": 0.13,
+    "a_w1_median": 0.4878,
+    "a_w1_p50": 0.6,
+    "ztf_zg_bracket_left": [
+      58670.44,
+      1.923
+    ],
+    "ztf_zg_bracket_right": [
+      58673.48,
+      2.795
+    ],
+    "a_g_interp_at_neowise": 2.1324,
+    "ztf_zr_nearest_mjd": 58673.45,
+    "a_r_nearest_2p28d": 2.659,
+    "a_r_color_inferred_at_neowise": 1.7779,
+    "a_w1_over_a_g_pre2019": 0.2141,
+    "a_w1_over_a_r_inferred_pre2019": 0.2568,
+    "a_w1_over_a_r_nearest_pre2019": 0.1717,
+    "a_w1_over_a_r_inferred_p50": 0.3375
+  },
+  "catch2_period_2061": {
+    "n_episodes": 4,
+    "episodes": [
+      {
+        "episode": 1,
+        "mjd_start": 57750.52,
+        "mjd_end": 57821.31,
+        "duration_d": 70.79,
+        "mjd_centroid": 57784.88,
+        "mjd_peak_scaled": 57775.19,
+        "n_pts_gt025": 4,
+        "max_gaia_g": 0.836,
+        "max_ztf_zr": null,
+        "max_ztf_zg": null
+      },
+      {
+        "episode": 2,
+        "mjd_start": 58690.31,
+        "mjd_end": 58861.09,
+        "duration_d": 170.78,
+        "mjd_centroid": 58734.97,
+        "mjd_peak_scaled": 58804.1,
+        "n_pts_gt025": 73,
+        "max_gaia_g": 0.447,
+        "max_ztf_zr": 0.431,
+        "max_ztf_zg": 1.199
+      },
+      {
+        "episode": 3,
+        "mjd_start": 59733.44,
+        "mjd_end": 60084.42,
+        "duration_d": 350.98,
+        "mjd_centroid": 59817.1,
+        "mjd_peak_scaled": 59817.29,
+        "n_pts_gt025": 86,
+        "max_gaia_g": null,
+        "max_ztf_zr": 1.169,
+        "max_ztf_zg": 1.753
+      },
+      {
+        "episode": 4,
+        "mjd_start": 60849.3,
+        "mjd_end": 60932.35,
+        "duration_d": 83.05,
+        "mjd_centroid": 60897.72,
+        "mjd_peak_scaled": 60926.28,
+        "n_pts_gt025": 24,
+        "max_gaia_g": null,
+        "max_ztf_zr": 0.369,
+        "max_ztf_zg": 0.572
+      }
+    ],
+    "centroid_spacings_d": [
+      950.09,
+      1082.13,
+      1080.62
+    ],
+    "peak_spacings_d": [
+      1028.91,
+      1013.19,
+      1108.99
+    ],
+    "linear_ephemeris_cent": {
+      "P_d": 1042.07,
+      "P_yr": 2.853,
+      "t0_mjd": 57745.57,
+      "oc_d": [
+        39.3,
+        -52.7,
+        -12.6,
+        26.0
+      ],
+      "rms_d": 35.9
+    },
+    "linear_ephemeris_peak": {
+      "P_d": 1046.65,
+      "P_yr": 2.866,
+      "t0_mjd": 57760.75,
+      "oc_d": [
+        14.4,
+        -3.3,
+        -36.7,
+        25.6
+      ],
+      "rms_d": 23.6
+    },
+    "pdm_global_best": {
+      "P_d": 2035.5,
+      "theta": 0.3878,
+      "rayleigh_R": 0.6299
+    },
+    "rayleigh_global_best": {
+      "P_d": 1029.0,
+      "rayleigh_R": 0.9757,
+      "theta": 0.4559
+    },
+    "pdm_1x_best": {
+      "P_d": 1015.0,
+      "theta": 0.4249,
+      "rayleigh_R": 0.9737
+    },
+    "pdm_2x_best": {
+      "P_d": 2035.5,
+      "theta": 0.3878,
+      "rayleigh_R": 0.6299
+    },
+    "next_eclipse_n4": {
+      "mjd_linear": 61913.8,
+      "utc_linear": "2028-05-22",
+      "mjd_pdm1x": 61805.6,
+      "utc_pdm1x": "2028-02-04"
+    }
+  },
+  "catch4_wcs_cutouts": {
+    "1836886632662855680": {
+      "shape": [
+        5,
+        5
+      ],
+      "geom_center": [
+        2.5,
+        2.5
+      ],
+      "wcs_px_py": [
+        2.472,
+        1.552
+      ],
+      "offset_wcs_vs_geom_px": [
+        -0.028,
+        -0.948
+      ],
+      "global_peak_px_py": [
+        2,
+        2
+      ],
+      "global_peak_ra_dec": [
+        302.598158,
+        28.371316
+      ],
+      "global_peak_sep_arcsec": 4.07,
+      "val_at_wcs": 11.551,
+      "val_at_global_peak": 11.551,
+      "median_bg": 0.825
+    },
+    "2058938331676835328": {
+      "shape": [
+        5,
+        5
+      ],
+      "geom_center": [
+        2.5,
+        2.5
+      ],
+      "wcs_px_py": [
+        2.139,
+        2.356
+      ],
+      "offset_wcs_vs_geom_px": [
+        -0.361,
+        -0.144
+      ],
+      "global_peak_px_py": [
+        2,
+        2
+      ],
+      "global_peak_ra_dec": [
+        302.526895,
+        35.602922
+      ],
+      "global_peak_sep_arcsec": 2.33,
+      "val_at_wcs": 4.674,
+      "val_at_global_peak": 4.674,
+      "median_bg": 0.72
+    },
+    "2061031389476860928": {
+      "shape": [
+        5,
+        5
+      ],
+      "geom_center": [
+        2.5,
+        2.5
+      ],
+      "wcs_px_py": [
+        2.444,
+        2.058
+      ],
+      "offset_wcs_vs_geom_px": [
+        -0.056,
+        -0.442
+      ],
+      "global_peak_px_py": [
+        2,
+        2
+      ],
+      "global_peak_ra_dec": [
+        304.787477,
+        37.625234
+      ],
+      "global_peak_sep_arcsec": 2.74,
+      "val_at_wcs": 13.594,
+      "val_at_global_peak": 13.594,
+      "median_bg": 2.709
+    },
+    "2061363785601201280": {
+      "shape": [
+        5,
+        5
+      ],
+      "geom_center": [
+        2.5,
+        2.5
+      ],
+      "wcs_px_py": [
+        2.238,
+        1.631
+      ],
+      "offset_wcs_vs_geom_px": [
+        -0.262,
+        -0.869
+      ],
+      "global_peak_px_py": [
+        2,
+        0
+      ],
+      "global_peak_ra_dec": [
+        304.57656,
+        39.18366
+      ],
+      "global_peak_sep_arcsec": 10.1,
+      "val_at_wcs": 1.234,
+      "val_at_global_peak": 5.435,
+      "median_bg": 0.746
+    },
+    "2536139400439072384": {
+      "shape": [
+        5,
+        5
+      ],
+      "geom_center": [
+        2.5,
+        2.5
+      ],
+      "wcs_px_py": [
+        2.243,
+        2.135
+      ],
+      "offset_wcs_vs_geom_px": [
+        -0.257,
+        -0.365
+      ],
+      "global_peak_px_py": [
+        2,
+        2
+      ],
+      "global_peak_ra_dec": [
+        15.844222,
+        -0.592851
+      ],
+      "global_peak_sep_arcsec": 1.68,
+      "val_at_wcs": 2.971,
+      "val_at_global_peak": 2.971,
+      "median_bg": 0.255
+    },
+    "3019964958073539840": {
+      "shape": [
+        5,
+        5
+      ],
+      "geom_center": [
+        2.5,
+        2.5
+      ],
+      "wcs_px_py": [
+        2.244,
+        1.989
+      ],
+      "offset_wcs_vs_geom_px": [
+        -0.256,
+        -0.511
+      ],
+      "global_peak_px_py": [
+        2,
+        2
+      ],
+      "global_peak_ra_dec": [
+        92.045675,
+        -6.330392
+      ],
+      "global_peak_sep_arcsec": 1.51,
+      "val_at_wcs": 5.122,
+      "val_at_global_peak": 5.122,
+      "median_bg": 0.541
+    },
+    "3340997133336271232": {
+      "shape": [
+        5,
+        5
+      ],
+      "geom_center": [
+        2.5,
+        2.5
+      ],
+      "wcs_px_py": [
+        1.693,
+        2.414
+      ],
+      "offset_wcs_vs_geom_px": [
+        -0.807,
+        -0.086
+      ],
+      "global_peak_px_py": [
+        2,
+        2
+      ],
+      "global_peak_ra_dec": [
+        83.026205,
+        12.488729
+      ],
+      "global_peak_sep_arcsec": 3.22,
+      "val_at_wcs": 9.068,
+      "val_at_global_peak": 9.068,
+      "median_bg": 0.497
+    },
+    "446000815749652608": {
+      "shape": [
+        5,
+        5
+      ],
+      "geom_center": [
+        2.5,
+        2.5
+      ],
+      "wcs_px_py": [
+        2.432,
+        1.702
+      ],
+      "offset_wcs_vs_geom_px": [
+        -0.068,
+        -0.798
+      ],
+      "global_peak_px_py": [
+        2,
+        2
+      ],
+      "global_peak_ra_dec": [
+        49.492788,
+        52.237608
+      ],
+      "global_peak_sep_arcsec": 3.27,
+      "val_at_wcs": 3.112,
+      "val_at_global_peak": 3.112,
+      "median_bg": 0.349
+    }
+  },
+  "catch4_ir_neighbors": {
+    "2536139400439072384": {
+      "gaia_dr4": [
+        {
+          "source_id": 2536139400439072384,
+          "ra": 15.843756710784376,
+          "dec": -0.5928045853680811,
+          "phot_g_mean_mag": 15.7402115,
+          "bp_rp": 2.758604,
+          "parallax": 11.036364532558531,
+          "sep_arcsec": 0.0018198929406863
+        },
+        {
+          "source_id": 2536139396143659008,
+          "ra": 15.843545493011186,
+          "dec": -0.5907866904609073,
+          "phot_g_mean_mag": 18.61839,
+          "bp_rp": 2.6874104,
+          "parallax": 3.6265623256049775,
+          "sep_arcsec": 7.305697614259565
+        }
+      ],
+      "2MASS_error": "HTTP Error 404: Not Found",
+      "AllWISE_error": "HTTP Error 404: Not Found",
+      "CatWISE2020_error": "HTTP Error 404: Not Found",
+      "unWISE_error": "HTTP Error 404: Not Found"
+    },
+    "2061363785601201280": {
+      "gaia_dr4_error": "HTTP Error 503: Service Unavailable",
+      "2MASS_error": "HTTP Error 404: Not Found",
+      "AllWISE_error": "HTTP Error 404: Not Found",
+      "CatWISE2020_error": "HTTP Error 404: Not Found",
+      "unWISE_error": "HTTP Error 404: Not Found"
+    },
+    "3340997133336271232": {
+      "gaia_dr4": [
+        {
+          "source_id": 3340997133336271232,
+          "ra": 83.02671552907677,
+          "dec": 12.48946993521382,
+          "phot_g_mean_mag": 14.322466,
+          "bp_rp": 2.1269207,
+          "parallax": 2.524754094830243,
+          "sep_arcsec": 0.0016715562252164
+        }
+      ],
+      "2MASS_error": "HTTP Error 404: Not Found",
+      "AllWISE_error": "HTTP Error 404: Not Found",
+      "CatWISE2020_error": "HTTP Error 404: Not Found",
+      "unWISE_error": "HTTP Error 404: Not Found"
+    },
+    "446000815749652608": {
+      "gaia_dr4": [
+        {
+          "source_id": 446000815749652608,
+          "ra": 49.49183787682831,
+          "dec": 52.23691012393779,
+          "phot_g_mean_mag": 15.902355,
+          "bp_rp": 1.64538,
+          "parallax": 0.5815791172677631,
+          "sep_arcsec": 0.0005223136378391421
+        },
+        {
+          "source_id": 446000811452503680,
+          "ra": 49.49257724377389,
+          "dec": 52.23480659914785,
+          "phot_g_mean_mag": 17.632395,
+          "bp_rp": 2.3483639,
+          "parallax": 0.5797234792979767,
+          "sep_arcsec": 7.745651121830985
+        },
+        {
+          "source_id": 446000815749652483,
+          "ra": 49.48798509750144,
+          "dec": 52.23804548748021,
+          "phot_g_mean_mag": 20.91,
+          "bp_rp": NaN,
+          "parallax": -1.0166640429561316,
+          "sep_arcsec": 9.426553175309856
+        },
+        {
+          "source_id": 446000815749652480,
+          "ra": 49.48787993978885,
+          "dec": 52.23795636114727,
+          "phot_g_mean_mag": 16.158089,
+          "bp_rp": 1.964634,
+          "parallax": 0.6512414131631258,
+          "sep_arcsec": 9.504315078487506
+        },
+        {
+          "source_id": 446000815747129472,
+          "ra": 49.48894779108458,
+          "dec": 52.2344576274533,
+          "phot_g_mean_mag": 20.451195,
+          "bp_rp": 1.913271,
+          "parallax": 0.8179341877041524,
+          "sep_arcsec": 10.887875580845376
+        }
+      ],
+      "2MASS_error": "HTTP Error 404: Not Found",
+      "AllWISE_error": "HTTP Error 404: Not Found",
+      "CatWISE2020_error": "HTTP Error 404: Not Found",
+      "unWISE_error": "HTTP Error 404: Not Found"
+    },
+    "2058938331676835328": {
+      "gaia_dr4": [
+        {
+          "source_id": 2058938331676835328,
+          "ra": 302.52640363830983,
+          "dec": 35.603432230777976,
+          "phot_g_mean_mag": 15.995173,
+          "bp_rp": 1.7631855,
+          "parallax": 0.529966626970981,
+          "sep_arcsec": 0.0013457468184546
+        },
+        {
+          "source_id": 2058938331660887552,
+          "ra": 302.5231644578854,
+          "dec": 35.60428629881265,
+          "phot_g_mean_mag": 20.54576,
+          "bp_rp": 2.7470016,
+          "parallax": 0.6188478662377541,
+          "sep_arcsec": 9.9684929354881
+        },
+        {
+          "source_id": 2058938327351631616,
+          "ra": 302.5295969956813,
+          "dec": 35.60487762251264,
+          "phot_g_mean_mag": 19.234812,
+          "bp_rp": 3.17091,
+          "parallax": 0.0247699791566635,
+          "sep_arcsec": 10.697223169620235
+        },
+        {
+          "source_id": 2058937575748420736,
+          "ra": 302.5281508994775,
+          "dec": 35.600806910810014,
+          "phot_g_mean_mag": 21.052942,
+          "bp_rp": 2.6163063,
+          "parallax": -2.2747231003964874,
+          "sep_arcsec": 10.74498241891433
+        },
+        {
+          "source_id": 2058938331660894080,
+          "ra": 302.5300088002824,
+          "dec": 35.60496440451012,
+          "phot_g_mean_mag": 20.982372,
+          "bp_rp": NaN,
+          "parallax": -0.8527429769437538,
+          "sep_arcsec": 11.906430187901485
+        },
+        {
+          "source_id": 2058937575746631296,
+          "ra": 302.53017934489986,
+          "dec": 35.601971947738136,
+          "phot_g_mean_mag": 19.886383,
+          "bp_rp": 2.4652786,
+          "parallax": 0.1679370259835003,
+          "sep_arcsec": 12.237031888703296
+        },
+        {
+          "source_id": 2058938327350717696,
+          "ra": 302.5231649247935,
+          "dec": 35.600959299439715,
+          "phot_g_mean_mag": 17.665201,
+          "bp_rp": 2.3777695,
+          "parallax": -0.011981373295829,
+          "sep_arcsec": 13.005028900160276
+        },
+        {
+          "source_id": 2058938331660908160,
+          "ra": 302.5272729320053,
+          "dec": 35.607285066124064,
+          "phot_g_mean_mag": 20.224072,
+          "bp_rp": 2.8502102,
+          "parallax": 1.286249392483816,
+          "sep_arcsec": 14.102278177000304
+        },
+        {
+          "source_id": 2058938331660871680,
+          "ra": 302.52178649982176,
+          "dec": 35.60208604386723,
+          "phot_g_mean_mag": 19.73542,
+          "bp_rp": 2.0420284,
+          "parallax": -0.0210989823792375,
+          "sep_arcsec": 14.35801813686709
+        },
+        {
+          "source_id": 2058938331662999040,
+          "ra": 302.521375437984,
+          "dec": 35.60399716733915,
+          "phot_g_mean_mag": 21.050161,
+          "bp_rp": 1.3149605,
+          "parallax": 3.126332536863785,
+          "sep_arcsec": 14.85869443789294
+        }
+      ],
+      "2MASS_error": "HTTP Error 404: Not Found",
+      "AllWISE_error": "HTTP Error 404: Not Found",
+      "CatWISE2020_error": "HTTP Error 404: Not Found",
+      "unWISE_error": "HTTP Error 404: Not Found"
+    },
+    "1836886632662855680": {
+      "gaia_dr4": [
+        {
+          "source_id": 1836886632662855680,
+          "ra": 302.5974826498507,
+          "dec": 28.37035573302856,
+          "phot_g_mean_mag": 15.112463,
+          "bp_rp": 2.1748333,
+          "parallax": 0.7658322089957115,
+          "sep_arcsec": 0.0014676169826068
+        },
+        {
+          "source_id": 1836886632659558016,
+          "ra": 302.5960296096283,
+          "dec": 28.36967613582297,
+          "phot_g_mean_mag": 21.250156,
+          "bp_rp": 3.0066051,
+          "parallax": NaN,
+          "sep_arcsec": 5.213954183313355
+        },
+        {
+          "source_id": 1836886632659312384,
+          "ra": 302.5998471750135,
+          "dec": 28.37279174876505,
+          "phot_g_mean_mag": 21.167448,
+          "bp_rp": 4.219923,
+          "parallax": 3.610685586404373,
+          "sep_arcsec": 11.531304868143575
+        },
+        {
+          "source_id": 1836886632661256704,
+          "ra": 302.5950056189281,
+          "dec": 28.367945380514065,
+          "phot_g_mean_mag": 21.170897,
+          "bp_rp": 2.3222942,
+          "parallax": -7.822891394624688,
+          "sep_arcsec": 11.700205383057025
+        },
+        {
+          "source_id": 1836886632659119360,
+          "ra": 302.6012757002978,
+          "dec": 28.3712491381125,
+          "phot_g_mean_mag": 21.038532,
+          "bp_rp": 3.4148808,
+          "parallax": 5.537183275897794,
+          "sep_arcsec": 12.436604928536177
+        },
+        {
+          "source_id": 1836886632660568064,
+          "ra": 302.5999273613071,
+          "dec": 28.373748609675896,
+          "phot_g_mean_mag": 21.250525,
+          "bp_rp": NaN,
+          "parallax": -17.919553549149068,
+          "sep_arcsec": 14.46084993431244
+        },
+        {
+          "source_id": 1836883677721619584,
+          "ra": 302.60148742519334,
+          "dec": 28.36831205051311,
+          "phot_g_mean_mag": 20.78195,
+          "bp_rp": 2.4606628,
+          "parallax": 0.1287215639622969,
+          "sep_arcsec": 14.6643438318038
+        }
+      ],
+      "2MASS_error": "HTTP Error 404: Not Found",
+      "AllWISE_error": "HTTP Error 404: Not Found",
+      "CatWISE2020_error": "HTTP Error 404: Not Found",
+      "unWISE_error": "HTTP Error 404: Not Found"
+    }
+  }
+}

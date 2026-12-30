@@ -1,0 +1,2241 @@
+{
+  "zenodo_zip_dedup": {
+    "Frostbyrne_2026_Zenodo24943347": {
+      "title": "Gaia DR4 Fading Stars: an all-sky search of Gaia DR4 epoch photometry for long-duration stellar dimming events",
+      "files": [
+        {
+          "key": "Frostbyrne/gaia-dr4-fading-stars-v1.2.1.zip",
+          "size": 5879009
+        }
+      ],
+      "hits": [
+        {
+          "sid": "2536139400439072384",
+          "match": "source_id",
+          "col": "source_id",
+          "source": "Frostbyrne_2026_Zenodo24943347:Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/all_candidates.csv",
+          "row": {
+            "source_id": "2536139400439072384",
+            "ra": "15.843756710784376",
+            "dec": "-0.5928045853680811",
+            "l": "129.58764601003347",
+            "b": "-63.31018812930803",
+            "phot_g_mean_mag": "15.7402115",
+            "bp_rp": "2.758604",
+            "parallax": "11.036364532558531",
+            "parallax_error": "0.033237197",
+            "ruwe": "1.047751",
+            "pathway": "A",
+            "base_g": "15.742517570302834"
+          }
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "source_id",
+          "col": "source_id",
+          "source": "Frostbyrne_2026_Zenodo24943347:Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/all_candidates.csv",
+          "row": {
+            "source_id": "2061363785601201280",
+            "ra": "304.57502977897155",
+            "dec": "39.1862031880216",
+            "l": "76.83786317614694",
+            "b": "1.883929712866597",
+            "phot_g_mean_mag": "16.064518",
+            "bp_rp": "1.3762665",
+            "parallax": "0.5013868800511453",
+            "parallax_error": "0.023356637",
+            "ruwe": "1.038422",
+            "pathway": "A",
+            "base_g": "16.101599997041994"
+          }
+        },
+        {
+          "sid": "2067758820083073280",
+          "match": "source_id",
+          "col": "source_id",
+          "source": "Frostbyrne_2026_Zenodo24943347:Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/all_candidates.csv",
+          "row": {
+            "source_id": "2067758820083073280",
+            "ra": "308.3304051928486",
+            "dec": "40.964199105722265",
+            "l": "79.95074267617593",
+            "b": "0.568454291934159",
+            "phot_g_mean_mag": "15.027171",
+            "bp_rp": "3.2567883",
+            "parallax": "0.5545476812723207",
+            "parallax_error": "0.020653542",
+            "ruwe": "nan",
+            "pathway": "A",
+            "base_g": "15.07721166245158"
+          }
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "cone_10arcsec",
+          "sep_arcsec": 0.002,
+          "source": "Frostbyrne_2026_Zenodo24943347:Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/all_candidates.csv",
+          "row_idx": 18
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "cone_10arcsec",
+          "sep_arcsec": 0.001,
+          "source": "Frostbyrne_2026_Zenodo24943347:Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/all_candidates.csv",
+          "row_idx": 14
+        },
+        {
+          "sid": "2067758820083073280",
+          "match": "cone_10arcsec",
+          "sep_arcsec": 0.001,
+          "source": "Frostbyrne_2026_Zenodo24943347:Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/all_candidates.csv",
+          "row_idx": 222
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "source_id",
+          "col": "source_id",
+          "source": "Frostbyrne_2026_Zenodo24943347:Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/extinction_law.csv",
+          "row": {
+            "source_id": "2536139400439072384",
+            "n_dim": "8",
+            "A_BP_over_A_RP": "1.287201454248979",
+            "err": "0.0709415437629147",
+            "A_BP_over_A_G": "1.2457360827240151",
+            "A_RP_over_A_G": "0.961213149521585",
+            "max_dG": "0.7824340563022432",
+            "bp_rp": "2.758604",
+            "grade": "A",
+            "ir_excess": "False",
+            "morph": "recurrent deep dips",
+            "ism_expect": "1.55"
+          }
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "source_id",
+          "col": "source_id",
+          "source": "Frostbyrne_2026_Zenodo24943347:Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/extinction_law.csv",
+          "row": {
+            "source_id": "2061363785601201280",
+            "n_dim": "11",
+            "A_BP_over_A_RP": "1.5926206250381187",
+            "err": "0.0714641323472021",
+            "A_BP_over_A_G": "1.2859165944752249",
+            "A_RP_over_A_G": "0.7897889917319405",
+            "max_dG": "0.839602613811774",
+            "bp_rp": "1.3762665",
+            "grade": "A",
+            "ir_excess": "False",
+            "morph": "recurrent occultations",
+            "ism_expect": "1.66237335"
+          }
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "source_id",
+          "col": "source_id",
+          "source": "Frostbyrne_2026_Zenodo24943347:Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/gold_new_dimming_events.csv",
+          "row": {
+            "source_id": "2536139400439072384",
+            "ra": "15.843756710784376",
+            "dec": "-0.5928045853680811",
+            "l": "129.58764601003347",
+            "b": "-63.31018812930803",
+            "phot_g_mean_mag": "15.7402115",
+            "bp_rp": "2.758604",
+            "parallax": "11.036364532558531",
+            "parallax_error": "0.033237197",
+            "ruwe": "1.047751",
+            "pathway": "A",
+            "base_g": "15.742517570302834"
+          }
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "source_id",
+          "col": "source_id",
+          "source": "Frostbyrne_2026_Zenodo24943347:Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/gold_new_dimming_events.csv",
+          "row": {
+            "source_id": "2061363785601201280",
+            "ra": "304.57502977897155",
+            "dec": "39.1862031880216",
+            "l": "76.83786317614694",
+            "b": "1.883929712866597",
+            "phot_g_mean_mag": "16.064518",
+            "bp_rp": "1.3762665",
+            "parallax": "0.5013868800511453",
+            "parallax_error": "0.023356637",
+            "ruwe": "1.038422",
+            "pathway": "A",
+            "base_g": "16.101599997041994"
+          }
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "cone_10arcsec",
+          "sep_arcsec": 0.002,
+          "source": "Frostbyrne_2026_Zenodo24943347:Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/gold_new_dimming_events.csv",
+          "row_idx": 18
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "cone_10arcsec",
+          "sep_arcsec": 0.001,
+          "source": "Frostbyrne_2026_Zenodo24943347:Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/gold_new_dimming_events.csv",
+          "row_idx": 14
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "source_id",
+          "col": "source_id",
+          "source": "Frostbyrne_2026_Zenodo24943347:Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/ir_extinction.csv",
+          "row": {
+            "source_id": "2536139400439072384",
+            "optical_band": "r",
+            "n_pairs": "5",
+            "opt_range": "1.1803855999999977",
+            "A_W1_over_A_opt": "0.5295851909037745",
+            "err_W1": "0.6430985812157638",
+            "A_W2_over_A_opt": "0.3411291375897277",
+            "err_W2": "1.1558147365203837"
+          }
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "source_id",
+          "col": "source_id",
+          "source": "Frostbyrne_2026_Zenodo24943347:Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/ir_extinction_best.csv",
+          "row": {
+            "source_id": "2536139400439072384",
+            "optical_band": "r",
+            "n_pairs": "5",
+            "opt_range": "1.1803855999999977",
+            "A_W1_over_A_opt": "0.5295851909037745",
+            "err_W1": "0.6430985812157638",
+            "A_W2_over_A_opt": "0.3411291375897277",
+            "err_W2": "1.1558147365203837",
+            "snr": "0.8234899071035195",
+            "ir_excess": "False",
+            "grade": "A",
+            "morph": "recurrent deep dips"
+          }
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "source_id",
+          "col": "source_id",
+          "source": "Frostbyrne_2026_Zenodo24943347:Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/visual_vetting.csv",
+          "row": {
+            "source_id": "2536139400439072384",
+            "grade": "A",
+            "morph": "recurrent deep dips",
+            "note": "G=15.8 at high Galactic latitude (b~-63): Gaia 1 mag dip 2019; ZTF repeated 2-3 "
+          }
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "source_id",
+          "col": "source_id",
+          "source": "Frostbyrne_2026_Zenodo24943347:Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/visual_vetting.csv",
+          "row": {
+            "source_id": "2061363785601201280",
+            "grade": "A",
+            "morph": "recurrent occultations",
+            "note": "Gaia 1.5 mag dip 2017; ZTF dips 2019 (0.5 mag) and 2022 (2.5 mag ~100 d) and 202"
+          }
+        }
+      ],
+      "text_hits": [
+        {
+          "sid": "2061363785601201280",
+          "match": "filename_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/docs/plots/2061363785601201280.png"
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "filename_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/docs/plots/2536139400439072384.png"
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/all_candidates.csv",
+          "snippet": " shows a smooth 0.5 mag dip 2020-2022 with recovery; Cygnus 2536139400439072384,15.843756710784376,-0.5928045853680811,129.58764601003347,-63.31018812930803,15.7402115,2.758604,11.036364532558533,0.03"
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/all_candidates.csv",
+          "snippet": "U-shaped dips ~100 d long 2021-2025; Gaia early dip; Cygnus 2061363785601201280,304.57502977897155,39.1862031880216,76.83786317614694,1.883929712866597,16.064518,1.3762665,0.5013868800511453,0.0233566"
+        },
+        {
+          "sid": "2067758820083073280",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/all_candidates.csv",
+          "snippet": "0000000000007,False,False,False,False,True,K_known_class,,, 2067758820083073280,308.3304051928486,40.964199105722265,79.95074267617593,0.568454291934159,15.027171,3.2567883,0.5545476812723207,0.020653"
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/candidates_pathwayA.txt",
+          "snippet": "2185036986610497408 2186491679154711808 2524837138164351744 2536139400439072384 2538926284458299648 2544401646206538496 2544865055997874560 2550509605097420928 2553128538715523200 2553901117432652032 "
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/candidates_pathwayA.txt",
+          "snippet": "2061287850576333952 2061306473554993024 2061352103290100864 2061363785601201280 2061394949868085120 2061405562722208896 2061412164101115648 2061461092366301696 2061466211967242112 2061471400291146880 "
+        },
+        {
+          "sid": "446000815749652608",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/candidates_pathwayA.txt",
+          "snippet": "84 443219807247085440 443453449168206464 443456816422664704 446000815749652608 446354789774066304 446523427370187520 446771539041662720 447554047723264896 448509553389134848 450162158022530560 5777405"
+        },
+        {
+          "sid": "2058938331676835328",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/candidates_pathwayA.txt",
+          "snippet": "2058808108256395648 2058828414864191616 2058848102993617920 2058938331676835328 2058950628143309312 2058969702126241664 2058974615562577792 2059015503645769856 2059028422908403968 2059029208861149568 "
+        },
+        {
+          "sid": "1836886632662855680",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/candidates_pathwayA.txt",
+          "snippet": "1836260735679149440 1836558359723535488 1836728199915208576 1836886632662855680 1837270186121847936 1963584353963194496 1963807314307133184 1964345559610717056 1964450799183900160 1964509386842367488 "
+        },
+        {
+          "sid": "2067758820083073280",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/candidates_pathwayA.txt",
+          "snippet": "2067443844363209856 2067515621857590656 2067661234128722176 2067758820083073280 2067760808653313152 2067835201782014336 2067878563771152768 2068059399074318464 2068318948239115008 2068532665812069888 "
+        },
+        {
+          "sid": "2061031389476860928",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/candidates_pathwayA.txt",
+          "snippet": "2060871273108190720 2060940950343069312 2060994177879328768 2061031389476860928 2061053654587545728 2061183014698852864 2061184560884198784 2061205593352202752 2061215729472409984 2061221944282808192 "
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/extinction_law.csv",
+          "snippet": "e-scale deep dimming,1.55,grey (large grains / opaque body) 2536139400439072384,8,1.287201454248979,0.07094154376291477,1.2457360827240151,0.961213149521585,0.7824340563022432,2.758604,A,False,recurre"
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/extinction_law.csv",
+          "snippet": "ep occultation,1.59205685,grey (large grains / opaque body) 2061363785601201280,11,1.5926206250381187,0.07146413234720217,1.2859165944752247,0.7897889917319405,0.839602613811774,1.3762665,A,False,recu"
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/gold_new_dimming_events.csv",
+          "snippet": " shows a smooth 0.5 mag dip 2020-2022 with recovery; Cygnus 2536139400439072384,15.843756710784376,-0.5928045853680811,129.58764601003347,-63.31018812930803,15.7402115,2.758604,11.036364532558533,0.03"
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/gold_new_dimming_events.csv",
+          "snippet": "U-shaped dips ~100 d long 2021-2025; Gaia early dip; Cygnus 2061363785601201280,304.57502977897155,39.1862031880216,76.83786317614694,1.883929712866597,16.064518,1.3762665,0.5013868800511453,0.0233566"
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/ir_extinction.csv",
+          "snippet": "84162,2.978981058566602,0.8740471618716948,0.75105862949092 2536139400439072384,r,5,1.1803855999999975,0.5295851909037745,0.6430985812157638,0.34112913758972774,1.1558147365203837 6043629734123983360,"
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/ir_extinction_best.csv",
+          "snippet": "deep dimming,\"IR co-dims, ~2x ISM (larger-than-ISM grains)\" 2536139400439072384,r,5,1.1803855999999975,0.5295851909037745,0.6430985812157638,0.34112913758972774,1.1558147365203837,0.8234899071035195,F"
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/visual_vetting.csv",
+          "snippet": " ~80-d dip\r 2255586604747218176,C,flat,No convincing event\r 2536139400439072384,A,recurrent deep dips,G=15.8 at high Galactic latitude (b~-63): Gaia 1 mag dip 2019; ZTF repeated 2-3 mag dips 2018-2020"
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/catalog/visual_vetting.csv",
+          "snippet": "on a flat Gaia baseline; ZTF sparse but consistent; Cygnus\r 2061363785601201280,A,recurrent occultations,Gaia 1.5 mag dip 2017; ZTF dips 2019 (0.5 mag) and 2022 (2.5 mag ~100 d) and 2025; Cygnus\r 2200"
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/docs/index.html",
+          "snippet": "dip in ZTF).</li> <li><b>Nearby M dwarf with deep dips:</b> 2536139400439072384 (91 pc, high proper motion, b = \u221263\u00b0) shows repeated 2\u20133 mag ZTF dips. An eclipsing-binary origin is not yet excluded.</"
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "text_in_zip",
+          "file": "Frostbyrne-gaia-dr4-fading-stars-635e446/docs/index.html",
+          "snippet": "60855020951675136.png'></div><div class='card'><h3>Gaia DR4 2061363785601201280 <span class='gA'>A</span></h3><p>RA 304.57503 Dec +39.18620 &middot; G=16.06 &middot; BP&minus;RP=1.38 &middot; depth 0."
+        }
+      ]
+    },
+    "Xu_2026_Zenodo25037381": {
+      "title": "Gaia DR4 All-Sky Variable Star & Dust Dipper Discovery Pipeline",
+      "files": [
+        {
+          "key": "Ryze-ai/gaia-dr4-allsky-variable-discovery-v1.0.0.zip",
+          "size": 15526393
+        }
+      ],
+      "hits": [
+        {
+          "sid": "2536139400439072384",
+          "match": "source_id",
+          "col": "source_id",
+          "source": "Xu_2026_Zenodo25037381:Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_clean_unclassified_catalog.csv",
+          "row": {
+            "region": "412",
+            "source_id": "2536139400439072384",
+            "n_g": "58",
+            "n_bp": "54",
+            "n_rp": "40",
+            "med_g": "15.716229",
+            "min_g": "15.507783",
+            "max_g": "16.45747",
+            "raw_range_g": "0.9496868",
+            "range_g": "0.5207687",
+            "range_bp": "0.78888726",
+            "range_rp": "0.42781752"
+          }
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "source_id",
+          "col": "source_id",
+          "source": "Xu_2026_Zenodo25037381:Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_clean_unclassified_catalog.csv",
+          "row": {
+            "region": "32103",
+            "source_id": "2061363785601201280",
+            "n_g": "97",
+            "n_bp": "94",
+            "n_rp": "87",
+            "med_g": "16.054037",
+            "min_g": "16.017231",
+            "max_g": "16.877518",
+            "raw_range_g": "0.8602875",
+            "range_g": "0.46441406",
+            "range_bp": "0.64995533",
+            "range_rp": "0.3503812"
+          }
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "cone_10arcsec",
+          "sep_arcsec": 0.002,
+          "source": "Xu_2026_Zenodo25037381:Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_clean_unclassified_catalog.csv",
+          "row_idx": 76
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "cone_10arcsec",
+          "sep_arcsec": 0.001,
+          "source": "Xu_2026_Zenodo25037381:Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_clean_unclassified_catalog.csv",
+          "row_idx": 869
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "source_id",
+          "col": "source_id",
+          "source": "Xu_2026_Zenodo25037381:Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_crossmatched_catalog.csv",
+          "row": {
+            "region": "412",
+            "source_id": "2536139400439072384",
+            "n_g": "58",
+            "n_bp": "54",
+            "n_rp": "40",
+            "med_g": "15.716229",
+            "min_g": "15.507783",
+            "max_g": "16.45747",
+            "raw_range_g": "0.9496868",
+            "range_g": "0.5207687",
+            "range_bp": "0.78888726",
+            "range_rp": "0.42781752"
+          }
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "source_id",
+          "col": "source_id",
+          "source": "Xu_2026_Zenodo25037381:Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_crossmatched_catalog.csv",
+          "row": {
+            "region": "32103",
+            "source_id": "2061363785601201280",
+            "n_g": "97",
+            "n_bp": "94",
+            "n_rp": "87",
+            "med_g": "16.054037",
+            "min_g": "16.017231",
+            "max_g": "16.877518",
+            "raw_range_g": "0.8602875",
+            "range_g": "0.46441406",
+            "range_bp": "0.64995533",
+            "range_rp": "0.3503812"
+          }
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "cone_10arcsec",
+          "sep_arcsec": 0.002,
+          "source": "Xu_2026_Zenodo25037381:Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_crossmatched_catalog.csv",
+          "row_idx": 76
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "cone_10arcsec",
+          "sep_arcsec": 0.001,
+          "source": "Xu_2026_Zenodo25037381:Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_crossmatched_catalog.csv",
+          "row_idx": 869
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "source_id",
+          "col": "source_id",
+          "source": "Xu_2026_Zenodo25037381:Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_pass1b_spurious_clean.csv",
+          "row": {
+            "region": "412",
+            "source_id": "2536139400439072384",
+            "n_g": "58",
+            "n_bp": "54",
+            "n_rp": "40",
+            "med_g": "15.716229",
+            "min_g": "15.507783",
+            "max_g": "16.45747",
+            "raw_range_g": "0.9496868",
+            "range_g": "0.5207687",
+            "range_bp": "0.78888726",
+            "range_rp": "0.42781752"
+          }
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "source_id",
+          "col": "source_id",
+          "source": "Xu_2026_Zenodo25037381:Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_pass1b_spurious_clean.csv",
+          "row": {
+            "region": "32103",
+            "source_id": "2061363785601201280",
+            "n_g": "97",
+            "n_bp": "94",
+            "n_rp": "87",
+            "med_g": "16.054037",
+            "min_g": "16.017231",
+            "max_g": "16.877518",
+            "raw_range_g": "0.8602875",
+            "range_g": "0.46441406",
+            "range_bp": "0.64995533",
+            "range_rp": "0.3503812"
+          }
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "cone_10arcsec",
+          "sep_arcsec": 0.002,
+          "source": "Xu_2026_Zenodo25037381:Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_pass1b_spurious_clean.csv",
+          "row_idx": 637
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "cone_10arcsec",
+          "sep_arcsec": 0.001,
+          "source": "Xu_2026_Zenodo25037381:Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_pass1b_spurious_clean.csv",
+          "row_idx": 511
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "source_id",
+          "col": "source_id",
+          "source": "Xu_2026_Zenodo25037381:Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_uncataloged_candidates.csv",
+          "row": {
+            "region": "32103",
+            "source_id": "2061363785601201280",
+            "n_g": "97",
+            "n_bp": "94",
+            "n_rp": "87",
+            "med_g": "16.054037",
+            "min_g": "16.017231",
+            "max_g": "16.877518",
+            "raw_range_g": "0.8602875",
+            "range_g": "0.46441406",
+            "range_bp": "0.64995533",
+            "range_rp": "0.3503812"
+          }
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "cone_10arcsec",
+          "sep_arcsec": 0.001,
+          "source": "Xu_2026_Zenodo25037381:Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_uncataloged_candidates.csv",
+          "row_idx": 231
+        }
+      ],
+      "text_hits": [
+        {
+          "sid": "2536139400439072384",
+          "match": "text_in_zip",
+          "file": "Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_clean_unclassified_catalog.csv",
+          "snippet": "79517,True,False,,,,,0.6915688869046063,HIGH_LAT_DIPPER 412,2536139400439072384,58,54,40,15.716229,15.507783,16.45747,0.9496868,0.5207687,0.78888726,0.42781752,0.15614314,0.066933274,0.11750233,2.2924"
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "text_in_zip",
+          "file": "Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_clean_unclassified_catalog.csv",
+          "snippet": "6,48.17658508162115,1.0589051106269707,LOW_LAT_DIPPER 32103,2061363785601201280,97,94,87,16.054037,16.017231,16.877518,0.8602875,0.46441406,0.64995533,0.3503812,0.14417645,0.024758762,0.060141172,3.55"
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "text_in_zip",
+          "file": "Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_crossmatched_catalog.csv",
+          "snippet": "0.06199999999999939,0.2940000000000005,False,True,False 412,2536139400439072384,58,54,40,15.716229,15.507783,16.45747,0.9496868,0.5207687,0.78888726,0.42781752,0.15614314,0.066933274,0.11750233,2.2924"
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "text_in_zip",
+          "file": "Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_crossmatched_catalog.csv",
+          "snippet": ".0519999999999996,0.9349999999999987,False,True,False 32103,2061363785601201280,97,94,87,16.054037,16.017231,16.877518,0.8602875,0.46441406,0.64995533,0.3503812,0.14417645,0.024758762,0.060141172,3.55"
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "text_in_zip",
+          "file": "Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_pass1b_spurious_clean.csv",
+          "snippet": "06,8.106232e-06,4.113575e-05,6.4373016e-06,3.862381e-05 412,2536139400439072384,58,54,40,15.716229,15.507783,16.45747,0.9496868,0.5207687,0.78888726,0.42781752,0.15614314,0.066933274,0.11750233,2.2924"
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "text_in_zip",
+          "file": "Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_pass1b_spurious_clean.csv",
+          "snippet": "5.9604645e-07,9.2298615e-05,0.0023168325,2.026558e-06 32103,2061363785601201280,97,94,87,16.054037,16.017231,16.877518,0.8602875,0.46441406,0.64995533,0.3503812,0.14417645,0.024758762,0.060141172,3.55"
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "text_in_zip",
+          "file": "Ryze-ai-gaia-dr4-allsky-variable-discovery-e65a585/results/allsky_dr4/allsky_uncataloged_candidates.csv",
+          "snippet": "1.5690000000000008,1.1479999999999997,True,False,True 32103,2061363785601201280,97,94,87,16.054037,16.017231,16.877518,0.8602875,0.46441406,0.64995533,0.3503812,0.14417645,0.024758762,0.060141172,3.55"
+        }
+      ]
+    },
+    "Pinho_2026_Zenodo25106902": {
+      "title": "Gaia DR4 'On/Off' and high-latitude dusty dippers: an all-sky search and one new candidate (release v3.2)",
+      "files": [
+        {
+          "key": "on-off-stars-2026-v3.2.zip",
+          "size": 20651628
+        }
+      ],
+      "hits": [],
+      "text_hits": [
+        {
+          "sid": "2536139400439072384",
+          "match": "text_in_zip",
+          "file": "on-off-stars-2026-v3.2/LAUNCH_FACTS.md",
+          "snippet": "t does not include our star). - Olof Lindh (@lindh) posted `2536139400439072384` the same day; it is not in our sweep.  ## Do not say  - \"discovered\" or \"new\" about Rank 1 (Frostbyrne's), Rank 2 (Pate"
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "text_in_zip",
+          "file": "on-off-stars-2026-v3.2/README.md",
+          "snippet": "fter our scan. It does not mention any of our objects. - **`2536139400439072384`** (Olof Lindh, @lindh): not in our sweep, so there is no overlap. Frostbyrne already lists it. - **Rank 5, `58307293391"
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "text_in_zip",
+          "file": "on-off-stars-2026-v3.2/REPORT_ON_OFF_STARS.md",
+          "snippet": "driguez et al. (2016). VVV-WIT-08: Smith et al. (2021) | | `2536139400439072384` (Olof Lindh, @lindh, 2026-12-11) | **Not in our sweep.** It is absent from our 12,914 raw hits and from every later sta"
+        },
+        {
+          "sid": "2536139400439072384",
+          "match": "text_in_zip",
+          "file": "on-off-stars-2026-v3.2/data/v3/archive_file_manifest.csv",
+          "snippet": ".1.zip::Frostbyrne-gaia-dr4-fading-stars-635e446/docs/plots/2536139400439072384.png,30506 zenodo_24943347,Frostbyrne/gaia-dr4-fading-stars-v1.2.1.zip::Frostbyrne-gaia-dr4-fading-stars-635e446/docs/plo"
+        },
+        {
+          "sid": "2061363785601201280",
+          "match": "text_in_zip",
+          "file": "on-off-stars-2026-v3.2/data/v3/archive_file_manifest.csv",
+          "snippet": ".1.zip::Frostbyrne-gaia-dr4-fading-stars-635e446/docs/plots/2061363785601201280.png,39257 zenodo_24943347,Frostbyrne/gaia-dr4-fading-stars-v1.2.1.zip::Frostbyrne-gaia-dr4-fading-stars-635e446/docs/plo"
+        }
+      ]
+    },
+    "Mathur_2026_Zenodo25104247": {
+      "title": "A New Dipping-Star Candidate From All 403 Million Gaia DR4 Variability Summaries",
+      "files": [
+        {
+          "key": "Mathur_2026_new_dipping_star_candidate_gaia_dr4.pdf",
+          "size": 172289
+        },
+        {
+          "key": "new_dipping_star_candidate_gaia_dr4_summary_figure.png",
+          "size": 218009
+        }
+      ],
+      "hits": [],
+      "text_hits": []
+    }
+  },
+  "gaia_dr4_schema_and_params": {
+    "gaia_source_core": [
+      {
+        "source_id": 446000815749652608,
+        "ra": 49.49183787682831,
+        "dec": 52.23691012393779,
+        "parallax": 0.5815791172677631,
+        "parallax_error": 0.027439019,
+        "phot_g_mean_mag": 15.902355,
+        "bp_rp": 1.64538,
+        "ruwe": 0.98821867,
+        "phot_variable_flag": "VARIABLE"
+      },
+      {
+        "source_id": 2061031389476860928,
+        "ra": 304.7865350663911,
+        "dec": 37.625087377786336,
+        "parallax": 0.568461637248296,
+        "parallax_error": 0.028677914,
+        "phot_g_mean_mag": 16.294575,
+        "bp_rp": 1.9371128,
+        "ruwe": 1.1100384,
+        "phot_variable_flag": "VARIABLE"
+      },
+      {
+        "source_id": 2067758820083073280,
+        "ra": 308.3304051928486,
+        "dec": 40.964199105722265,
+        "parallax": 0.5545476812723207,
+        "parallax_error": 0.020653542,
+        "phot_g_mean_mag": 15.027171,
+        "bp_rp": 3.2567883,
+        "ruwe": NaN,
+        "phot_variable_flag": "VARIABLE"
+      },
+      {
+        "source_id": 2536139400439072384,
+        "ra": 15.843756710784376,
+        "dec": -0.5928045853680811,
+        "parallax": 11.036364532558531,
+        "parallax_error": 0.033237197,
+        "phot_g_mean_mag": 15.7402115,
+        "bp_rp": 2.758604,
+        "ruwe": 1.047751,
+        "phot_variable_flag": "VARIABLE"
+      },
+      {
+        "source_id": 1836886632662855680,
+        "ra": 302.5974826498507,
+        "dec": 28.37035573302856,
+        "parallax": 0.7658322089957115,
+        "parallax_error": 0.01662191,
+        "phot_g_mean_mag": 15.112463,
+        "bp_rp": 2.1748333,
+        "ruwe": 0.97719604,
+        "phot_variable_flag": "VARIABLE"
+      },
+      {
+        "source_id": 2058938331676835328,
+        "ra": 302.52640363830983,
+        "dec": 35.603432230777976,
+        "parallax": 0.529966626970981,
+        "parallax_error": 0.023878187,
+        "phot_g_mean_mag": 15.995173,
+        "bp_rp": 1.7631855,
+        "ruwe": 1.0252886,
+        "phot_variable_flag": "VARIABLE"
+      },
+      {
+        "source_id": 3019964958073539840,
+        "ra": 92.0452550763619,
+        "dec": -6.330429119605266,
+        "parallax": 1.1879779572917155,
+        "parallax_error": 0.03222205,
+        "phot_g_mean_mag": 15.871757,
+        "bp_rp": 2.1019754,
+        "ruwe": 1.067517,
+        "phot_variable_flag": "VARIABLE"
+      },
+      {
+        "source_id": 2061363785601201280,
+        "ra": 304.57502977897155,
+        "dec": 39.1862031880216,
+        "parallax": 0.5013868800511453,
+        "parallax_error": 0.023356637,
+        "phot_g_mean_mag": 16.064518,
+        "bp_rp": 1.3762665,
+        "ruwe": 1.038422,
+        "phot_variable_flag": "VARIABLE"
+      },
+      {
+        "source_id": 3340997133336271232,
+        "ra": 83.02671552907677,
+        "dec": 12.48946993521382,
+        "parallax": 2.524754094830243,
+        "parallax_error": 0.013792717,
+        "phot_g_mean_mag": 14.322466,
+        "bp_rp": 2.1269207,
+        "ruwe": 0.96083677,
+        "phot_variable_flag": "VARIABLE"
+      }
+    ],
+    "vari_classifier_result": [
+      {
+        "solution_id": 375733909536726933,
+        "source_id": 2067758820083073280,
+        "classifier_name": "Ovr",
+        "classifier_best_class_name": NaN,
+        "classifier_best_class_prob": NaN,
+        "used_in_training": false,
+        "prob_acep": 1.1920929e-06,
+        "prob_acv": 9.417534e-06,
+        "prob_acyg": 1.7881393e-06,
+        "prob_agn": 4.7683716e-07,
+        "prob_arrd": 3.5762787e-06,
+        "prob_bcep": 6.4373016e-06,
+        "prob_be_gcas": 2.6226044e-06,
+        "prob_blap": 1.1920929e-06,
+        "prob_blazar": 3.4570694e-06,
+        "prob_cep": 9.179115e-06,
+        "prob_cp": 5.364418e-06,
+        "prob_cv": 3.0994415e-06,
+        "prob_dcep": 9.536743e-07,
+        "prob_dsct_sxphe": 0.00023669004,
+        "prob_ea_eb": 0.009388149,
+        "prob_ecl": 0.043974996,
+        "prob_ell": 7.6293945e-06,
+        "prob_ep": 1.9073486e-06,
+        "prob_ew": 5.7458878e-05,
+        "prob_galaxy": 1.66893e-06,
+        "prob_gdor": 1.66893e-06,
+        "prob_hb": 2.4676323e-05,
+        "prob_l": 0.21478307,
+        "prob_lpv": 0.20909202,
+        "prob_m": 0.0011151433,
+        "prob_microlensing": 3.6478043e-05,
+        "prob_n": 2.2649765e-06,
+        "prob_other": 0.022583008,
+        "prob_rcb": 0.00013673306,
+        "prob_rr": 4.6491623e-06,
+        "prob_rrab": 6.5237296e-06,
+        "prob_rrc": 1.3187196e-06,
+        "prob_rrd": 3.7054115e-06,
+        "prob_rs": 2.6749378e-05,
+        "prob_rv": 4.4060096e-05,
+        "prob_s": 4.3185973e-05,
+        "prob_sdb": 1.6473791e-06,
+        "prob_sdor": 1.0034581e-05,
+        "prob_sn": 1.8812992e-06,
+        "prob_solarlike": 0.0017692447,
+        "prob_spb": 2.1198155e-06,
+        "prob_sxari": 5.8637255e-07,
+        "prob_syst": 0.00016853653,
+        "prob_t2cep": 1.8711304e-05,
+        "prob_wd": 4.7683716e-07,
+        "prob_wr": 3.8253693e-05,
+        "prob_yso": 0.031861186,
+        "prob_zzlep": 1.7814605e-06
+      },
+      {
+        "solution_id": 375733909536726933,
+        "source_id": 3019964958073539840,
+        "classifier_name": "Ovr",
+        "classifier_best_class_name": "YSO",
+        "classifier_best_class_prob": 0.98680794,
+        "used_in_training": false,
+        "prob_acep": 1.4305115e-06,
+        "prob_acv": 1.3947487e-05,
+        "prob_acyg": 1.3113022e-06,
+        "prob_agn": 2.1457672e-06,
+        "prob_arrd": 3.4570694e-06,
+        "prob_bcep": 1.4305115e-06,
+        "prob_be_gcas": 2.3841858e-06,
+        "prob_blap": 1.4305115e-06,
+        "prob_blazar": 3.33786e-06,
+        "prob_cep": 4.2915344e-06,
+        "prob_cp": 2.3841858e-06,
+        "prob_cv": 4.6491623e-06,
+        "prob_dcep": 3.8146973e-06,
+        "prob_dsct_sxphe": 0.00011920929,
+        "prob_ea_eb": 0.0010311604,
+        "prob_ecl": 0.00260818,
+        "prob_ell": 8.940697e-06,
+        "prob_ep": 2.6226044e-06,
+        "prob_ew": 0.0002630353,
+        "prob_galaxy": 1.1920929e-06,
+        "prob_gdor": 1.7881393e-06,
+        "prob_hb": 5.9604645e-06,
+        "prob_l": 1.5735626e-05,
+        "prob_lpv": 5.841255e-06,
+        "prob_m": 2.0980835e-05,
+        "prob_microlensing": 4.7683716e-07,
+        "prob_n": 1.3113022e-06,
+        "prob_other": 0.0032923222,
+        "prob_rcb": 1.9073486e-06,
+        "prob_rr": 3.4570694e-06,
+        "prob_rrab": 4.7372823e-06,
+        "prob_rrc": 2.1547505e-06,
+        "prob_rrd": 3.1398083e-06,
+        "prob_rs": 0.066062145,
+        "prob_rv": 0.00012337422,
+        "prob_s": 0.0007403338,
+        "prob_sdb": 9.043513e-07,
+        "prob_sdor": 2.6814475e-06,
+        "prob_sn": 1.986307e-06,
+        "prob_solarlike": 0.0032779574,
+        "prob_spb": 1.4694525e-06,
+        "prob_sxari": 3.6915745e-07,
+        "prob_syst": 9.144513e-06,
+        "prob_t2cep": 3.32849e-06,
+        "prob_wd": 4.7683716e-07,
+        "prob_wr": 1.963943e-06,
+        "prob_yso": 0.98680794,
+        "prob_zzlep": 7.7905185e-07
+      },
+      {
+        "solution_id": 375733909536726933,
+        "source_id": 1836886632662855680,
+        "classifier_name": "Ovr",
+        "classifier_best_class_name": NaN,
+        "classifier_best_class_prob": NaN,
+        "used_in_training": false,
+        "prob_acep": 1.1920929e-06,
+        "prob_acv": 3.0755997e-05,
+        "prob_acyg": 1.4305115e-06,
+        "prob_agn": 3.5762787e-07,
+        "prob_arrd": 2.503395e-06,
+        "prob_bcep": 3.4570694e-06,
+        "prob_be_gcas": 2.503395e-06,
+        "prob_blap": 7.1525574e-07,
+        "prob_blazar": 2.7418137e-06,
+        "prob_cep": 1.13248825e-05,
+        "prob_cp": 2.7418137e-06,
+        "prob_cv": 2.9802322e-06,
+        "prob_dcep": 5.2452087e-06,
+        "prob_dsct_sxphe": 0.000100016594,
+        "prob_ea_eb": 0.0035091043,
+        "prob_ecl": 0.038462818,
+        "prob_ell": 9.417534e-06,
+        "prob_ep": 2.9802322e-06,
+        "prob_ew": 6.830692e-05,
+        "prob_galaxy": 1.1920929e-06,
+        "prob_gdor": 2.861023e-06,
+        "prob_hb": 2.2888184e-05,
+        "prob_l": 0.00013434887,
+        "prob_lpv": 0.0004988909,
+        "prob_m": 7.593632e-05,
+        "prob_microlensing": 1.4305115e-06,
+        "prob_n": 1.3113022e-06,
+        "prob_other": 0.11811876,
+        "prob_rcb": 3.2186508e-06,
+        "prob_rr": 3.2186508e-06,
+        "prob_rrab": 2.713283e-06,
+        "prob_rrc": 1.7281335e-06,
+        "prob_rrd": 5.3881154e-06,
+        "prob_rs": 1.1556457e-05,
+        "prob_rv": 7.089046e-06,
+        "prob_s": 0.0005508969,
+        "prob_sdb": 1.215032e-06,
+        "prob_sdor": 1.7273771e-06,
+        "prob_sn": 4.588437e-07,
+        "prob_solarlike": 0.004605651,
+        "prob_spb": 1.6755429e-06,
+        "prob_sxari": 3.5039432e-07,
+        "prob_syst": 4.96335e-06,
+        "prob_t2cep": 4.2412657e-06,
+        "prob_wd": 9.536743e-07,
+        "prob_wr": 9.835289e-06,
+        "prob_yso": 0.6074927,
+        "prob_zzlep": 2.5603958e-06
+      },
+      {
+        "solution_id": 375733909536726933,
+        "source_id": 446000815749652608,
+        "classifier_name": "Ovr",
+        "classifier_best_class_name": NaN,
+        "classifier_best_class_prob": NaN,
+        "used_in_training": false,
+        "prob_acep": 1.4305115e-06,
+        "prob_acv": 2.2172928e-05,
+        "prob_acyg": 1.1920929e-06,
+        "prob_agn": 3.5762787e-07,
+        "prob_arrd": 3.2186508e-06,
+        "prob_bcep": 2.1457672e-06,
+        "prob_be_gcas": 2.503395e-06,
+        "prob_blap": 2.6226044e-06,
+        "prob_blazar": 4.7683716e-06,
+        "prob_cep": 3.540516e-05,
+        "prob_cp": 2.6226044e-06,
+        "prob_cv": 2.9802322e-05,
+        "prob_dcep": 1.4662743e-05,
+        "prob_dsct_sxphe": 0.00015068054,
+        "prob_ea_eb": 0.012480974,
+        "prob_ecl": 0.05145043,
+        "prob_ell": 1.1086464e-05,
+        "prob_ep": 2.2649765e-06,
+        "prob_ew": 0.0005367398,
+        "prob_galaxy": 1.3113022e-06,
+        "prob_gdor": 1.3113022e-06,
+        "prob_hb": 8.702278e-06,
+        "prob_l": 1.2516975e-05,
+        "prob_lpv": 1.0609627e-05,
+        "prob_m": 7.5101852e-06,
+        "prob_microlensing": 4.7683716e-07,
+        "prob_n": 1.5497208e-06,
+        "prob_other": 0.014559448,
+        "prob_rcb": 9.059906e-06,
+        "prob_rr": 3.8146973e-06,
+        "prob_rrab": 7.191157e-06,
+        "prob_rrc": 1.1766547e-06,
+        "prob_rrd": 2.9104053e-06,
+        "prob_rs": 0.0002536918,
+        "prob_rv": 2.7457707e-05,
+        "prob_s": 0.0061197816,
+        "prob_sdb": 7.802304e-07,
+        "prob_sdor": 8.909218e-07,
+        "prob_sn": 1.7101972e-06,
+        "prob_solarlike": 0.0044640303,
+        "prob_spb": 1.4694525e-06,
+        "prob_sxari": 4.3696238e-07,
+        "prob_syst": 2.767468e-06,
+        "prob_t2cep": 8.364709e-06,
+        "prob_wd": 4.7683716e-07,
+        "prob_wr": 1.401358e-06,
+        "prob_yso": 0.084818065,
+        "prob_zzlep": 8.874027e-07
+      },
+      {
+        "solution_id": 375733909536726933,
+        "source_id": 2058938331676835328,
+        "classifier_name": "Ovr",
+        "classifier_best_class_name": NaN,
+        "classifier_best_class_prob": NaN,
+        "used_in_training": true,
+        "prob_acep": 9.536743e-07,
+        "prob_acv": 1.8239021e-05,
+        "prob_acyg": 1.1920929e-06,
+        "prob_agn": 2.3841858e-07,
+        "prob_arrd": 3.33786e-06,
+        "prob_bcep": 1.66893e-06,
+        "prob_be_gcas": 2.6226044e-06,
+        "prob_blap": 2.026558e-06,
+        "prob_blazar": 2.861023e-06,
+        "prob_cep": 4.351139e-05,
+        "prob_cp": 2.503395e-06,
+        "prob_cv": 1.2636185e-05,
+        "prob_dcep": 2.7418137e-06,
+        "prob_dsct_sxphe": 7.736683e-05,
+        "prob_ea_eb": 0.004368305,
+        "prob_ecl": 0.00704062,
+        "prob_ell": 3.5762787e-06,
+        "prob_ep": 2.2649765e-06,
+        "prob_ew": 0.00011086464,
+        "prob_galaxy": 1.3113022e-06,
+        "prob_gdor": 1.66893e-06,
+        "prob_hb": 1.3709068e-05,
+        "prob_l": 2.0384789e-05,
+        "prob_lpv": 3.504753e-05,
+        "prob_m": 1.8239021e-05,
+        "prob_microlensing": 3.8146973e-06,
+        "prob_n": 1.7881393e-06,
+        "prob_other": 0.010672927,
+        "prob_rcb": 0.00018686056,
+        "prob_rr": 2.3841858e-06,
+        "prob_rrab": 2.8005145e-06,
+        "prob_rrc": 1.7442188e-06,
+        "prob_rrd": 3.0835602e-06,
+        "prob_rs": 1.19027645e-05,
+        "prob_rv": 6.2589934e-05,
+        "prob_s": 0.6895964,
+        "prob_sdb": 7.532245e-07,
+        "prob_sdor": 3.2557173e-06,
+        "prob_sn": 8.696157e-07,
+        "prob_solarlike": 0.002706945,
+        "prob_spb": 1.5772862e-06,
+        "prob_sxari": 4.9950995e-07,
+        "prob_syst": 1.6437933e-05,
+        "prob_t2cep": 8.330581e-06,
+        "prob_wd": 4.7683716e-07,
+        "prob_wr": 1.0544746e-05,
+        "prob_yso": 0.553836,
+        "prob_zzlep": 1.3589969e-06
+      },
+      {
+        "solution_id": 375733909536726933,
+        "source_id": 2061031389476860928,
+        "classifier_name": "Ovr",
+        "classifier_best_class_name": NaN,
+        "classifier_best_class_prob": NaN,
+        "used_in_training": false,
+        "prob_acep": 1.66893e-06,
+        "prob_acv": 4.36306e-05,
+        "prob_acyg": 1.3113022e-06,
+        "prob_agn": 7.1525574e-07,
+        "prob_arrd": 2.9802322e-06,
+        "prob_bcep": 3.33786e-06,
+        "prob_be_gcas": 2.3841858e-06,
+        "prob_blap": 1.3113022e-06,
+        "prob_blazar": 3.2186508e-06,
+        "prob_cep": 0.00023454428,
+        "prob_cp": 3.2186508e-06,
+        "prob_cv": 5.6028366e-06,
+        "prob_dcep": 4.4345856e-05,
+        "prob_dsct_sxphe": 0.00040441751,
+        "prob_ea_eb": 0.004755676,
+        "prob_ecl": 0.008218467,
+        "prob_ell": 7.748604e-06,
+        "prob_ep": 2.026558e-06,
+        "prob_ew": 0.00025123358,
+        "prob_galaxy": 1.1920929e-06,
+        "prob_gdor": 1.66893e-06,
+        "prob_hb": 1.2993813e-05,
+        "prob_l": 1.7762184e-05,
+        "prob_lpv": 5.555153e-05,
+        "prob_m": 1.013279e-05,
+        "prob_microlensing": 1.3113022e-06,
+        "prob_n": 1.3113022e-06,
+        "prob_other": 0.006970346,
+        "prob_rcb": 1.0609627e-05,
+        "prob_rr": 3.4570694e-06,
+        "prob_rrab": 3.5562084e-06,
+        "prob_rrc": 2.5314425e-06,
+        "prob_rrd": 3.028629e-06,
+        "prob_rs": 5.5918945e-06,
+        "prob_rv": 0.0005239864,
+        "prob_s": 0.028338367,
+        "prob_sdb": 7.027651e-07,
+        "prob_sdor": 2.7348008e-06,
+        "prob_sn": 5.181174e-07,
+        "prob_solarlike": 0.0023809075,
+        "prob_spb": 1.4694525e-06,
+        "prob_sxari": 2.5863184e-07,
+        "prob_syst": 2.96421e-06,
+        "prob_t2cep": 2.1889435e-05,
+        "prob_wd": 8.34465e-07,
+        "prob_wr": 7.650747e-06,
+        "prob_yso": 0.44251668,
+        "prob_zzlep": 3.0019266e-06
+      },
+      {
+        "solution_id": 375733909536726933,
+        "source_id": 2536139400439072384,
+        "classifier_name": "Ovr",
+        "classifier_best_class_name": NaN,
+        "classifier_best_class_prob": NaN,
+        "used_in_training": false,
+        "prob_acep": 1.5497208e-06,
+        "prob_acv": 9.536743e-06,
+        "prob_acyg": 1.3113022e-06,
+        "prob_agn": 1.3113022e-06,
+        "prob_arrd": 6.0796738e-06,
+        "prob_bcep": 1.7881393e-06,
+        "prob_be_gcas": 3.9339066e-06,
+        "prob_blap": 2.861023e-06,
+        "prob_blazar": 2.6226044e-06,
+        "prob_cep": 2.861023e-06,
+        "prob_cp": 2.503395e-06,
+        "prob_cv": 3.5881996e-05,
+        "prob_dcep": 1.3113022e-06,
+        "prob_dsct_sxphe": 1.2755394e-05,
+        "prob_ea_eb": 0.007338047,
+        "prob_ecl": 0.0739032,
+        "prob_ell": 2.0384789e-05,
+        "prob_ep": 3.0994415e-06,
+        "prob_ew": 0.0003386736,
+        "prob_galaxy": 1.4305115e-06,
+        "prob_gdor": 7.867813e-06,
+        "prob_hb": 8.106232e-06,
+        "prob_l": 3.170967e-05,
+        "prob_lpv": 4.053116e-06,
+        "prob_m": 1.4424324e-05,
+        "prob_microlensing": 3.5762787e-06,
+        "prob_n": 1.3113022e-06,
+        "prob_other": 0.0024486184,
+        "prob_rcb": 7.748604e-06,
+        "prob_rr": 2.2292137e-05,
+        "prob_rrab": 1.6762135e-05,
+        "prob_rrc": 1.2026508e-05,
+        "prob_rrd": 5.2454766e-06,
+        "prob_rs": 0.004663254,
+        "prob_rv": 7.3396627e-06,
+        "prob_s": 0.00035046632,
+        "prob_sdb": 4.3613695e-06,
+        "prob_sdor": 1.3544951e-05,
+        "prob_sn": 1.2813922e-06,
+        "prob_solarlike": 0.021580458,
+        "prob_spb": 1.5350022e-06,
+        "prob_sxari": 3.6540755e-06,
+        "prob_syst": 3.3448647e-05,
+        "prob_t2cep": 3.45418e-06,
+        "prob_wd": 1.3113022e-06,
+        "prob_wr": 1.7209775e-06,
+        "prob_yso": 0.0075619817,
+        "prob_zzlep": 3.847521e-06
+      },
+      {
+        "solution_id": 375733909536726933,
+        "source_id": 3340997133336271232,
+        "classifier_name": "Ovr",
+        "classifier_best_class_name": "YSO",
+        "classifier_best_class_prob": 0.9674249,
+        "used_in_training": true,
+        "prob_acep": 1.3113022e-06,
+        "prob_acv": 1.001358e-05,
+        "prob_acyg": 1.3113022e-06,
+        "prob_agn": 1.5497208e-06,
+        "prob_arrd": 3.2186508e-06,
+        "prob_bcep": 3.8146973e-06,
+        "prob_be_gcas": 2.6226044e-06,
+        "prob_blap": 8.583069e-06,
+        "prob_blazar": 2.7418137e-06,
+        "prob_cep": 7.2717667e-06,
+        "prob_cp": 2.503395e-06,
+        "prob_cv": 4.6491623e-06,
+        "prob_dcep": 1.1920929e-06,
+        "prob_dsct_sxphe": 2.1219254e-05,
+        "prob_ea_eb": 0.0020713806,
+        "prob_ecl": 0.0041748285,
+        "prob_ell": 7.6293945e-06,
+        "prob_ep": 3.695488e-06,
+        "prob_ew": 0.0003271103,
+        "prob_galaxy": 1.1920929e-06,
+        "prob_gdor": 2.2649765e-06,
+        "prob_hb": 6.67572e-06,
+        "prob_l": 1.2636185e-05,
+        "prob_lpv": 9.655952e-06,
+        "prob_m": 1.2993813e-05,
+        "prob_microlensing": 7.1525574e-07,
+        "prob_n": 1.7881393e-06,
+        "prob_other": 0.002801299,
+        "prob_rcb": 0.00021833181,
+        "prob_rr": 1.3947487e-05,
+        "prob_rrab": 7.4975683e-06,
+        "prob_rrc": 1.5242497e-06,
+        "prob_rrd": 3.5078292e-06,
+        "prob_rs": 0.002786446,
+        "prob_rv": 3.4646873e-05,
+        "prob_s": 1.0499411e-05,
+        "prob_sdb": 1.0406765e-06,
+        "prob_sdor": 1.6569526e-06,
+        "prob_sn": 1.4217926e-06,
+        "prob_solarlike": 0.0033668876,
+        "prob_spb": 1.5962364e-06,
+        "prob_sxari": 4.7149717e-07,
+        "prob_syst": 8.282607e-06,
+        "prob_t2cep": 8.157201e-06,
+        "prob_wd": 4.7683716e-07,
+        "prob_wr": 1.2750729e-06,
+        "prob_yso": 0.9674249,
+        "prob_zzlep": 8.924609e-07
+      },
+      {
+        "solution_id": 375733909536726933,
+        "source_id": 3340997133336271232,
+        "classifier_name": "OvrCv",
+        "classifier_best_class_name": "YSO",
+        "classifier_best_class_prob": 0.9965399,
+        "used_in_training": true,
+        "prob_acep": 1.9073486e-06,
+        "prob_acv": 5.2452087e-06,
+        "prob_acyg": 1.66893e-06,
+        "prob_agn": 3.33786e-06,
+        "prob_arrd": 4.529953e-06,
+        "prob_bcep": 1.9073486e-06,
+        "prob_be_gcas": 3.2186508e-06,
+        "prob_blap": 4.053116e-06,
+        "prob_blazar": 3.4570694e-06,
+        "prob_cep": 1.001358e-05,
+        "prob_cp": 3.33786e-06,
+        "prob_cv": 1.2755394e-05,
+        "prob_dcep": 1.1920929e-06,
+        "prob_dsct_sxphe": 1.2278557e-05,
+        "prob_ea_eb": 0.010199726,
+        "prob_ecl": 0.003883481,
+        "prob_ell": 1.9907951e-05,
+        "prob_ep": 3.2186508e-06,
+        "prob_ew": 0.00014960766,
+        "prob_galaxy": 1.3113022e-06,
+        "prob_gdor": 2.3841858e-06,
+        "prob_hb": 8.225441e-06,
+        "prob_l": 1.5854836e-05,
+        "prob_lpv": 1.04904175e-05,
+        "prob_m": 2.0384789e-05,
+        "prob_microlensing": 3.5762787e-07,
+        "prob_n": 1.9073486e-06,
+        "prob_other": 0.0011169314,
+        "prob_rcb": 0.0004182458,
+        "prob_rr": 2.503395e-06,
+        "prob_rrab": 6.8244117e-06,
+        "prob_rrc": 2.4595229e-06,
+        "prob_rrd": 3.874241e-06,
+        "prob_rs": 0.0029415903,
+        "prob_rv": 0.00014032923,
+        "prob_s": 2.1918575e-05,
+        "prob_sdb": 1.1692362e-06,
+        "prob_sdor": 2.9710475e-06,
+        "prob_sn": 1.9725323e-06,
+        "prob_solarlike": 0.0035548806,
+        "prob_spb": 1.9138745e-06,
+        "prob_sxari": 3.918142e-07,
+        "prob_syst": 8.815893e-06,
+        "prob_t2cep": 5.276609e-06,
+        "prob_wd": 8.34465e-07,
+        "prob_wr": 2.0382918e-06,
+        "prob_yso": 0.9965399,
+        "prob_zzlep": 1.5590695e-06
+      },
+      {
+        "solution_id": 375733909536726933,
+        "source_id": 2061363785601201280,
+        "classifier_name": "Ovr",
+        "classifier_best_class_name": NaN,
+        "classifier_best_class_prob": NaN,
+        "used_in_training": false,
+        "prob_acep": 2.7418137e-06,
+        "prob_acv": 3.325939e-05,
+        "prob_acyg": 1.5497208e-06,
+        "prob_agn": 3.5762787e-07,
+        "prob_arrd": 4.6491623e-06,
+        "prob_bcep": 2.026558e-06,
+        "prob_be_gcas": 2.6226044e-06,
+        "prob_blap": 1.1920929e-06,
+        "prob_blazar": 4.2915344e-06,
+        "prob_cep": 1.5497208e-05,
+        "prob_cp": 2.503395e-06,
+        "prob_cv": 4.7683716e-06,
+        "prob_dcep": 2.1457672e-06,
+        "prob_dsct_sxphe": 2.3722649e-05,
+        "prob_ea_eb": 0.019910932,
+        "prob_ecl": 0.38853014,
+        "prob_ell": 1.2755394e-05,
+        "prob_ep": 2.3841858e-06,
+        "prob_ew": 0.00010097027,
+        "prob_galaxy": 1.3113022e-06,
+        "prob_gdor": 1.5497208e-06,
+        "prob_hb": 4.1127205e-05,
+        "prob_l": 1.9311905e-05,
+        "prob_lpv": 1.1444092e-05,
+        "prob_m": 1.3113022e-05,
+        "prob_microlensing": 5.733967e-05,
+        "prob_n": 2.026558e-06,
+        "prob_other": 0.0192222,
+        "prob_rcb": 2.3841858e-05,
+        "prob_rr": 1.3113022e-05,
+        "prob_rrab": 5.6220047e-06,
+        "prob_rrc": 6.014595e-06,
+        "prob_rrd": 3.4742798e-06,
+        "prob_rs": 2.3087037e-05,
+        "prob_rv": 7.30166e-05,
+        "prob_s": 0.0005061337,
+        "prob_sdb": 8.80036e-07,
+        "prob_sdor": 4.012909e-06,
+        "prob_sn": 1.8229432e-06,
+        "prob_solarlike": 0.0015944839,
+        "prob_spb": 1.7373427e-06,
+        "prob_sxari": 6.74937e-07,
+        "prob_syst": 1.2685265e-05,
+        "prob_t2cep": 3.7337147e-06,
+        "prob_wd": 3.5762787e-07,
+        "prob_wr": 2.394499e-06,
+        "prob_yso": 0.007665217,
+        "prob_zzlep": 1.3589969e-06
+      },
+      {
+        "solution_id": 375733909536726933,
+        "source_id": 2058938331676835328,
+        "classifier_name": "OvrCv",
+        "classifier_best_class_name": NaN,
+        "classifier_best_class_prob": NaN,
+        "used_in_training": true,
+        "prob_acep": 9.536743e-07,
+        "prob_acv": 1.8239021e-05,
+        "prob_acyg": 1.1920929e-06,
+        "prob_agn": 2.3841858e-07,
+        "prob_arrd": 3.33786e-06,
+        "prob_bcep": 1.66893e-06,
+        "prob_be_gcas": 2.6226044e-06,
+        "prob_blap": 2.026558e-06,
+        "prob_blazar": 2.861023e-06,
+        "prob_cep": 4.351139e-05,
+        "prob_cp": 2.503395e-06,
+        "prob_cv": 1.2636185e-05,
+        "prob_dcep": 2.7418137e-06,
+        "prob_dsct_sxphe": 7.736683e-05,
+        "prob_ea_eb": 0.004368305,
+        "prob_ecl": 0.00704062,
+        "prob_ell": 3.5762787e-06,
+        "prob_ep": 2.2649765e-06,
+        "prob_ew": 0.00011086464,
+        "prob_galaxy": 1.3113022e-06,
+        "prob_gdor": 1.66893e-06,
+        "prob_hb": 1.3709068e-05,
+        "prob_l": 2.0384789e-05,
+        "prob_lpv": 3.504753e-05,
+        "prob_m": 1.8239021e-05,
+        "prob_microlensing": 3.8146973e-06,
+        "prob_n": 1.7881393e-06,
+        "prob_other": 0.010672927,
+        "prob_rcb": 0.00018686056,
+        "prob_rr": 2.3841858e-06,
+        "prob_rrab": 2.8005145e-06,
+        "prob_rrc": 1.7442188e-06,
+        "prob_rrd": 3.0835602e-06,
+        "prob_rs": 1.19027645e-05,
+        "prob_rv": 6.2589934e-05,
+        "prob_s": 0.007019954,
+        "prob_sdb": 7.532245e-07,
+        "prob_sdor": 3.2557173e-06,
+        "prob_sn": 8.696157e-07,
+        "prob_solarlike": 0.002706945,
+        "prob_spb": 1.5772862e-06,
+        "prob_sxari": 4.9950995e-07,
+        "prob_syst": 1.6437933e-05,
+        "prob_t2cep": 8.330581e-06,
+        "prob_wd": 4.7683716e-07,
+        "prob_wr": 1.0544746e-05,
+        "prob_yso": 0.553836,
+        "prob_zzlep": 1.3589969e-06
+      }
+    ],
+    "vari_tables": [
+      "gaiadr4.vari_rrlyrae",
+      "gaiadr4.vari_agn",
+      "gaiadr4.vari_cepheid",
+      "gaiadr4.vari_classifier_feature",
+      "gaiadr4.vari_classifier_result",
+      "gaiadr4.vari_compact_companion",
+      "gaiadr4.vari_eclipsing_binary",
+      "gaiadr4.vari_flaring_star",
+      "gaiadr4.vari_gvd_classifier_feature",
+      "gaiadr4.vari_long_period_variable",
+      "gaiadr4.vari_microlensing",
+      "gaiadr4.vari_planetary_transit",
+      "gaiadr4.vari_pms_oscillator",
+      "gaiadr4.vari_rad_vel_statistics",
+      "gaiadr4.vari_rotation_modulation",
+      "gaiadr4.vari_short_timescale",
+      "gaiadr4.vari_summary",
+      "gaiadr4.vari_unsupervised",
+      "gaiadr4.vari_yso"
+    ]
+  },
+  "ir_neighbors_20arcsec": {
+    "2536139400439072384": {
+      "gaia_dr4_error": "HTTP Error 503: Service Unavailable",
+      "2MASS": [
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <DESCRIPTION>Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service</DESCRIPTION>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <RESOURCE type=\"results\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">UsageFault: BAD_REQUEST: ORA-01722: invalid number"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</INFO>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  </RESOURCE>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</VOTABLE>"
+        }
+      ],
+      "2MASS_error": "'sep_arcsec'",
+      "AllWISE": [
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <DESCRIPTION>Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service</DESCRIPTION>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <RESOURCE type=\"results\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">UsageFault: BAD_REQUEST: ORA-01722: invalid number"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</INFO>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  </RESOURCE>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</VOTABLE>"
+        }
+      ],
+      "AllWISE_error": "'sep_arcsec'",
+      "CatWISE2020": [
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <DESCRIPTION>Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service</DESCRIPTION>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <RESOURCE type=\"results\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">UsageFault: BAD_REQUEST: ORA-01722: invalid number"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</INFO>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  </RESOURCE>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</VOTABLE>"
+        }
+      ],
+      "CatWISE2020_error": "'sep_arcsec'",
+      "unWISE_error": "The read operation timed out"
+    },
+    "2061363785601201280": {
+      "gaia_dr4_error": "HTTP Error 503: Service Unavailable",
+      "2MASS": [
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <DESCRIPTION>Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service</DESCRIPTION>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <RESOURCE type=\"results\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">UsageFault: BAD_REQUEST: ORA-01722: invalid number"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</INFO>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  </RESOURCE>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</VOTABLE>"
+        }
+      ],
+      "2MASS_error": "'sep_arcsec'",
+      "AllWISE": [
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <DESCRIPTION>Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service</DESCRIPTION>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <RESOURCE type=\"results\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">UsageFault: BAD_REQUEST: ORA-01722: invalid number"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</INFO>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  </RESOURCE>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</VOTABLE>"
+        }
+      ],
+      "AllWISE_error": "'sep_arcsec'",
+      "CatWISE2020": [
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <DESCRIPTION>Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service</DESCRIPTION>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <RESOURCE type=\"results\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">UsageFault: BAD_REQUEST: ORA-01722: invalid number"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</INFO>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  </RESOURCE>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</VOTABLE>"
+        }
+      ],
+      "CatWISE2020_error": "'sep_arcsec'",
+      "unWISE_error": "The read operation timed out"
+    },
+    "3340997133336271232": {
+      "gaia_dr4_error": "HTTP Error 503: Service Unavailable",
+      "2MASS": [
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <DESCRIPTION>Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service</DESCRIPTION>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <RESOURCE type=\"results\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">UsageFault: BAD_REQUEST: ORA-01722: invalid number"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</INFO>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  </RESOURCE>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</VOTABLE>"
+        }
+      ],
+      "2MASS_error": "'sep_arcsec'",
+      "AllWISE": [
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <DESCRIPTION>Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service</DESCRIPTION>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <RESOURCE type=\"results\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">UsageFault: BAD_REQUEST: ORA-01722: invalid number"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</INFO>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  </RESOURCE>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</VOTABLE>"
+        }
+      ],
+      "AllWISE_error": "'sep_arcsec'",
+      "CatWISE2020": [
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <DESCRIPTION>Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service</DESCRIPTION>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <RESOURCE type=\"results\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">UsageFault: BAD_REQUEST: ORA-01722: invalid number"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</INFO>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  </RESOURCE>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</VOTABLE>"
+        }
+      ],
+      "CatWISE2020_error": "'sep_arcsec'",
+      "unWISE_error": "The read operation timed out"
+    },
+    "446000815749652608": {
+      "gaia_dr4": [
+        {
+          "source_id": 446000815749652608,
+          "ra": 49.49183787682831,
+          "dec": 52.23691012393779,
+          "phot_g_mean_mag": 15.902355,
+          "bp_rp": 1.64538,
+          "parallax": 0.5815791172677631,
+          "sep_arcsec": 0.0005223136378391421
+        },
+        {
+          "source_id": 446000811452503680,
+          "ra": 49.49257724377389,
+          "dec": 52.23480659914785,
+          "phot_g_mean_mag": 17.632395,
+          "bp_rp": 2.3483639,
+          "parallax": 0.5797234792979767,
+          "sep_arcsec": 7.745651121830985
+        },
+        {
+          "source_id": 446000815749652483,
+          "ra": 49.48798509750144,
+          "dec": 52.23804548748021,
+          "phot_g_mean_mag": 20.91,
+          "bp_rp": NaN,
+          "parallax": -1.0166640429561316,
+          "sep_arcsec": 9.426553175309856
+        },
+        {
+          "source_id": 446000815749652480,
+          "ra": 49.48787993978885,
+          "dec": 52.23795636114727,
+          "phot_g_mean_mag": 16.158089,
+          "bp_rp": 1.964634,
+          "parallax": 0.6512414131631258,
+          "sep_arcsec": 9.504315078487506
+        },
+        {
+          "source_id": 446000815747129472,
+          "ra": 49.48894779108458,
+          "dec": 52.2344576274533,
+          "phot_g_mean_mag": 20.451195,
+          "bp_rp": 1.913271,
+          "parallax": 0.8179341877041524,
+          "sep_arcsec": 10.887875580845376
+        },
+        {
+          "source_id": 446000811452504704,
+          "ra": 49.48605192426552,
+          "dec": 52.2408903334343,
+          "phot_g_mean_mag": 19.904713,
+          "bp_rp": 2.0319252,
+          "parallax": 0.4300087656615775,
+          "sep_arcsec": 19.18414121312837
+        }
+      ],
+      "2MASS_error": "The read operation timed out",
+      "AllWISE": [
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <DESCRIPTION>Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service</DESCRIPTION>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <RESOURCE type=\"results\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">UsageFault: BAD_REQUEST: ORA-01722: invalid number"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</INFO>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  </RESOURCE>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</VOTABLE>"
+        }
+      ],
+      "AllWISE_error": "'sep_arcsec'",
+      "CatWISE2020": [
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <DESCRIPTION>Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service</DESCRIPTION>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <RESOURCE type=\"results\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">UsageFault: BAD_REQUEST: ORA-01722: invalid number"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</INFO>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  </RESOURCE>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</VOTABLE>"
+        }
+      ],
+      "CatWISE2020_error": "'sep_arcsec'",
+      "unWISE_error": "The read operation timed out"
+    },
+    "2058938331676835328": {
+      "gaia_dr4": [
+        {
+          "source_id": 2058938331676835328,
+          "ra": 302.52640363830983,
+          "dec": 35.603432230777976,
+          "phot_g_mean_mag": 15.995173,
+          "bp_rp": 1.7631855,
+          "parallax": 0.529966626970981,
+          "sep_arcsec": 0.0013457468184546
+        },
+        {
+          "source_id": 2058938331660887552,
+          "ra": 302.5231644578854,
+          "dec": 35.60428629881265,
+          "phot_g_mean_mag": 20.54576,
+          "bp_rp": 2.7470016,
+          "parallax": 0.6188478662377541,
+          "sep_arcsec": 9.9684929354881
+        },
+        {
+          "source_id": 2058938327351631616,
+          "ra": 302.5295969956813,
+          "dec": 35.60487762251264,
+          "phot_g_mean_mag": 19.234812,
+          "bp_rp": 3.17091,
+          "parallax": 0.0247699791566635,
+          "sep_arcsec": 10.697223169620235
+        },
+        {
+          "source_id": 2058937575748420736,
+          "ra": 302.5281508994775,
+          "dec": 35.600806910810014,
+          "phot_g_mean_mag": 21.052942,
+          "bp_rp": 2.6163063,
+          "parallax": -2.2747231003964874,
+          "sep_arcsec": 10.74498241891433
+        },
+        {
+          "source_id": 2058938331660894080,
+          "ra": 302.5300088002824,
+          "dec": 35.60496440451012,
+          "phot_g_mean_mag": 20.982372,
+          "bp_rp": NaN,
+          "parallax": -0.8527429769437538,
+          "sep_arcsec": 11.906430187901485
+        },
+        {
+          "source_id": 2058937575746631296,
+          "ra": 302.53017934489986,
+          "dec": 35.601971947738136,
+          "phot_g_mean_mag": 19.886383,
+          "bp_rp": 2.4652786,
+          "parallax": 0.1679370259835003,
+          "sep_arcsec": 12.237031888703296
+        },
+        {
+          "source_id": 2058938327350717696,
+          "ra": 302.5231649247935,
+          "dec": 35.600959299439715,
+          "phot_g_mean_mag": 17.665201,
+          "bp_rp": 2.3777695,
+          "parallax": -0.011981373295829,
+          "sep_arcsec": 13.005028900160276
+        },
+        {
+          "source_id": 2058938331660908160,
+          "ra": 302.5272729320053,
+          "dec": 35.607285066124064,
+          "phot_g_mean_mag": 20.224072,
+          "bp_rp": 2.8502102,
+          "parallax": 1.286249392483816,
+          "sep_arcsec": 14.102278177000304
+        },
+        {
+          "source_id": 2058938331660871680,
+          "ra": 302.52178649982176,
+          "dec": 35.60208604386723,
+          "phot_g_mean_mag": 19.73542,
+          "bp_rp": 2.0420284,
+          "parallax": -0.0210989823792375,
+          "sep_arcsec": 14.35801813686709
+        },
+        {
+          "source_id": 2058938331662999040,
+          "ra": 302.521375437984,
+          "dec": 35.60399716733915,
+          "phot_g_mean_mag": 21.050161,
+          "bp_rp": 1.3149605,
+          "parallax": 3.126332536863785,
+          "sep_arcsec": 14.85869443789294
+        },
+        {
+          "source_id": 2058938331676836480,
+          "ra": 302.52141253138245,
+          "dec": 35.60467776524212,
+          "phot_g_mean_mag": 17.07846,
+          "bp_rp": 1.9862251,
+          "parallax": 0.1060744296287445,
+          "sep_arcsec": 15.282933833805568
+        },
+        {
+          "source_id": 2058937575746608768,
+          "ra": 302.52638400970847,
+          "dec": 35.59881238337741,
+          "phot_g_mean_mag": 19.964638,
+          "bp_rp": 2.1756248,
+          "parallax": 0.7142255280638373,
+          "sep_arcsec": 16.63072278034983
+        },
+        {
+          "source_id": 2058938366036576384,
+          "ra": 302.530920849392,
+          "dec": 35.6065104057934,
+          "phot_g_mean_mag": 17.778347,
+          "bp_rp": 2.1528893,
+          "parallax": 0.2440230137374499,
+          "sep_arcsec": 17.251210328623838
+        },
+        {
+          "source_id": 2058938331660912000,
+          "ra": 302.5260775410841,
+          "dec": 35.608321253800106,
+          "phot_g_mean_mag": 20.386946,
+          "bp_rp": 3.2357883,
+          "parallax": -0.1304150337161455,
+          "sep_arcsec": 17.627231132957395
+        },
+        {
+          "source_id": 2058937575747972736,
+          "ra": 302.52714947713423,
+          "dec": 35.59857297768072,
+          "phot_g_mean_mag": 20.801264,
+          "bp_rp": NaN,
+          "parallax": 1.1319060425908392,
+          "sep_arcsec": 17.628058696991253
+        },
+        {
+          "source_id": 2058938331660851712,
+          "ra": 302.524458258122,
+          "dec": 35.59875173885985,
+          "phot_g_mean_mag": 19.887318,
+          "bp_rp": 2.267662,
+          "parallax": 0.2106328575688335,
+          "sep_arcsec": 17.78551807834992
+        },
+        {
+          "source_id": 2058938366022400896,
+          "ra": 302.5302124488356,
+          "dec": 35.60729628380963,
+          "phot_g_mean_mag": 21.168827,
+          "bp_rp": 1.5442104,
+          "parallax": -4.300892207303542,
+          "sep_arcsec": 17.82660294058857
+        },
+        {
+          "source_id": 2058937575762586112,
+          "ra": 302.5286805451412,
+          "dec": 35.59848724820081,
+          "phot_g_mean_mag": 20.068504,
+          "bp_rp": 2.267418,
+          "parallax": 0.1905201702892536,
+          "sep_arcsec": 19.007493223157255
+        },
+        {
+          "source_id": 2058938331660849280,
+          "ra": 302.52379163619844,
+          "dec": 35.598518847779545,
+          "phot_g_mean_mag": 20.689531,
+          "bp_rp": NaN,
+          "parallax": 0.8153991288204747,
+          "sep_arcsec": 19.26952562068254
+        },
+        {
+          "source_id": 2058938331662668928,
+          "ra": 302.5200041548887,
+          "dec": 35.60195690760808,
+          "phot_g_mean_mag": 20.610891,
+          "bp_rp": 1.9480228,
+          "parallax": 0.207631026775656,
+          "sep_arcsec": 19.47089706524387
+        }
+      ],
+      "2MASS": [
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <DESCRIPTION>Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service</DESCRIPTION>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <RESOURCE type=\"results\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">UsageFault: BAD_REQUEST: ORA-01722: invalid number"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</INFO>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  </RESOURCE>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</VOTABLE>"
+        }
+      ],
+      "2MASS_error": "'sep_arcsec'",
+      "AllWISE": [
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <DESCRIPTION>Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service</DESCRIPTION>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <RESOURCE type=\"results\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">UsageFault: BAD_REQUEST: ORA-01722: invalid number"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</INFO>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  </RESOURCE>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</VOTABLE>"
+        }
+      ],
+      "AllWISE_error": "'sep_arcsec'",
+      "CatWISE2020": [
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <DESCRIPTION>Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service</DESCRIPTION>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <RESOURCE type=\"results\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">UsageFault: BAD_REQUEST: ORA-01722: invalid number"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</INFO>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  </RESOURCE>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</VOTABLE>"
+        }
+      ],
+      "CatWISE2020_error": "'sep_arcsec'",
+      "unWISE_error": "The read operation timed out"
+    },
+    "1836886632662855680": {
+      "gaia_dr4": [
+        {
+          "source_id": 1836886632662855680,
+          "ra": 302.5974826498507,
+          "dec": 28.37035573302856,
+          "phot_g_mean_mag": 15.112463,
+          "bp_rp": 2.1748333,
+          "parallax": 0.7658322089957115,
+          "sep_arcsec": 0.0014676169826068
+        },
+        {
+          "source_id": 1836886632659558016,
+          "ra": 302.5960296096283,
+          "dec": 28.36967613582297,
+          "phot_g_mean_mag": 21.250156,
+          "bp_rp": 3.0066051,
+          "parallax": NaN,
+          "sep_arcsec": 5.213954183313355
+        },
+        {
+          "source_id": 1836886632659312384,
+          "ra": 302.5998471750135,
+          "dec": 28.37279174876505,
+          "phot_g_mean_mag": 21.167448,
+          "bp_rp": 4.219923,
+          "parallax": 3.610685586404373,
+          "sep_arcsec": 11.531304868143575
+        },
+        {
+          "source_id": 1836886632661256704,
+          "ra": 302.5950056189281,
+          "dec": 28.367945380514065,
+          "phot_g_mean_mag": 21.170897,
+          "bp_rp": 2.3222942,
+          "parallax": -7.822891394624688,
+          "sep_arcsec": 11.700205383057025
+        },
+        {
+          "source_id": 1836886632659119360,
+          "ra": 302.6012757002978,
+          "dec": 28.3712491381125,
+          "phot_g_mean_mag": 21.038532,
+          "bp_rp": 3.4148808,
+          "parallax": 5.537183275897794,
+          "sep_arcsec": 12.436604928536177
+        },
+        {
+          "source_id": 1836886632660568064,
+          "ra": 302.5999273613071,
+          "dec": 28.373748609675896,
+          "phot_g_mean_mag": 21.250525,
+          "bp_rp": NaN,
+          "parallax": -17.919553549149068,
+          "sep_arcsec": 14.46084993431244
+        },
+        {
+          "source_id": 1836883677721619584,
+          "ra": 302.60148742519334,
+          "dec": 28.36831205051311,
+          "phot_g_mean_mag": 20.78195,
+          "bp_rp": 2.4606628,
+          "parallax": 0.1287215639622969,
+          "sep_arcsec": 14.6643438318038
+        },
+        {
+          "source_id": 1836883673425799296,
+          "ra": 302.597724772671,
+          "dec": 28.36604417255813,
+          "phot_g_mean_mag": 20.263697,
+          "bp_rp": 3.74337,
+          "parallax": -0.1905390156684241,
+          "sep_arcsec": 15.54146045983448
+        },
+        {
+          "source_id": 1836886628363298816,
+          "ra": 302.59498999890843,
+          "dec": 28.374123747679683,
+          "phot_g_mean_mag": 18.830736,
+          "bp_rp": 2.47616,
+          "parallax": 0.5241684029389999,
+          "sep_arcsec": 15.695147993720845
+        },
+        {
+          "source_id": 1836886632659119488,
+          "ra": 302.60077544419227,
+          "dec": 28.3736524347323,
+          "phot_g_mean_mag": 21.009588,
+          "bp_rp": 3.5711708,
+          "parallax": 1.7676234356118816,
+          "sep_arcsec": 15.798566820078886
+        },
+        {
+          "source_id": 1836886628360748672,
+          "ra": 302.59262952770115,
+          "dec": 28.371883724122263,
+          "phot_g_mean_mag": 18.419304,
+          "bp_rp": 2.3738174,
+          "parallax": 0.6534720224794227,
+          "sep_arcsec": 16.32798339667733
+        },
+        {
+          "source_id": 1836886632662856576,
+          "ra": 302.5937540839976,
+          "dec": 28.3740930810816,
+          "phot_g_mean_mag": 17.62278,
+          "bp_rp": 2.3511333,
+          "parallax": 0.4632434812756224,
+          "sep_arcsec": 17.902790730432827
+        },
+        {
+          "source_id": 1836886598299383040,
+          "ra": 302.5923089819529,
+          "dec": 28.36826084148197,
+          "phot_g_mean_mag": 21.019997,
+          "bp_rp": 2.0359516,
+          "parallax": 1.1444258005438583,
+          "sep_arcsec": 18.041774922260625
+        },
+        {
+          "source_id": 1836886594003560192,
+          "ra": 302.59267767056923,
+          "dec": 28.36738135609562,
+          "phot_g_mean_mag": 20.221916,
+          "bp_rp": 2.7524452,
+          "parallax": 0.9047981357866648,
+          "sep_arcsec": 18.61117831350914
+        },
+        {
+          "source_id": 1836886598297372672,
+          "ra": 302.59171231754505,
+          "dec": 28.36895371498196,
+          "phot_g_mean_mag": 20.652096,
+          "bp_rp": 2.9263382,
+          "parallax": -0.6589259010234987,
+          "sep_arcsec": 18.96372712875037
+        },
+        {
+          "source_id": 1836886628362020864,
+          "ra": 302.60205470833426,
+          "dec": 28.374177173490683,
+          "phot_g_mean_mag": 18.994421,
+          "bp_rp": 3.2952538,
+          "parallax": -0.075622134002831,
+          "sep_arcsec": 19.973436291837256
+        }
+      ],
+      "2MASS": [
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <DESCRIPTION>Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service</DESCRIPTION>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <RESOURCE type=\"results\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">UsageFault: BAD_REQUEST: ORA-01722: invalid number"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</INFO>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  </RESOURCE>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</VOTABLE>"
+        }
+      ],
+      "2MASS_error": "'sep_arcsec'",
+      "AllWISE": [
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <DESCRIPTION>Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service</DESCRIPTION>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <RESOURCE type=\"results\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">UsageFault: BAD_REQUEST: ORA-01722: invalid number"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</INFO>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  </RESOURCE>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</VOTABLE>"
+        }
+      ],
+      "AllWISE_error": "'sep_arcsec'",
+      "CatWISE2020": [
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <DESCRIPTION>Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service</DESCRIPTION>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  <RESOURCE type=\"results\">"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "    <INFO name=\"QUERY_STATUS\" value=\"ERROR\">UsageFault: BAD_REQUEST: ORA-01722: invalid number"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</INFO>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "  </RESOURCE>"
+        },
+        {
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>": "</VOTABLE>"
+        }
+      ],
+      "CatWISE2020_error": "'sep_arcsec'",
+      "unWISE_error": "The read operation timed out"
+    }
+  }
+}

@@ -54,6 +54,61 @@ def planck_nu_shape(lam_um: np.ndarray, teff_k: float) -> np.ndarray:
     return b_nu / max(float(b0), 1e-30)
 
 
+def ccm89_a_lambda_over_av(lam_um: np.ndarray, r_v: float = 3.1) -> np.ndarray:
+    """Cardelli, Clayton & Mathis (1989, ApJ 345, 245) extinction law A_lambda / A_V.
+
+    Covers optical/NIR (0.30-0.91 um, x in [1.1, 3.3] um^-1) and infrared
+    (0.91-12 um, x <= 1.1 um^-1) with smooth power-law IR extension.
+    """
+    lam = np.asarray(lam_um, dtype=np.float64)
+    x = 1.0 / np.maximum(lam, 0.125)
+    a = np.zeros_like(x, dtype=np.float64)
+    b = np.zeros_like(x, dtype=np.float64)
+
+    # Infrared (x <= 1.1 um^-1, lambda >= 0.909 um)
+    m_ir = x <= 1.1
+    if np.any(m_ir):
+        xi = np.maximum(x[m_ir], 0.05)
+        a[m_ir] = 0.574 * (xi ** 1.61)
+        b[m_ir] = -0.527 * (xi ** 1.61)
+
+    # Optical / NIR (1.1 < x <= 3.3 um^-1, 0.303 <= lambda < 0.909 um)
+    m_opt = (x > 1.1) & (x <= 3.3)
+    if np.any(m_opt):
+        y = x[m_opt] - 1.82
+        a[m_opt] = (
+            1.0
+            + 0.17699 * y
+            - 0.50447 * (y**2)
+            - 0.02427 * (y**3)
+            + 0.72085 * (y**4)
+            + 0.01979 * (y**5)
+            - 0.77530 * (y**6)
+            + 0.32999 * (y**7)
+        )
+        b[m_opt] = (
+            1.41338 * y
+            + 2.28305 * (y**2)
+            + 1.07233 * (y**3)
+            - 5.38434 * (y**4)
+            - 0.62251 * (y**5)
+            + 5.30260 * (y**6)
+            - 2.09002 * (y**7)
+        )
+
+    # Near-UV fallback (x > 3.3)
+    m_uv = x > 3.3
+    if np.any(m_uv):
+        xu = np.minimum(x[m_uv], 8.0)
+        fa = np.where(xu >= 5.9, -0.04473 * (xu - 5.9) ** 2 - 0.009779 * (xu - 5.9) ** 3, 0.0)
+        fb = np.where(xu >= 5.9, 0.2130 * (xu - 5.9) ** 2 + 0.1207 * (xu - 5.9) ** 3, 0.0)
+        a[m_uv] = 1.752 - 0.316 * xu - 0.104 / ((xu - 4.67) ** 2 + 0.341) + fa
+        b[m_uv] = -3.090 + 1.825 * xu + 1.206 / ((xu - 4.62) ** 2 + 0.263) + fb
+
+    return np.maximum(a + b / float(r_v), 0.0)
+
+
+
 def segment_rare_deep_dip(
     mjd: np.ndarray,
     mag: np.ndarray,
@@ -343,12 +398,19 @@ def analyze_spherex_dust_ice_pah(
     flux_err_mjy: np.ndarray,
     teff_init_k: float = 4200.0,
     xcal_frac_floor: float = 0.08,
+    av_max: float = 0.0,
+    teff_prior_k: Optional[float] = None,
+    teff_prior_sigma_k: float = 350.0,
+    r_v: float = 3.1,
+    t_dust_max_k: float = 2000.0,
 ) -> Dict[str, float]:
     """
-    SPHEREx DR1 (0.75-5.0 um) + 2MASS/optical continuum & spectral-feature audit (Section 3.3):
-      1. Star-only photosphere H0 vs. Star + Warm Dust Blackbody (250-1400 K) H1 -> delta_bic_dust, t_dust_k
+    SPHEREx DR1 (0.75-5.0 um) + 2MASS/optical continuum & spectral-feature audit (v1.1):
+      1. Reddened Star-only photosphere H0 (with CCM89 A_V in [0, av_max] and optional
+         Gaia T_eff prior) vs. Reddened Star + Warm Dust Blackbody (200-2000 K) H1
+         -> delta_bic_dust, t_dust_k, av_fit_h0, av_fit_h1, teff_h0_k, teff_h1_k
       2. 3.05 um H2O water-ice absorption optical depth tau_305 & Z_305
-      3. 3.29 um PAH emission excess ew_329 & Z_pah
+      3. 3.29 um PAH emission excess Z_pah
       4. 4.27 um CO2 ice absorption optical depth tau_427 & Z_427
     """
     lam = np.asarray(lam_um, dtype=np.float64)
@@ -369,6 +431,12 @@ def analyze_spherex_dust_ice_pah(
             "tau_427": 0.0,
             "z_427": 0.0,
             "teff_fit_k": np.nan,
+            "teff_h0_k": np.nan,
+            "teff_h1_k": np.nan,
+            "av_fit_h0": 0.0,
+            "av_fit_h1": 0.0,
+            "chi2_h0": np.nan,
+            "chi2_h1": np.nan,
         }
 
     # Include cross-calibration error floor so ~8% SPHEREx/2MASS offsets never trigger false dust
@@ -385,83 +453,175 @@ def analyze_spherex_dust_ice_pah(
 
     lc, fc, sc = lam[cont_mask], flx[cont_mask], sig[cont_mask]
     n_c = int(len(lc))
+    k_lam_all = ccm89_a_lambda_over_av(lam, r_v=r_v)
+    k_lam_c = k_lam_all[cont_mask]
+    use_av = bool(av_max > 0.0)
+    use_tprior = bool(teff_prior_k is not None and np.isfinite(teff_prior_k) and teff_prior_sigma_k > 0)
+    t_start = float(teff_prior_k) if use_tprior else float(teff_init_k)
+    t_start = float(np.clip(t_start, 2600.0, 9500.0))
 
-    # H0: Single-star Planck photosphere (A_star, T_eff)
-    def chi2_h0(params):
-        log_a, teff = params
-        if not (2200.0 <= teff <= 12000.0):
-            return 1e12
-        mod = np.exp(log_a) * planck_nu_shape(lc, teff)
-        return float(np.sum(((fc - mod) / sc) ** 2))
+    def _teff_penalty(teff: float) -> float:
+        if not use_tprior:
+            return 0.0
+        return float(((teff - float(teff_prior_k)) / float(teff_prior_sigma_k)) ** 2)
 
-    res0 = minimize(
-        chi2_h0,
-        x0=[np.log(max(float(np.median(fc)), 1e-4)), float(np.clip(teff_init_k, 2600.0, 9500.0))],
-        method="Nelder-Mead",
-        options={"maxiter": 400},
-    )
-    chi2_0 = float(res0.fun)
-    a0_best, t0_best = float(np.exp(res0.x[0])), float(res0.x[1])
-    bic_0 = chi2_0 + 2.0 * np.log(max(n_c, 2))
+    # --- H0: (Reddened) Single-star Planck photosphere ---
+    if use_av:
+        best_chi2_0 = np.inf
+        a0_best, t0_best, av0_best = float(np.median(fc)), t_start, 0.0
+        av_grid = np.linspace(0.0, float(av_max), 7)
+        t_grid = [t_start] if use_tprior else [t_start, 3500.0, 5000.0, 6500.0]
+        for av_i in av_grid:
+            att = 10.0 ** (-0.4 * av_i * k_lam_c)
+            for ti in t_grid:
+                mod0 = planck_nu_shape(lc, ti) * att
+                w_num = float(np.sum((fc * mod0) / (sc**2)))
+                w_den = float(np.sum((mod0**2) / (sc**2)))
+                a_init = max(w_num / max(w_den, 1e-18), 1e-9)
+                val = float(np.sum(((fc - a_init * mod0) / sc) ** 2)) + _teff_penalty(ti)
+                if val < best_chi2_0:
+                    best_chi2_0 = val
+                    a0_best, t0_best, av0_best = a_init, ti, float(av_i)
 
-    # H1: Star + Warm Circumstellar Dust Blackbody (T_dust in [250, 1400] K)
+        def chi2_h0_av(params):
+            log_a, teff, av = params
+            if not (2200.0 <= teff <= 12000.0 and 0.0 <= av <= float(av_max)):
+                return 1e12
+            att = 10.0 ** (-0.4 * av * k_lam_c)
+            mod = np.exp(log_a) * planck_nu_shape(lc, teff) * att
+            return float(np.sum(((fc - mod) / sc) ** 2)) + _teff_penalty(teff)
+
+        for av_seed in sorted(set([av0_best, 0.0, 0.5 * float(av_max)])):
+            att = 10.0 ** (-0.4 * av_seed * k_lam_c)
+            mod0 = planck_nu_shape(lc, t0_best) * att
+            a_seed = max(float(np.sum((fc * mod0) / (sc**2)) / max(float(np.sum((mod0**2) / (sc**2))), 1e-18)), 1e-9)
+            r0 = minimize(
+                chi2_h0_av,
+                x0=[np.log(a_seed), t0_best, av_seed],
+                method="Nelder-Mead",
+                options={"maxiter": 600},
+            )
+            if float(r0.fun) < best_chi2_0:
+                best_chi2_0 = float(r0.fun)
+                a0_best = float(np.exp(r0.x[0]))
+                t0_best = float(r0.x[1])
+                av0_best = float(r0.x[2])
+
+        chi2_0 = float(best_chi2_0)
+        k_h0 = 3.0
+    else:
+        def chi2_h0(params):
+            log_a, teff = params
+            if not (2200.0 <= teff <= 12000.0):
+                return 1e12
+            mod = np.exp(log_a) * planck_nu_shape(lc, teff)
+            return float(np.sum(((fc - mod) / sc) ** 2)) + _teff_penalty(teff)
+
+        res0 = minimize(
+            chi2_h0,
+            x0=[np.log(max(float(np.median(fc)), 1e-4)), t_start],
+            method="Nelder-Mead",
+            options={"maxiter": 400},
+        )
+        chi2_0 = float(res0.fun)
+        a0_best, t0_best, av0_best = float(np.exp(res0.x[0])), float(res0.x[1]), 0.0
+        k_h0 = 2.0
+
+    bic_0 = chi2_0 + k_h0 * np.log(max(n_c, 2))
+
+    # --- H1: (Reddened) Star + Warm Circumstellar Dust Blackbody ---
     best_chi2_1 = chi2_0
     best_td = np.nan
     best_ad = 0.0
     best_a1 = a0_best
     best_t1 = t0_best
-    for td_grid in (300.0, 450.0, 650.0, 900.0, 1200.0):
-        # Conditional linear/NNLS-like quick grid + Nelder-Mead refinement
-        b_star = planck_nu_shape(lc, t0_best)
-        b_dust = planck_nu_shape(lc, td_grid)
-        # Solve non-negative weights (a_s, a_d)
-        W = np.column_stack([b_star / sc, b_dust / sc])
-        y_w = fc / sc
-        try:
-            coef, *_ = np.linalg.lstsq(W, y_w, rcond=None)
-            a_s = max(float(coef[0]), 1e-9)
-            a_d = max(float(coef[1]), 0.0)
-        except Exception:
-            a_s, a_d = a0_best, 0.0
+    best_av1 = av0_best
 
-        def chi2_h1(params):
-            log_as, ts, log_ad, td = params
-            if not (2200.0 <= ts <= 12000.0 and 220.0 <= td <= 1500.0):
-                return 1e12
-            mod = np.exp(log_as) * planck_nu_shape(lc, ts) + np.exp(log_ad) * planck_nu_shape(lc, td)
-            return float(np.sum(((fc - mod) / sc) ** 2))
+    td_seeds = (300.0, 500.0, 750.0, 1050.0, 1450.0, min(1800.0, float(t_dust_max_k) - 50.0))
+    av_seeds = sorted(set([av0_best, 0.25 * float(av_max), 0.65 * float(av_max)])) if use_av else [0.0]
 
-        if a_d > 1e-9:
-            r1 = minimize(
-                chi2_h1,
-                x0=[np.log(a_s), t0_best, np.log(a_d), td_grid],
-                method="Nelder-Mead",
-                options={"maxiter": 400},
-            )
-            if float(r1.fun) < best_chi2_1:
-                best_chi2_1 = float(r1.fun)
-                best_a1 = float(np.exp(r1.x[0]))
-                best_t1 = float(r1.x[1])
-                best_ad = float(np.exp(r1.x[2]))
-                best_td = float(r1.x[3])
+    for av_s in av_seeds:
+        att_s = 10.0 ** (-0.4 * av_s * k_lam_c) if use_av else np.ones_like(lc)
+        b_star = planck_nu_shape(lc, t_start if use_tprior else t0_best) * att_s
+        for td_grid in td_seeds:
+            if td_grid >= float(t_dust_max_k):
+                continue
+            b_dust = planck_nu_shape(lc, td_grid) * att_s
+            W = np.column_stack([b_star / sc, b_dust / sc])
+            y_w = fc / sc
+            try:
+                coef, *_ = np.linalg.lstsq(W, y_w, rcond=None)
+                a_s = max(float(coef[0]), 1e-9)
+                a_d = max(float(coef[1]), 0.0)
+            except Exception:
+                a_s, a_d = a0_best, 0.0
 
-    bic_1 = best_chi2_1 + 4.0 * np.log(max(n_c, 2))
+            if a_d <= 1e-9:
+                continue
+
+            if use_av:
+                def chi2_h1_av(params):
+                    log_as, ts, log_ad, td, av = params
+                    if not (2200.0 <= ts <= 12000.0 and 200.0 <= td <= float(t_dust_max_k) and 0.0 <= av <= float(av_max)):
+                        return 1e12
+                    att = 10.0 ** (-0.4 * av * k_lam_c)
+                    mod = (np.exp(log_as) * planck_nu_shape(lc, ts) + np.exp(log_ad) * planck_nu_shape(lc, td)) * att
+                    return float(np.sum(((fc - mod) / sc) ** 2)) + _teff_penalty(ts)
+
+                r1 = minimize(
+                    chi2_h1_av,
+                    x0=[np.log(a_s), t_start if use_tprior else t0_best, np.log(a_d), td_grid, av_s],
+                    method="Nelder-Mead",
+                    options={"maxiter": 700},
+                )
+                if float(r1.fun) < best_chi2_1:
+                    best_chi2_1 = float(r1.fun)
+                    best_a1 = float(np.exp(r1.x[0]))
+                    best_t1 = float(r1.x[1])
+                    best_ad = float(np.exp(r1.x[2]))
+                    best_td = float(r1.x[3])
+                    best_av1 = float(r1.x[4])
+            else:
+                def chi2_h1(params):
+                    log_as, ts, log_ad, td = params
+                    if not (2200.0 <= ts <= 12000.0 and 200.0 <= td <= float(t_dust_max_k)):
+                        return 1e12
+                    mod = np.exp(log_as) * planck_nu_shape(lc, ts) + np.exp(log_ad) * planck_nu_shape(lc, td)
+                    return float(np.sum(((fc - mod) / sc) ** 2)) + _teff_penalty(ts)
+
+                r1 = minimize(
+                    chi2_h1,
+                    x0=[np.log(a_s), t0_best, np.log(a_d), td_grid],
+                    method="Nelder-Mead",
+                    options={"maxiter": 500},
+                )
+                if float(r1.fun) < best_chi2_1:
+                    best_chi2_1 = float(r1.fun)
+                    best_a1 = float(np.exp(r1.x[0]))
+                    best_t1 = float(r1.x[1])
+                    best_ad = float(np.exp(r1.x[2]))
+                    best_td = float(r1.x[3])
+                    best_av1 = 0.0
+
+    k_h1 = k_h0 + 2.0
+    bic_1 = best_chi2_1 + k_h1 * np.log(max(n_c, 2))
     delta_bic_dust = float(bic_0 - bic_1)
 
     # Full-grid smooth continuum model for narrow feature extraction
     if delta_bic_dust > 6.0 and np.isfinite(best_td):
-        cont_full = best_a1 * planck_nu_shape(lam, best_t1) + best_ad * planck_nu_shape(lam, best_td)
+        att_full = 10.0 ** (-0.4 * best_av1 * k_lam_all) if use_av else np.ones_like(lam)
+        cont_full = (best_a1 * planck_nu_shape(lam, best_t1) + best_ad * planck_nu_shape(lam, best_td)) * att_full
         f_star_35 = float(best_a1 * planck_nu_shape(np.array([3.5]), best_t1)[0])
         f_dust_35 = float(best_ad * planck_nu_shape(np.array([3.5]), best_td)[0])
         f_dust_ratio = f_dust_35 / max(f_star_35, 1e-9)
     else:
-        cont_full = a0_best * planck_nu_shape(lam, t0_best)
+        att_full = 10.0 ** (-0.4 * av0_best * k_lam_all) if use_av else np.ones_like(lam)
+        cont_full = a0_best * planck_nu_shape(lam, t0_best) * att_full
         f_dust_ratio = 0.0
 
     # Local log-linear anchor continuum around 2.5-2.7 um and 3.65-3.95 um for 3.05 H2O ice & 3.29 PAH
     anc = ((lam >= 2.45) & (lam <= 2.75)) | ((lam >= 3.65) & (lam <= 3.95))
     if np.sum(anc) >= 3:
-        # Fit log(F) vs log(lam) locally for ultra-clean feature baseline
         coef_loc = np.polyfit(np.log(lam[anc]), np.log(np.maximum(flx[anc], 1e-9)), 1)
         loc_cont = np.exp(np.polyval(coef_loc, np.log(lam)))
     else:
@@ -475,7 +635,6 @@ def analyze_spherex_dust_ice_pah(
         f_obs = float(np.sum(w * flx[m_ice]) / np.sum(w))
         f_err = float(1.0 / np.sqrt(np.sum(w)))
         f_con = float(np.sum(w * loc_cont[m_ice]) / np.sum(w))
-        # Include 5% continuum uncertainty
         tot_err = float(np.hypot(f_err, 0.05 * f_con))
         if f_obs > 0 and f_con > 0:
             tau_305 = float(-np.log(np.clip(f_obs / f_con, 0.05, 5.0)))
@@ -515,7 +674,16 @@ def analyze_spherex_dust_ice_pah(
         "z_pah_329": float(z_pah),
         "tau_427": float(tau_427),
         "z_427": float(z_427),
-        "teff_fit_k": float(t0_best),
+        "teff_fit_k": float(best_t1 if delta_bic_dust > 6.0 else t0_best),
+        "teff_h0_k": float(t0_best),
+        "teff_h1_k": float(best_t1),
+        "av_fit_h0": float(av0_best),
+        "av_fit_h1": float(best_av1),
+        "a_star_h0": float(a0_best),
+        "a_star_h1": float(best_a1),
+        "a_dust_h1": float(best_ad),
+        "chi2_h0": float(chi2_0),
+        "chi2_h1": float(best_chi2_1),
     }
 
 
@@ -537,16 +705,174 @@ def is_sidereal_alias(periods_d: np.ndarray) -> np.ndarray:
     return mask
 
 
+def audit_long_period_recurrence(
+    mjd: np.ndarray,
+    dm: np.ndarray,
+    p_min_d: float = 180.0,
+    p_max_d: float = 2500.0,
+    dip_thresh: float = 0.25,
+    cluster_gap_d: float = 220.0,
+    bin_days: float = 5.0,
+) -> Dict[str, Any]:
+    """Search for long-period (180-2500 d) recurring dimming cycles via PDM, Rayleigh phase concentration,
+    and multi-episode linear ephemeris alignment.
+    """
+    mjd = np.asarray(mjd, dtype=np.float64)
+    dm = np.asarray(dm, dtype=np.float64)
+    ok = np.isfinite(mjd) & np.isfinite(dm)
+    mjd, dm = mjd[ok], dm[ok]
+    if len(mjd) < 20 or (mjd.max() - mjd.min()) < p_min_d:
+        return {
+            "lp_n_episodes": 0,
+            "lp_best_period_d": np.nan,
+            "lp_rayleigh_r": 0.0,
+            "lp_pdm_theta": 1.0,
+            "lp_linear_ephemeris_p_d": np.nan,
+            "lp_linear_ephemeris_rms_d": np.nan,
+            "lp_faint_in_phase_frac": 0.0,
+            "lp_is_recurring_long_period": False,
+        }
+
+    order = np.argsort(mjd)
+    mjd, dm = mjd[order], dm[order]
+    span = float(mjd.max() - mjd.min())
+
+    # Identify distinct dimming episodes separated by > cluster_gap_d
+    faint_idx = np.where(dm >= dip_thresh)[0]
+    ep_centroids = []
+    if len(faint_idx) > 0:
+        cur = [int(faint_idx[0])]
+        groups = []
+        for idx in faint_idx[1:]:
+            if mjd[idx] - mjd[cur[-1]] <= cluster_gap_d:
+                cur.append(int(idx))
+            else:
+                groups.append(cur)
+                cur = [int(idx)]
+        groups.append(cur)
+        for grp in groups:
+            if len(grp) >= 2:
+                w = np.maximum(dm[grp], 0.01) ** 2
+                ep_centroids.append(float(np.sum(mjd[grp] * w) / np.sum(w)))
+
+    n_ep = len(ep_centroids)
+    if n_ep < 3:
+        return {
+            "lp_n_episodes": n_ep,
+            "lp_best_period_d": np.nan,
+            "lp_rayleigh_r": 0.0,
+            "lp_pdm_theta": 1.0,
+            "lp_linear_ephemeris_p_d": np.nan,
+            "lp_linear_ephemeris_rms_d": np.nan,
+            "lp_faint_in_phase_frac": 0.0,
+            "lp_is_recurring_long_period": False,
+        }
+
+    # Linear ephemeris across observed episodes
+    cents = np.asarray(ep_centroids, dtype=np.float64)
+    n_arr = np.arange(n_ep, dtype=np.float64)
+    p_lin, t0_lin = np.polyfit(n_arr, cents, 1)
+    rms_lin = float(np.sqrt(np.mean((cents - (t0_lin + n_arr * p_lin)) ** 2)))
+
+    # 5-day binned light curve so dense survey seasons do not overwhelm sparse Gaia epochs
+    edges = np.arange(mjd.min(), mjd.max() + bin_days, bin_days)
+    b_t_list, b_dm_list = [], []
+    for e0, e1 in zip(edges[:-1], edges[1:]):
+        m = (mjd >= e0) & (mjd < e1)
+        if np.any(m):
+            b_t_list.append(float(np.mean(mjd[m])))
+            b_dm_list.append(float(np.median(dm[m])))
+    b_t = np.asarray(b_t_list, dtype=np.float64)
+    b_dm = np.asarray(b_dm_list, dtype=np.float64)
+    faint_b = b_dm >= dip_thresh
+    if np.sum(faint_b) < 3:
+        return {
+            "lp_n_episodes": n_ep,
+            "lp_best_period_d": float(p_lin),
+            "lp_rayleigh_r": 0.0,
+            "lp_pdm_theta": 1.0,
+            "lp_linear_ephemeris_p_d": float(p_lin),
+            "lp_linear_ephemeris_rms_d": rms_lin,
+            "lp_faint_in_phase_frac": 0.0,
+            "lp_is_recurring_long_period": False,
+        }
+
+    p_hi = min(float(p_max_d), 0.75 * span)
+    if p_hi <= p_min_d:
+        p_hi = max(p_min_d + 10.0, 0.75 * span)
+    p_grid = np.linspace(p_min_d, p_hi, 1200)
+    var_tot = float(np.var(b_dm))
+    w_f = b_dm[faint_b] ** 2
+    t_f = b_t[faint_b]
+    w_sum = float(np.sum(w_f))
+
+    best_score = -np.inf
+    best_p = float(p_lin)
+    best_r = 0.0
+    best_theta = 1.0
+    best_in_ph = 0.0
+
+    for P in p_grid:
+        ph_f = ((t_f - t0_lin) % P) / P
+        ang = 2.0 * np.pi * ph_f
+        ray_r = float(np.hypot(np.sum(w_f * np.cos(ang)), np.sum(w_f * np.sin(ang))) / max(w_sum, 1e-12))
+
+        ph_all = ((b_t - t0_lin) % P) / P
+        bins_ph = np.floor(ph_all * 10).astype(int)
+        s2_num, s2_den = 0.0, 0
+        for k in range(10):
+            mk = bins_ph == k
+            nk = int(np.sum(mk))
+            if nk >= 2:
+                s2_num += (nk - 1) * float(np.var(b_dm[mk], ddof=1))
+                s2_den += (nk - 1)
+        theta = float((s2_num / max(s2_den, 1)) / max(var_tot, 1e-9))
+
+        # Joint concentration score favoring both high Rayleigh R and low PDM theta
+        score = ray_r - 0.5 * theta
+        if score > best_score:
+            best_score = score
+            best_p = float(P)
+            best_r = ray_r
+            best_theta = theta
+            # Phase window centered on mean faint phase
+            mean_ang = float(np.arctan2(np.sum(w_f * np.sin(ang)), np.sum(w_f * np.cos(ang))))
+            ph_c = (mean_ang / (2.0 * np.pi)) % 1.0
+            dph = np.abs(((ph_f - ph_c + 0.5) % 1.0) - 0.5)
+            best_in_ph = float(np.mean(dph <= 0.12))
+
+    is_recurring = bool(
+        n_ep >= 3
+        and best_r >= 0.85
+        and best_in_ph >= 0.85
+        and np.isfinite(p_lin)
+        and p_lin >= p_min_d
+        and (rms_lin / max(p_lin, 1.0)) <= 0.08
+    )
+    return {
+        "lp_n_episodes": int(n_ep),
+        "lp_best_period_d": float(best_p),
+        "lp_rayleigh_r": float(best_r),
+        "lp_pdm_theta": float(best_theta),
+        "lp_linear_ephemeris_p_d": float(p_lin),
+        "lp_linear_ephemeris_rms_d": float(rms_lin),
+        "lp_faint_in_phase_frac": float(best_in_ph),
+        "lp_is_recurring_long_period": is_recurring,
+    }
+
+
 def audit_periodicity_alias_free(
     mjd: np.ndarray,
     mag: np.ndarray,
     mag_err: Optional[np.ndarray] = None,
     n_freq: int = 22000,
 ) -> Dict[str, Any]:
-    """Run sidereal-alias-masked Nyquist BLS + per-cycle transit consistency audit.
+    """Run sidereal-alias-masked Nyquist BLS + per-cycle transit consistency audit
+    plus long-period (180-2500 d) multi-episode recurrence search.
 
     Prevents ground-based ~1.0 d / 0.5 d cadence aliases from falsely vetoing multi-week
-    aperiodic disk eclipses while reliably rejecting true periodic eclipsing binaries.
+    aperiodic disk eclipses while reliably rejecting true periodic eclipsing binaries
+    and flagging multi-year (~1,000 d) recurring circumstellar dippers.
     """
     mjd = np.asarray(mjd, dtype=np.float64)
     mag = np.asarray(mag, dtype=np.float64)
@@ -569,6 +895,14 @@ def audit_periodicity_alias_free(
             "n_distinct_dip_episodes": 0,
             "longest_dip_d": 0.0,
             "is_true_periodic_eb": False,
+            "lp_n_episodes": 0,
+            "lp_best_period_d": np.nan,
+            "lp_rayleigh_r": 0.0,
+            "lp_pdm_theta": 1.0,
+            "lp_linear_ephemeris_p_d": np.nan,
+            "lp_linear_ephemeris_rms_d": np.nan,
+            "lp_faint_in_phase_frac": 0.0,
+            "lp_is_recurring_long_period": False,
         }
 
     order = np.argsort(mjd)
@@ -579,6 +913,9 @@ def audit_periodicity_alias_free(
     q50 = float(np.percentile(mag, 50.0))
     m0 = float(np.median(mag[mag <= q50]))
     dm = mag - m0
+
+    # Long-period recurrence check (180-2500 d)
+    lp_res = audit_long_period_recurrence(mjd, dm, p_min_d=180.0, p_max_d=2500.0)
 
     # Alias-masked Lomb-Scargle
     p_max = min(500.0, max(5.0, 0.75 * span))
@@ -603,7 +940,7 @@ def audit_periodicity_alias_free(
     p_arr = np.asarray(res.power, dtype=np.float64)
     fin = np.isfinite(p_arr)
     if not np.any(fin):
-        return {
+        out_empty = {
             "af_bls_sde": 0.0,
             "af_bls_period_d": np.nan,
             "af_ls_power": ls_pow,
@@ -615,6 +952,8 @@ def audit_periodicity_alias_free(
             "longest_dip_d": 0.0,
             "is_true_periodic_eb": False,
         }
+        out_empty.update(lp_res)
+        return out_empty
 
     ib = int(np.argmax(np.where(fin, p_arr, -np.inf)))
     p_med = float(np.median(p_arr[fin]))
@@ -667,7 +1006,7 @@ def audit_periodicity_alias_free(
         or (bls_sde >= 14.0 and best_n_faint_cyc >= 3 and best_cons >= 0.75)
         or (ls_pow >= 0.50 and np.isfinite(ls_per) and ls_per < 150.0)
     )
-    return {
+    out = {
         "af_bls_sde": bls_sde,
         "af_bls_period_d": p_best,
         "af_ls_power": ls_pow,
@@ -679,4 +1018,7 @@ def audit_periodicity_alias_free(
         "longest_dip_d": longest_dip,
         "is_true_periodic_eb": is_true_eb,
     }
+    out.update(lp_res)
+    return out
+
 
