@@ -13,3 +13,6 @@ cd_work/validation_report.html
 cd_work/dipper_opt_*
 data/raw_cache/
 data/harvest_cache/
+cd_work/cd_output/
+docs/assets/proofs/*.png
+docs/assets/proofs/*.svg

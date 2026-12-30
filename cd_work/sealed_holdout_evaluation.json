@@ -1,0 +1,338 @@
+{
+  "starter_baseline_c1": {
+    "opt": {
+      "score_S": 0.8542905556217947,
+      "pr_auc": 0.9713987372987611,
+      "f05": 0.8901515151515151,
+      "param_recovery": 0.7448377111292258,
+      "depth_recovery": 0.974168000614465,
+      "tau_recovery": 0.5088205072860184,
+      "dust_ice_acc": 0.7083333333333334,
+      "fpr_impostor": 0.109375,
+      "recall": 0.9791666666666666,
+      "precision": 0.8703703703703703,
+      "n_total": 112,
+      "n_pos": 48,
+      "n_neg": 64,
+      "n_fp": 7,
+      "n_tp": 47,
+      "split": "opt"
+    },
+    "opt_by_role": [
+      {
+        "role": "impostor_agn",
+        "n": 6,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_eb",
+        "n": 14,
+        "pred_dipper": 7,
+        "rate": 0.5,
+        "expected": 0
+      },
+      {
+        "role": "impostor_flare",
+        "n": 8,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_lpv",
+        "n": 5,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_quiet",
+        "n": 10,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_rot",
+        "n": 10,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_spurious",
+        "n": 11,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "injected_dipper",
+        "n": 37,
+        "pred_dipper": 36,
+        "rate": 0.973,
+        "expected": 1
+      },
+      {
+        "role": "real_dipper",
+        "n": 11,
+        "pred_dipper": 11,
+        "rate": 1.0,
+        "expected": 1
+      }
+    ],
+    "holdout": {
+      "score_S": 0.8792804622220092,
+      "pr_auc": 0.9703018520066036,
+      "f05": 0.9090909090909091,
+      "param_recovery": 0.7444133583411665,
+      "depth_recovery": 0.9152191349852139,
+      "tau_recovery": 0.5398050427232617,
+      "dust_ice_acc": 0.7575757575757576,
+      "fpr_impostor": 0.07142857142857142,
+      "recall": 0.9090909090909091,
+      "precision": 0.9090909090909091,
+      "n_total": 75,
+      "n_pos": 33,
+      "n_neg": 42,
+      "n_fp": 3,
+      "n_tp": 30,
+      "split": "holdout"
+    },
+    "holdout_by_role": [
+      {
+        "role": "impostor_agn",
+        "n": 3,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_eb",
+        "n": 10,
+        "pred_dipper": 3,
+        "rate": 0.3,
+        "expected": 0
+      },
+      {
+        "role": "impostor_flare",
+        "n": 5,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_lpv",
+        "n": 3,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_quiet",
+        "n": 6,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_rot",
+        "n": 7,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_spurious",
+        "n": 8,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "injected_dipper",
+        "n": 25,
+        "pred_dipper": 25,
+        "rate": 1.0,
+        "expected": 1
+      },
+      {
+        "role": "real_dipper",
+        "n": 8,
+        "pred_dipper": 5,
+        "rate": 0.625,
+        "expected": 1
+      }
+    ]
+  },
+  "champion_c674": {
+    "opt": {
+      "score_S": 0.9458854238876496,
+      "pr_auc": 0.9955390242231131,
+      "f05": 0.9745762711864406,
+      "param_recovery": 0.7655114457389262,
+      "depth_recovery": 0.903311012446763,
+      "tau_recovery": 0.6339867831244411,
+      "dust_ice_acc": 0.7291666666666666,
+      "fpr_impostor": 0.015625,
+      "recall": 0.9583333333333334,
+      "precision": 0.9787234042553191,
+      "n_total": 112,
+      "n_pos": 48,
+      "n_neg": 64,
+      "n_fp": 1,
+      "n_tp": 46,
+      "split": "opt"
+    },
+    "opt_by_role": [
+      {
+        "role": "impostor_agn",
+        "n": 6,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_eb",
+        "n": 14,
+        "pred_dipper": 1,
+        "rate": 0.0714,
+        "expected": 0
+      },
+      {
+        "role": "impostor_flare",
+        "n": 8,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_lpv",
+        "n": 5,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_quiet",
+        "n": 10,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_rot",
+        "n": 10,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_spurious",
+        "n": 11,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "injected_dipper",
+        "n": 37,
+        "pred_dipper": 36,
+        "rate": 0.973,
+        "expected": 1
+      },
+      {
+        "role": "real_dipper",
+        "n": 11,
+        "pred_dipper": 10,
+        "rate": 0.9091,
+        "expected": 1
+      }
+    ],
+    "holdout": {
+      "score_S": 0.8687285096711694,
+      "pr_auc": 0.9624991892664532,
+      "f05": 0.89171974522293,
+      "param_recovery": 0.7406085994946867,
+      "depth_recovery": 0.8223743820631623,
+      "tau_recovery": 0.6350425922156636,
+      "dust_ice_acc": 0.7575757575757576,
+      "fpr_impostor": 0.07142857142857142,
+      "recall": 0.8484848484848485,
+      "precision": 0.9032258064516129,
+      "n_total": 75,
+      "n_pos": 33,
+      "n_neg": 42,
+      "n_fp": 3,
+      "n_tp": 28,
+      "split": "holdout"
+    },
+    "holdout_by_role": [
+      {
+        "role": "impostor_agn",
+        "n": 3,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_eb",
+        "n": 10,
+        "pred_dipper": 3,
+        "rate": 0.3,
+        "expected": 0
+      },
+      {
+        "role": "impostor_flare",
+        "n": 5,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_lpv",
+        "n": 3,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_quiet",
+        "n": 6,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_rot",
+        "n": 7,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "impostor_spurious",
+        "n": 8,
+        "pred_dipper": 0,
+        "rate": 0.0,
+        "expected": 0
+      },
+      {
+        "role": "injected_dipper",
+        "n": 25,
+        "pred_dipper": 24,
+        "rate": 0.96,
+        "expected": 1
+      },
+      {
+        "role": "real_dipper",
+        "n": 8,
+        "pred_dipper": 4,
+        "rate": 0.5,
+        "expected": 1
+      }
+    ]
+  }
+}

@@ -517,3 +517,166 @@ def analyze_spherex_dust_ice_pah(
         "z_427": float(z_427),
         "teff_fit_k": float(t0_best),
     }
+
+
+def is_sidereal_alias(periods_d: np.ndarray) -> np.ndarray:
+    """Return boolean mask of periods within Earth-rotation sidereal/solar diurnal alias windows."""
+    p = np.asarray(periods_d, dtype=np.float64)
+    mask = np.zeros_like(p, dtype=bool)
+    for p0, halfw in (
+        (0.3324, 0.004),
+        (0.3333, 0.004),
+        (0.4986, 0.008),
+        (0.5000, 0.008),
+        (0.9973, 0.020),
+        (1.0000, 0.020),
+        (1.9945, 0.020),
+        (2.0000, 0.020),
+    ):
+        mask |= np.abs(p - p0) <= halfw
+    return mask
+
+
+def audit_periodicity_alias_free(
+    mjd: np.ndarray,
+    mag: np.ndarray,
+    mag_err: Optional[np.ndarray] = None,
+    n_freq: int = 22000,
+) -> Dict[str, Any]:
+    """Run sidereal-alias-masked Nyquist BLS + per-cycle transit consistency audit.
+
+    Prevents ground-based ~1.0 d / 0.5 d cadence aliases from falsely vetoing multi-week
+    aperiodic disk eclipses while reliably rejecting true periodic eclipsing binaries.
+    """
+    mjd = np.asarray(mjd, dtype=np.float64)
+    mag = np.asarray(mag, dtype=np.float64)
+    if mag_err is None:
+        mag_err = np.full_like(mag, 0.02)
+    else:
+        mag_err = np.asarray(mag_err, dtype=np.float64)
+
+    ok = np.isfinite(mjd) & np.isfinite(mag) & np.isfinite(mag_err) & (mag_err > 0)
+    mjd, mag, mag_err = mjd[ok], mag[ok], mag_err[ok]
+    if len(mjd) < 20 or (mjd.max() - mjd.min()) < 10.0:
+        return {
+            "af_bls_sde": 0.0,
+            "af_bls_period_d": np.nan,
+            "af_ls_power": 0.0,
+            "af_ls_period_d": np.nan,
+            "n_obs_cycles_in_tr": 0,
+            "n_faint_cycles_in_tr": 0,
+            "transit_consistency": 0.0,
+            "n_distinct_dip_episodes": 0,
+            "longest_dip_d": 0.0,
+            "is_true_periodic_eb": False,
+        }
+
+    order = np.argsort(mjd)
+    mjd, mag, mag_err = mjd[order], mag[order], mag_err[order]
+    t0 = mjd - mjd.min()
+    span = float(t0.max())
+
+    q50 = float(np.percentile(mag, 50.0))
+    m0 = float(np.median(mag[mag <= q50]))
+    dm = mag - m0
+
+    # Alias-masked Lomb-Scargle
+    p_max = min(500.0, max(5.0, 0.75 * span))
+    ls = LombScargle(t0, mag, mag_err)
+    freq, power = ls.autopower(minimum_frequency=1.0 / p_max, maximum_frequency=3.5, samples_per_peak=4)
+    p_ls = 1.0 / freq
+    ok_ls = ~is_sidereal_alias(p_ls)
+    if np.any(ok_ls):
+        idx_ls = int(np.argmax(np.where(ok_ls, power, -1.0)))
+        ls_pow = float(power[idx_ls])
+        ls_per = float(p_ls[idx_ls])
+    else:
+        ls_pow, ls_per = 0.0, np.nan
+
+    # Alias-masked Nyquist uniform-frequency BLS
+    p_bls_max = min(180.0, max(2.0, 0.40 * span))
+    bls = BoxLeastSquares(t0, -mag, mag_err)
+    freqs = np.linspace(1.0 / p_bls_max, 1.0 / 0.36, int(n_freq))
+    periods = 1.0 / freqs[::-1]
+    periods = periods[~is_sidereal_alias(periods)]
+    res = bls.power(periods, np.array([0.06, 0.14]))
+    p_arr = np.asarray(res.power, dtype=np.float64)
+    fin = np.isfinite(p_arr)
+    if not np.any(fin):
+        return {
+            "af_bls_sde": 0.0,
+            "af_bls_period_d": np.nan,
+            "af_ls_power": ls_pow,
+            "af_ls_period_d": ls_per,
+            "n_obs_cycles_in_tr": 0,
+            "n_faint_cycles_in_tr": 0,
+            "transit_consistency": 0.0,
+            "n_distinct_dip_episodes": 0,
+            "longest_dip_d": 0.0,
+            "is_true_periodic_eb": False,
+        }
+
+    ib = int(np.argmax(np.where(fin, p_arr, -np.inf)))
+    p_med = float(np.median(p_arr[fin]))
+    p_std = float(1.4826 * np.median(np.abs(p_arr[fin] - p_med)))
+    bls_sde = float((p_arr[ib] - p_med) / max(p_std, 1e-6))
+    p_best = float(res.period[ib])
+    t_tr0 = float(res.transit_time[ib])
+    dur_best = float(res.duration[ib])
+
+    best_cons = 0.0
+    best_n_faint_cyc = 0
+    best_n_obs_cyc = 0
+    for p_test in (p_best, 2.0 * p_best):
+        if p_test > 0.5 * span:
+            continue
+        cyc = np.floor((t0 - t_tr0 + 0.5 * p_test) / p_test).astype(int)
+        phase_d = ((t0 - t_tr0 + 0.5 * p_test) % p_test) - 0.5 * p_test
+        in_win = np.abs(phase_d) <= max(0.75 * dur_best, 0.04 * p_test)
+        if np.sum(in_win) < 3:
+            continue
+        obs_cycs = np.unique(cyc[in_win])
+        faint_cycs = sum(1 for c in obs_cycs if float(np.max(dm[in_win & (cyc == c)])) >= 0.30)
+        cons = float(faint_cycs / max(len(obs_cycs), 1))
+        if faint_cycs >= 3 and cons > best_cons:
+            best_cons = cons
+            best_n_faint_cyc = int(faint_cycs)
+            best_n_obs_cyc = int(len(obs_cycs))
+
+    # Count distinct dimming episodes
+    idx_f = np.where(dm >= 0.35)[0]
+    episodes = []
+    if len(idx_f) > 0:
+        cur = [int(idx_f[0])]
+        for k in idx_f[1:]:
+            k = int(k)
+            prev = cur[-1]
+            between = dm[prev + 1 : k]
+            bright_ret = bool(np.any(between < 0.12)) if len(between) > 0 else False
+            if (mjd[k] - mjd[prev] <= 90.0) and (not bright_ret):
+                cur.append(k)
+            else:
+                episodes.append(cur)
+                cur = [k]
+        episodes.append(cur)
+    multi_ep = [ep for ep in episodes if len(ep) >= 3]
+    longest_dip = max((float(mjd[ep[-1]] - mjd[ep[0]]) for ep in multi_ep), default=0.0)
+
+    is_true_eb = bool(
+        (bls_sde >= 9.0 and best_n_faint_cyc >= 4 and best_cons >= 0.60)
+        or (bls_sde >= 14.0 and best_n_faint_cyc >= 3 and best_cons >= 0.75)
+        or (ls_pow >= 0.50 and np.isfinite(ls_per) and ls_per < 150.0)
+    )
+    return {
+        "af_bls_sde": bls_sde,
+        "af_bls_period_d": p_best,
+        "af_ls_power": ls_pow,
+        "af_ls_period_d": ls_per,
+        "n_obs_cycles_in_tr": best_n_obs_cyc,
+        "n_faint_cycles_in_tr": best_n_faint_cyc,
+        "transit_consistency": best_cons,
+        "n_distinct_dip_episodes": len(multi_ep),
+        "longest_dip_d": longest_dip,
+        "is_true_periodic_eb": is_true_eb,
+    }
+

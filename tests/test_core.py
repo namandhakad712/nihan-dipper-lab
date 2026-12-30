@@ -10,8 +10,10 @@ import pytest
 
 from nihan_dipper_lab.physics_dipper import (
     analyze_spherex_dust_ice_pah,
+    audit_periodicity_alias_free,
     compute_chromatic_reddening_slope,
     compute_periodicity_metrics,
+    is_sidereal_alias,
     planck_nu_shape,
     segment_rare_deep_dip,
 )
@@ -58,6 +60,30 @@ def test_periodicity_detects_eclipsing_binary() -> None:
     mag = 14.2 + rng.normal(0.0, 0.015, len(mjd)) + 0.9 * np.exp(-0.5 * ((phase - 0.5) / 0.03) ** 2)
     per = compute_periodicity_metrics(mjd, mag, np.full_like(mag, 0.015))
     assert per["bls_sde"] > 6.0
+
+
+def test_alias_free_bls_distinguishes_aperiodic_dipper_from_eb() -> None:
+    assert bool(is_sidereal_alias(np.array([0.9973, 0.5000, 1.0000])).all())
+    assert not bool(is_sidereal_alias(np.array([4.25, 13.7])).any())
+
+    rng = np.random.default_rng(42)
+    # Ground-based nightly cadence (integer days + small nocturnal jitter) -> strong 1 d alias!
+    nights = np.sort(rng.choice(np.arange(0, 1800), size=420, replace=False)).astype(float)
+    mjd = 58300.0 + nights + rng.uniform(-0.08, 0.08, size=len(nights))
+    err = np.full_like(mjd, 0.015)
+
+    # 1. Single 70-day dusty disk eclipse on nightly cadence must NOT be vetoed as periodic EB
+    mag_dip = 16.0 + rng.normal(0.0, 0.015, len(mjd)) + 1.2 * np.exp(-0.5 * ((mjd - 59200.0) / 22.0) ** 2)
+    res_dip = audit_periodicity_alias_free(mjd, mag_dip, err, n_freq=8000)
+    assert res_dip["is_true_periodic_eb"] is False
+    assert res_dip["longest_dip_d"] >= 25.0
+
+    # 2. True periodic EB (P = 4.25 d) MUST be vetoed with high per-cycle consistency
+    phase = ((mjd - 58300.0) % 4.25) / 4.25
+    mag_eb = 16.0 + rng.normal(0.0, 0.015, len(mjd)) + 1.0 * np.exp(-0.5 * ((phase - 0.5) / 0.025) ** 2)
+    res_eb = audit_periodicity_alias_free(mjd, mag_eb, err, n_freq=8000)
+    assert res_eb["is_true_periodic_eb"] is True
+    assert res_eb["transit_consistency"] >= 0.60
 
 
 def test_chromatic_reddening_slope_recovery() -> None:
