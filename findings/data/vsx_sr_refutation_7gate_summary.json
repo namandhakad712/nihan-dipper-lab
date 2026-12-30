@@ -5942,11 +5942,11 @@
         },
         "long_period_recurrence": {
           "lp_n_episodes": 2,
-          "lp_best_period_d": NaN,
+          "lp_best_period_d": null,
           "lp_rayleigh_r": 0.0,
           "lp_pdm_theta": 1.0,
-          "lp_linear_ephemeris_p_d": NaN,
-          "lp_linear_ephemeris_rms_d": NaN,
+          "lp_linear_ephemeris_p_d": null,
+          "lp_linear_ephemeris_rms_d": null,
           "lp_faint_in_phase_frac": 0.0,
           "lp_is_recurring_long_period": false
         },
@@ -8544,7 +8544,7 @@
           "teff_k": 6911.426,
           "logg": 3.7761,
           "ebpminrp": 1.6911,
-          "phot_variable_best_class": NaN,
+          "phot_variable_best_class": null,
           "vari_yso": null,
           "vari_summary_flags": {
             "source_id": 1836886632662855680,

@@ -4444,7 +4444,7 @@
           "teff_k": 6722.3164,
           "logg": 4.2116,
           "ebpminrp": 0.8584,
-          "phot_variable_best_class": NaN,
+          "phot_variable_best_class": null,
           "vari_yso": null,
           "vari_summary_flags": {
             "source_id": 2061363785601201280,
@@ -7352,7 +7352,7 @@
           "vari_yso": {
             "solution_id": 375733909536726933,
             "source_id": 3340997133336271232,
-            "periodicity_index_g": NaN,
+            "periodicity_index_g": null,
             "asymmetry_index_g": 0.8693518,
             "periodicity_asymmetry_class_g": "L",
             "timescale_method_g": "SF",

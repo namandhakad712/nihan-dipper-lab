@@ -1,5 +1,5 @@
 {
-  "project": "Project Eclipse-Ice (nihan-dipper-lab v1.0)",
+  "project": "Project Eclipse-Ice (nihan-dipper-lab v1.2-observatory)",
   "date": "2026-12-30",
   "funnel": [
     {
@@ -119,7 +119,7 @@
     {
       "source_id": "2536139400439072384",
       "tier": "GOLD_NOVEL",
-      "headline": "90.6 pc South Galactic Pole M-dwarf with triple-archive MJD-locked eclipses (2.66 mag ZTF + 0.56 mag NEOWISE W1) and cold-disk SPHEREx SED",
+      "headline": "90.6 pc SGP M-dwarf (prior art: Frostbyrne/Xu/Lindh 2026) \u2014 v1.1 MJD-locked Jul 2019 opacity test yields A_W1/A_r = 0.257 (4-6x ISM, ~1-3 um grains) on a photospheric host (CCM89 dBIC = -4.7 raw / -3.2 deblended)",
       "ra_deg": 15.843757,
       "dec_deg": -0.592805,
       "l_deg": 129.5877,
@@ -2070,7 +2070,7 @@
     {
       "source_id": "2061363785601201280",
       "tier": "GOLD_NOVEL",
-      "headline": "Unclassified razor-flat F/G dwarf with dual ~70-day dust-reddened eclipses 5.57 yr apart (2017 Gaia + 2022 ZTF, R_dip=+0.460) and 969 K SPHEREx warm dust disk (dBIC=+149.5)",
+      "headline": "Cygnus F/G dipper (prior art: Frostbyrne/Xu 2026) \u2014 v1.1 4-episode cycle P = 1,042.1 d (R = 0.976, next Feb-May 2028) & WCS forensic catch: 9.06\" SSE 4.54x red-giant blend collapses dust excess +183.0 -> +0.3 (pure CCM89 photosphere, A_V = 2.25 mag)",
       "ra_deg": 304.57503,
       "dec_deg": 39.186203,
       "l_deg": 76.8379,
@@ -4558,7 +4558,7 @@
           "teff_k": 6722.3164,
           "logg": 4.2116,
           "ebpminrp": 0.8584,
-          "phot_variable_best_class": NaN,
+          "phot_variable_best_class": null,
           "vari_yso": null,
           "vari_summary_flags": {
             "source_id": 2061363785601201280,
@@ -4812,7 +4812,7 @@
     {
       "source_id": "3340997133336271232",
       "tier": "GOLD_NOVEL",
-      "headline": "Bright (G=14.32) 396 pc off-plane completely isolated K-dwarf (0 neighbors in 15\") with multi-epoch dips and 735 K SPHEREx warm dust disk (dBIC=+151.7)",
+      "headline": "Isolated 396 pc off-plane Gaia DR4 YSO K-dwarf (0 neighbors in 20\", 0 Dec 2026 dipper catalog hits) \u2014 CCM89 + CatWISE2020 confirm 964 K warm dust disk (SPHEREx dBIC = +130.9, deblended +11.4, W1-W2 = +0.344)",
       "ra_deg": 83.026716,
       "dec_deg": 12.48947,
       "l_deg": 192.425,
@@ -7466,7 +7466,7 @@
           "vari_yso": {
             "solution_id": 375733909536726933,
             "source_id": 3340997133336271232,
-            "periodicity_index_g": NaN,
+            "periodicity_index_g": null,
             "asymmetry_index_g": 0.8693518,
             "periodicity_asymmetry_class_g": "L",
             "timescale_method_g": "SF",
@@ -7588,7 +7588,7 @@
     {
       "source_id": "446000815749652608",
       "tier": "GOLD_VSX_REFUTATION",
-      "headline": "Refutes VSX SR (P=271 d): FGK dwarf (M_G=4.73) with aperiodic dips, NEOWISE-R variability, and 1499 K SPHEREx hot dust disk (dBIC=+610.4)",
+      "headline": "Refutes VSX 'SR' (P = 271 d; 0 curated Dec 2026 hits): FGK dwarf (M_G = 4.72) with aperiodic dips & IR-clean 1659 K warm dust disk (CCM89 SPHEREx dBIC = +527.9, deblended CatWISE2020 +62.7, W1-W2 = +0.480)",
       "ra_deg": 49.491838,
       "dec_deg": 52.23691,
       "l_deg": 144.4312,
@@ -10171,7 +10171,7 @@
     {
       "source_id": "2058938331676835328",
       "tier": "GOLD_VSX_REFUTATION",
-      "headline": "Refutes VSX SR (P=132 d): FGK dwarf (M_G=4.62) with MJD-locked Gaia+ZTF dips (up to 2.36 mag) and 1500 K SPHEREx hot dust disk (dBIC=+384.5)",
+      "headline": "Refutes VSX 'SR' (P = 132 d; 0 curated Dec 2026 hits): FGK dwarf (M_G = 4.62) with 2.36 mag Gaia+ZTF dips & IR-clean 1786 K warm dust disk (CCM89 SPHEREx dBIC = +292.4, deblended CatWISE2020 +59.1, W1-W2 = +0.356)",
       "ra_deg": 302.526404,
       "dec_deg": 35.603432,
       "l_deg": 72.9519,
@@ -13525,11 +13525,11 @@
         },
         "long_period_recurrence": {
           "lp_n_episodes": 2,
-          "lp_best_period_d": NaN,
+          "lp_best_period_d": null,
           "lp_rayleigh_r": 0.0,
           "lp_pdm_theta": 1.0,
-          "lp_linear_ephemeris_p_d": NaN,
-          "lp_linear_ephemeris_rms_d": NaN,
+          "lp_linear_ephemeris_p_d": null,
+          "lp_linear_ephemeris_rms_d": null,
           "lp_faint_in_phase_frac": 0.0,
           "lp_is_recurring_long_period": false
         },
@@ -13549,7 +13549,7 @@
     {
       "source_id": "1836886632662855680",
       "tier": "GOLD_VSX_REFUTATION",
-      "headline": "Refutes VSX SR (P=88 d): FGK dwarf (M_G=4.53) with MJD-locked Gaia+ZTF dips (1.67 mag) and 1315 K SPHEREx hot dust disk (dBIC=+933.7)",
+      "headline": "Refutes VSX 'SR' (P = 88 d; 0 curated Dec 2026 hits): FGK dwarf (M_G = 4.53) with 1.67 mag Gaia+ZTF dips & IR-clean 1483 K warm dust disk (CCM89 SPHEREx dBIC = +696.7, deblended CatWISE2020 +91.3, W1-W2 = +0.557)",
       "ra_deg": 302.597483,
       "dec_deg": 28.370356,
       "l_deg": 66.9209,
@@ -16127,7 +16127,7 @@
           "teff_k": 6911.426,
           "logg": 3.7761,
           "ebpminrp": 1.6911,
-          "phot_variable_best_class": NaN,
+          "phot_variable_best_class": null,
           "vari_yso": null,
           "vari_summary_flags": {
             "source_id": 1836886632662855680,
@@ -16248,7 +16248,7 @@
     {
       "source_id": "2067758820083073280",
       "tier": "REFERENCE_YSO",
-      "headline": "Known Gaia21cet YSO benchmark: 0 neighbors in 15\", 189 d triple-archive eclipse (2.74 mag ZTF + 0.74 mag W1), 1346 K SPHEREx dust (dBIC=+2022.7)",
+      "headline": "Reference YSO benchmark (Gaia21cet): 2.74 mag ZTF + NEOWISE eclipses & 1514 K CCM89 SPHEREx warm disk (dBIC = +373.1, A_V = 4.66 mag; narrow ice/PAH < 2.5 sigma)",
       "ra_deg": 308.330405,
       "dec_deg": 40.964199,
       "l_deg": 79.9507,
@@ -18451,7 +18451,7 @@
           "teff_k": 4544.698,
           "logg": 2.0747,
           "ebpminrp": 1.8893,
-          "phot_variable_best_class": NaN,
+          "phot_variable_best_class": null,
           "vari_yso": null,
           "vari_summary_flags": {
             "source_id": 2067758820083073280,
@@ -18493,7 +18493,7 @@
     {
       "source_id": "2061031389476860928",
       "tier": "REFERENCE_YSO",
-      "headline": "Known MGAB-V2735 YSO benchmark: dense 72-ch SPHEREx confirms 1356 K dust (dBIC=+1928.1) while refuting sparse 3.05 um ice hint (Z=+0.62)",
+      "headline": "Reference YSO benchmark (MGAB-V2735): 1.32 mag ZTF dips & 1532 K CCM89 SPHEREx warm disk (dBIC = +879.9, A_V = 3.49 mag; narrow 3.05 um ice Z = +1.11 upper limit)",
       "ra_deg": 304.786535,
       "dec_deg": 37.625087,
       "l_deg": 75.6406,
@@ -20817,7 +20817,7 @@
           "teff_k": 8042.123,
           "logg": 3.9080656,
           "ebpminrp": 1.7615954,
-          "phot_variable_best_class": NaN,
+          "phot_variable_best_class": null,
           "vari_yso": null,
           "vari_summary_flags": {
             "source_id": 2061031389476860928,
@@ -20888,7 +20888,7 @@
     {
       "source_id": "3019964958073539840",
       "tier": "WATCHLIST_SILVER",
-      "headline": "Held as Silver watchlist (1/15 ZTF field controls dipped simultaneously; 0 neighbors in 15\")",
+      "headline": "Silver Watchlist (Gaia DR4 YSO): held back from GOLD because 1/15 ZTF field controls dipped simultaneously (CCM89 SPHEREx dBIC = +26.7, A_V = 3.50 mag)",
       "ra_deg": 92.045255,
       "dec_deg": -6.330429,
       "l_deg": 213.7007,
@@ -24008,7 +24008,7 @@
       }
     }
   ],
-  "version": "1.1-referee-verified",
+  "version": "1.2-observatory",
   "prior_art_summary": {
     "frostbyrne_2026_zenodo": "10.5281/zenodo.24943347",
     "xu_2026_zenodo": "10.5281/zenodo.25037381",

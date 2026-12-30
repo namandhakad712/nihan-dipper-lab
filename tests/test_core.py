@@ -224,3 +224,26 @@ def test_harness_lock_and_zero_holdout_leakage() -> None:
     assert set(opt_labels["source_id"].astype(int)) == opt_sids
     for forbidden in ("is_true_dipper", "cohort_role", "split", "true_depth_mag", "label_note"):
         assert forbidden not in opt_meta.columns
+
+
+def test_strict_rfc8259_json_no_nan() -> None:
+    import json
+    from pathlib import Path
+
+    repo_root = Path(__file__).resolve().parents[1]
+
+    def _reject_non_finite(token: str) -> None:
+        raise ValueError(f"Illegal non-RFC-8259 JSON constant: {token}")
+
+    checked = 0
+    for rel_dir in ("docs", "data", "findings"):
+        root = repo_root / rel_dir
+        if not root.exists():
+            continue
+        for json_path in sorted(root.rglob("*.json")):
+            text = json_path.read_text(encoding="utf-8")
+            json.loads(text, parse_constant=_reject_non_finite)
+            checked += 1
+
+    assert checked >= 5, f"Expected at least 5 JSON files checked, got {checked}"
+

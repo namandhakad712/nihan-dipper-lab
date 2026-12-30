@@ -31,10 +31,10 @@
         "ir_excess": false,
         "aw_w1mpro": 13.273,
         "aw_w2mpro": 12.984,
-        "simbad_id": NaN,
-        "simbad_otype": NaN,
-        "vsx_name": NaN,
-        "vsx_type": NaN,
+        "simbad_id": null,
+        "simbad_otype": null,
+        "vsx_name": null,
+        "vsx_type": null,
         "ztf_cov": true,
         "ztf_confirm": true,
         "ztf_maxdip": 1.753307300000003,
@@ -86,8 +86,8 @@
         "aw_w2mpro": 11.612,
         "simbad_id": "Gaia DR3 2536139400439072384",
         "simbad_otype": "PM*",
-        "vsx_name": NaN,
-        "vsx_type": NaN,
+        "vsx_name": null,
+        "vsx_type": null,
         "ztf_cov": true,
         "ztf_confirm": true,
         "ztf_maxdip": 2.795021000000002,
@@ -139,10 +139,10 @@
         "ir_excess": false,
         "aw_w1mpro": 13.273,
         "aw_w2mpro": 12.984,
-        "simbad_id": NaN,
-        "simbad_otype": NaN,
-        "vsx_name": NaN,
-        "vsx_type": NaN,
+        "simbad_id": null,
+        "simbad_otype": null,
+        "vsx_name": null,
+        "vsx_type": null,
         "ztf_cov": true,
         "ztf_confirm": true,
         "ztf_maxdip": 1.753307300000003,
@@ -194,8 +194,8 @@
         "aw_w2mpro": 11.612,
         "simbad_id": "Gaia DR3 2536139400439072384",
         "simbad_otype": "PM*",
-        "vsx_name": NaN,
-        "vsx_type": NaN,
+        "vsx_name": null,
+        "vsx_type": null,
         "ztf_cov": true,
         "ztf_confirm": true,
         "ztf_maxdip": 2.795021000000002,
@@ -285,7 +285,7 @@
         "teff": 4544.698,
         "ebpminrp": 1.8893,
         "logg": 2.0747,
-        "phot_variable_best_class": NaN,
+        "phot_variable_best_class": null,
         "phot_variable_score": 0.99998903
       },
       {
@@ -305,7 +305,7 @@
         "teff": 8042.123,
         "ebpminrp": 1.7615954,
         "logg": 3.9080656,
-        "phot_variable_best_class": NaN,
+        "phot_variable_best_class": null,
         "phot_variable_score": 0.999987
       },
       {
@@ -335,7 +335,7 @@
         "teff": 6722.3164,
         "ebpminrp": 0.8584,
         "logg": 4.2116,
-        "phot_variable_best_class": NaN,
+        "phot_variable_best_class": null,
         "phot_variable_score": 0.999992
       },
       {
@@ -365,7 +365,7 @@
         "teff": 6911.426,
         "ebpminrp": 1.6911,
         "logg": 3.7761,
-        "phot_variable_best_class": NaN,
+        "phot_variable_best_class": null,
         "phot_variable_score": 0.9999912
       }
     ],
@@ -373,7 +373,7 @@
       {
         "solution_id": 375733909536726933,
         "source_id": 3340997133336271232,
-        "periodicity_index_g": NaN,
+        "periodicity_index_g": null,
         "asymmetry_index_g": 0.8693518,
         "periodicity_asymmetry_class_g": "L",
         "timescale_method_g": "SF",
@@ -603,8 +603,8 @@
           "phot_g_mean_mag": 20.839167,
           "bp_rp": 1.926012,
           "parallax": -1.2124179403405084,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 6.17
         },
         {
@@ -636,8 +636,8 @@
           "phot_g_mean_mag": 21.093977,
           "bp_rp": 4.985407,
           "parallax": -1.9020046715948864,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 9.72
         },
         {
@@ -647,8 +647,8 @@
           "phot_g_mean_mag": 21.060877,
           "bp_rp": 1.5368786,
           "parallax": 0.853058585753242,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 10.52
         },
         {
@@ -658,8 +658,8 @@
           "phot_g_mean_mag": 20.814137,
           "bp_rp": 3.201252,
           "parallax": -0.1247736163770522,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 10.72
         },
         {
@@ -680,8 +680,8 @@
           "phot_g_mean_mag": 20.920574,
           "bp_rp": 2.7147827,
           "parallax": 0.4946783630407406,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 12.83
         },
         {
@@ -777,10 +777,10 @@
           "ra": 304.57346169621366,
           "dec": 39.19106175060596,
           "phot_g_mean_mag": 21.54,
-          "bp_rp": NaN,
+          "bp_rp": null,
           "parallax": 2.229247253858636,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 18.03
         },
         {
@@ -799,10 +799,10 @@
           "ra": 304.5686554054318,
           "dec": 39.18413658556912,
           "phot_g_mean_mag": 21.208197,
-          "bp_rp": NaN,
+          "bp_rp": null,
           "parallax": -4.818696136149915,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 19.28
         },
         {
@@ -812,8 +812,8 @@
           "phot_g_mean_mag": 20.493853,
           "bp_rp": 2.7479572,
           "parallax": -1.204648850536389,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 19.79
         }
       ],
@@ -1142,10 +1142,10 @@
           "ra": 49.48798509750144,
           "dec": 52.23804548748021,
           "phot_g_mean_mag": 20.91,
-          "bp_rp": NaN,
+          "bp_rp": null,
           "parallax": -1.0166640429561316,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 9.43
         },
         {
@@ -1166,8 +1166,8 @@
           "phot_g_mean_mag": 20.451195,
           "bp_rp": 1.913271,
           "parallax": 0.8179341877041524,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 10.89
         },
         {
@@ -1311,8 +1311,8 @@
           "phot_g_mean_mag": 20.54576,
           "bp_rp": 2.7470016,
           "parallax": 0.6188478662377541,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 9.97
         },
         {
@@ -1333,8 +1333,8 @@
           "phot_g_mean_mag": 21.052942,
           "bp_rp": 2.6163063,
           "parallax": -2.2747231003964874,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 10.74
         },
         {
@@ -1342,10 +1342,10 @@
           "ra": 302.5300088002824,
           "dec": 35.60496440451012,
           "phot_g_mean_mag": 20.982372,
-          "bp_rp": NaN,
+          "bp_rp": null,
           "parallax": -0.8527429769437538,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 11.91
         },
         {
@@ -1377,8 +1377,8 @@
           "phot_g_mean_mag": 20.224072,
           "bp_rp": 2.8502102,
           "parallax": 1.286249392483816,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 14.1
         },
         {
@@ -1399,8 +1399,8 @@
           "phot_g_mean_mag": 21.050161,
           "bp_rp": 1.3149605,
           "parallax": 3.126332536863785,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 14.86
         },
         {
@@ -1443,8 +1443,8 @@
           "phot_g_mean_mag": 20.386946,
           "bp_rp": 3.2357883,
           "parallax": -0.1304150337161455,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 17.63
         },
         {
@@ -1452,10 +1452,10 @@
           "ra": 302.52714947713423,
           "dec": 35.59857297768072,
           "phot_g_mean_mag": 20.801264,
-          "bp_rp": NaN,
+          "bp_rp": null,
           "parallax": 1.1319060425908392,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 17.63
         },
         {
@@ -1476,8 +1476,8 @@
           "phot_g_mean_mag": 21.168827,
           "bp_rp": 1.5442104,
           "parallax": -4.300892207303542,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 17.83
         },
         {
@@ -1487,8 +1487,8 @@
           "phot_g_mean_mag": 20.068504,
           "bp_rp": 2.267418,
           "parallax": 0.1905201702892536,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 19.01
         },
         {
@@ -1496,10 +1496,10 @@
           "ra": 302.52379163619844,
           "dec": 35.598518847779545,
           "phot_g_mean_mag": 20.689531,
-          "bp_rp": NaN,
+          "bp_rp": null,
           "parallax": 0.8153991288204747,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 19.27
         },
         {
@@ -1509,8 +1509,8 @@
           "phot_g_mean_mag": 20.610891,
           "bp_rp": 1.9480228,
           "parallax": 0.207631026775656,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 19.47
         }
       ],
@@ -1684,9 +1684,9 @@
           "dec": 28.36967613582297,
           "phot_g_mean_mag": 21.250156,
           "bp_rp": 3.0066051,
-          "parallax": NaN,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "parallax": null,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 5.21
         },
         {
@@ -1696,8 +1696,8 @@
           "phot_g_mean_mag": 21.167448,
           "bp_rp": 4.219923,
           "parallax": 3.610685586404373,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 11.53
         },
         {
@@ -1707,8 +1707,8 @@
           "phot_g_mean_mag": 21.170897,
           "bp_rp": 2.3222942,
           "parallax": -7.822891394624688,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 11.7
         },
         {
@@ -1718,8 +1718,8 @@
           "phot_g_mean_mag": 21.038532,
           "bp_rp": 3.4148808,
           "parallax": 5.537183275897794,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 12.44
         },
         {
@@ -1727,10 +1727,10 @@
           "ra": 302.5999273613071,
           "dec": 28.373748609675896,
           "phot_g_mean_mag": 21.250525,
-          "bp_rp": NaN,
+          "bp_rp": null,
           "parallax": -17.919553549149068,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 14.46
         },
         {
@@ -1740,8 +1740,8 @@
           "phot_g_mean_mag": 20.78195,
           "bp_rp": 2.4606628,
           "parallax": 0.1287215639622969,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 14.66
         },
         {
@@ -1751,8 +1751,8 @@
           "phot_g_mean_mag": 20.263697,
           "bp_rp": 3.74337,
           "parallax": -0.1905390156684241,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 15.54
         },
         {
@@ -1773,8 +1773,8 @@
           "phot_g_mean_mag": 21.009588,
           "bp_rp": 3.5711708,
           "parallax": 1.7676234356118816,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 15.8
         },
         {
@@ -1806,8 +1806,8 @@
           "phot_g_mean_mag": 21.019997,
           "bp_rp": 2.0359516,
           "parallax": 1.1444258005438583,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 18.04
         },
         {
@@ -1817,8 +1817,8 @@
           "phot_g_mean_mag": 20.221916,
           "bp_rp": 2.7524452,
           "parallax": 0.9047981357866648,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 18.61
         },
         {
@@ -1828,8 +1828,8 @@
           "phot_g_mean_mag": 20.652096,
           "bp_rp": 2.9263382,
           "parallax": -0.6589259010234987,
-          "teff": NaN,
-          "ebpminrp": NaN,
+          "teff": null,
+          "ebpminrp": null,
           "sep_arcsec": 18.96
         },
         {
