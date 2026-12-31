@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project Eclipse-Ice — Gaia DR4 × ZTF DR23 × SPHEREx DR1 Dipper Observatory (v1.2)</title>
+  <title>Project Eclipse-Ice — Gaia DR4 × ZTF DR23 × SPHEREx DR1 Dipper Observatory (v2.0-allsky)</title>
   <meta name="description" content="Referee-verified all-sky Gaia DR4, ZTF DR23, NEOWISE, SPHEREx DR1, and CatWISE2020 observatory for rare circumstellar dippers, CCM89 warm-disk refits, WCS blend forensics, and VSX SR refutations." />
   <script>
     window.__ECLIPSE_ICE_ERRORS__ = [];
@@ -1365,13 +1365,13 @@
       kicker: 'Wave 2 · Plate 10 (South)',
       title: '5534852134489437952 — SIMBAD "LP?" Refutation in BRAN 103',
       src: 'assets/proofs/wave2_proof_05_5534852134489437952_simbad_lp_refutation_bran103.jpg',
-      caption: 'Refutes SIMBAD long-period giant candidate (LP?) in reflection nebula BRAN 103: Gaia DR4 39-sigma parallax gives M_K0 = +0.46 (6–9 mag fainter than AGB/Mira), paired with 1,800 K hot disk (dBIC = +969.4, WCS 0.15").'
+      caption: 'Refutes SIMBAD long-period giant candidate (LP?) in reflection nebula BRAN 103: Gaia DR4 39-sigma parallax gives M_K0 = +0.46 (6–9 mag fainter than AGB/Mira), paired with 1,800 K hot disk (dBIC = +969.4, WCS 0.24").'
     },
     {
       kicker: 'Wave 2 · Plate 11 (South)',
       title: '5525357782860223232 — Vela Disk & Dense D4 ISM PAH False-Positive Catch',
       src: 'assets/proofs/wave2_proof_06_5525357782860223232_vela_disk_ism_pah_control.jpg',
-      caption: 'Isolated Vela warm-disk dipper (0 Gaia neighbors <15", dBIC = +298.0, Td = 1,800 K) whose apparent +12.57 sigma 3.29 um PAH bump is caught and disqualified by dense D4 foreground ISM controls (+26.59/+24.91 sigma).'
+      caption: 'Isolated Vela warm-disk dipper (0 Gaia neighbors <15", dBIC = +298.0, Td = 1,800 K) whose apparent +4.33 sigma 3.29 um PAH bump is caught and disqualified by dense D4 foreground ISM controls (+26.59/+24.91 sigma).'
     }
   ];
 
@@ -2181,7 +2181,7 @@
       alertEl.innerHTML = '<strong>WCS + CatWISE2020 Forensic Contamination Flag (Gaia DR4 ' + sid + '):</strong> SPHEREx DR1 (6.2&Prime; aperture) peaks <strong>' + fmt(wcs.global_peak_sep_arcsec, 2) + '&Prime; SSE</strong> on neighbor <strong>2MASS 20181827+3911018 / CatWISE2020 J201818.26+391101.7</strong> (9.06&Prime; SSE, W1 = 11.598 vs. target 13.240, <strong>4.54&times; brighter</strong>; AllWISE cc_flags = 00OO). PSF-deblended Gaia + 2MASS + CatWISE2020 (green diamonds below) collapses dust evidence from raw &Delta;BIC = +183.0 to <strong>&Delta;BIC = +0.3 (pure CCM89 reddened photosphere, A<sub>V</sub> = 2.25 mag)</strong>.';
     } else if (sid === '5525357782860223232') {
       alertEl.className = 'blend-alert show';
-      alertEl.innerHTML = '<strong>Dense D4 Foreground ISM PAH False-Positive Catch (Vela &middot; Gaia DR4 ' + sid + '):</strong> Although the 1,800 K warm disk (&Delta;BIC = +298.0, 0 Gaia neighbors &lt;15&Prime;) is real, the apparent 3.29 &mu;m PAH excess (+12.57&sigma;) is <strong>disqualified as diffuse Vela foreground ISM</strong> because two nearby dense D4 field stars (0.76&prime;&ndash;1.95&prime; away) show even stronger 3.29 &mu;m PAH emission (<strong>+26.59&sigma; and +24.91&sigma;</strong>).';
+      alertEl.innerHTML = '<strong>Dense D4 Foreground ISM PAH False-Positive Catch (Vela &middot; Gaia DR4 ' + sid + '):</strong> Although the 1,800 K warm disk (&Delta;BIC = +298.0, 0 Gaia neighbors &lt;15&Prime;) is real, the apparent 3.29 &mu;m PAH excess (+4.33&sigma;) is <strong>disqualified as diffuse Vela foreground ISM</strong> because two nearby dense D4 field stars (0.52&prime;&ndash;1.63&prime; away) show even stronger 3.29 &mu;m PAH emission (<strong>+26.59&sigma; and +24.91&sigma;</strong>).';
     } else if (sid === '6731268601100885888') {
       alertEl.className = 'blend-alert show';
       alertEl.innerHTML = '<strong>ALMA Class II Disk CrA-52 (Cazzoletti+ 2019, A&amp;A 626, A11) &amp; M1 Steam Caveat:</strong> First quadruple-archive dipper &amp; SPHEREx DR1 characterization of CrA-52 (ALMA 1.3 mm = 1.95 &plusmn; 0.17 mJy, spectroscopic M1 ~3,700 K vs. reddening-biased Gaia GSP-Phot 6,305 K). The tentative 2.41&sigma; 3.05 &mu;m dip is localized relative to 3 dense D4 controls (Z = &minus;0.87, &minus;0.14, +0.15) but is driven heavily by one low channel (2.947 &mu;m) where M1 photospheric H<sub>2</sub>O steam (2.7&ndash;3.0 &mu;m) may contribute.';
@@ -2475,7 +2475,7 @@
       ft.innerHTML = '<strong>Wave 2 South 364.5 pc Red-Dwarf Disk:</strong> M<sub>G</sub> = 8.51, BP&minus;RP = 2.90 with 0.85 mag SkyMapper dips and 930 K warm disk (CCM89 &Delta;BIC = +553.0; unreddened &Delta;BIC<sub>noAv</sub> = <strong>+457.0</strong> proves intrinsic excess despite GSP-Phot T<sub>eff</sub>&ndash;A<sub>V</sub> degeneracy).';
     } else if (sid === '5534852134489437952') {
       fb.className = 'forensic-badge ok';
-      ft.innerHTML = '<strong>Wave 2 South SIMBAD &lsquo;LP?&rsquo; Refutation (BRAN 103):</strong> Gaia DR4 39&sigma; parallax yields M<sub>K0</sub> = <strong>+0.46</strong> (6&ndash;9 mag fainter than AGB/Mira giants), paired with a <strong>1,800 K hot disk</strong> (&Delta;BIC = +969.4, WCS 0.15&Prime;).';
+      ft.innerHTML = '<strong>Wave 2 South SIMBAD &lsquo;LP?&rsquo; Refutation (BRAN 103):</strong> Gaia DR4 39&sigma; parallax yields M<sub>K0</sub> = <strong>+0.46</strong> (6&ndash;9 mag fainter than AGB/Mira giants), paired with a <strong>1,800 K hot disk</strong> (&Delta;BIC = +969.4, WCS 0.24&Prime;).';
     } else if (sid === '5525357782860223232') {
       fb.className = 'forensic-badge danger';
       ft.innerHTML = '<strong>Wave 2 South Vela Disk &amp; D4 ISM PAH Catch:</strong> Real isolated 1,800 K disk (&Delta;BIC = +298.0, 0 Gaia neighbors &lt;15&Prime;), but dense D4 foreground ISM controls (+26.59/+24.91&sigma;) catch and disqualify its apparent 3.29 &mu;m PAH excess.';
