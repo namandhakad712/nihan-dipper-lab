@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Standalone reproducible verification script for Project Eclipse-Ice Wave 2 Bundle 1:
-Four novel Southern Sky (dec < -30 deg, 0 Dec 2026 hits) multi-archive circumstellar disk dippers:
-  - Gaia DR4 5540986034983495040 (uncatalogued 1.58-mag chromatic disk dipper, dBIC=+307.5)
+Four Southern Sky (dec < -30 deg, 0 Dec 2026 Gaia DR4 dipper hits) multi-archive circumstellar disk dippers:
+  - Gaia DR4 5540986034983495040 (uncatalogued 1.58-mag anti-correlated seesaw disk dipper, dBIC=+307.5)
   - Gaia DR4 5875610269978669952 (quadruple-archive UNCLASSIFIED 1,615 K hot-rim dipper, dBIC=+342.2)
-  - Gaia DR4 6731268601100885888 (quadruple-archive CrA dipper + localized 3.05 um H2O ice Z=+2.41 vs 3 ISM controls)
-  - Gaia DR4 5543419872695742208 (nearby 365 pc red-dwarf disk dipper, dBIC=+553.0)
+  - Gaia DR4 6731268601100885888 (first quadruple-archive dipper & SPHEREx DR1 study of ALMA Class II disk CrA-52, Cazzoletti+ 2019; tentative localized 2.41 sigma 3.05 um dip)
+  - Gaia DR4 5543419872695742208 (nearby 364.5 pc red-dwarf disk dipper, dBIC=+553.0, dBIC_noAv=+457.0)
 """
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ def main() -> None:
             ism = fc["spherex_ism_controls_dense_d4"]
             assert len(ism) == 3, "Expected 3 dense D4 ISM foreground controls"
             assert all(abs(float(c["z_305"])) < 1.0 for c in ism), "Foreground ISM controls must show zero ice"
-            assert float(sed["z_305"]) > 2.0, "Target must show >2 sigma 3.05 um H2O ice"
+            assert float(sed["z_305"]) > 2.0, "Target must show >2 sigma 3.05 um dip"
 
         print(
             f"Gaia DR4 {sid} ({s['designation_2mass']}) | dec={s['dec_deg']:+.2f}, b={s['b_deg']:+.2f}, d={s['distance_pc']:.1f} pc\n"

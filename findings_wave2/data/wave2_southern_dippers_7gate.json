@@ -29,6 +29,21 @@
       },
       "simbad_10arcsec": [],
       "prior_art_dec2026_hits": 0,
+      "referee_notes": {
+        "anti_correlated_seesaw_variability": {
+          "optical_plunge_mjd": 58834.0,
+          "optical_plunge_g_mag": 1.58,
+          "neowise_pre_dip_w1_mag": 12.155,
+          "neowise_pre_dip_w2_mag": 11.795,
+          "neowise_bright_peak_w1_mag": 11.622,
+          "neowise_bright_peak_w1_mjd": 58798.9,
+          "neowise_bright_peak_w2_mag": 11.078,
+          "neowise_bright_peak_w2_mjd": 58956.3,
+          "w1_brightening_mag": 0.533,
+          "w2_brightening_mag": 0.717,
+          "interpretation": "Classic anti-correlated optical-fading / mid-IR brightening ('seesaw') inner-disk wall scale-height puffing."
+        }
+      },
       "skymapper_dr4": {
         "g": {
           "n_epochs": 7,
@@ -189,6 +204,9 @@
         ]
       ],
       "prior_art_dec2026_hits": 0,
+      "referee_notes": {
+        "faint_neighbor_and_mir_offset_note": "Closest Gaia neighbor lies at 1.93 arcsec (Gaia DR4 5875610269965353984, G=20.79, delta_G=7.29 mag; 0 bright neighbors <6 arcsec). The 0.40 mag mid-IR variability (W1_dmax=0.399, W2_dmax=0.415 mag) accounts for the epoch flux offset between AllWISE (2010) and SPHEREx DR1 (2025-2026)."
+      },
       "skymapper_dr4": {
         "g": {
           "n_epochs": 5,
@@ -349,6 +367,22 @@
         ]
       ],
       "prior_art_dec2026_hits": 0,
+      "referee_notes": {
+        "framing": "First quadruple-archive (Gaia DR4 + SkyMapper DR4 + MAST TESS + NEOWISE-R) optical/IR dipper & SPHEREx DR1 characterization of ALMA Class II disk CrA-52",
+        "prior_art_alma_disk": {
+          "citation": "Cazzoletti et al. (2019, A&A 626, A11, DOI: 10.1051/0004-6361/201935273, arXiv:1904.02409)",
+          "designation": "CrA-52",
+          "spectral_type": "M1",
+          "teff_spec_k_approx": 3700,
+          "alma_1p3mm_flux_mjy": 1.95,
+          "alma_1p3mm_flux_err_mjy": 0.17,
+          "dust_mass_mearth": 1.43,
+          "dust_mass_err_mearth": 0.12,
+          "disk_major_minor_arcsec": "0.404 +/- 0.023 x 0.29 +/- 0.012",
+          "disk_pa_deg": 70.0
+        },
+        "teff_av_degeneracy_and_steam_caveat": "Gaia GSP-Phot teff_gaia_k=6304.5 K overestimates the spectroscopic M1 temperature (~3,700 K) due to optical Teff-Av degeneracy; ALMA 1.3 mm continuum (1.95 +/- 0.17 mJy) proves the Class II disk independently of Av, while M1 photospheric H2O steam near 2.7-3.0 um may contribute to the tentative 2.41 sigma 3.05 um dip (driven heavily by one low channel at 2.947 um: 51.91 +/- 0.23 mJy)."
+      },
       "skymapper_dr4": {
         "g": {
           "n_epochs": 10,
@@ -554,6 +588,9 @@
         ]
       ],
       "prior_art_dec2026_hits": 0,
+      "referee_notes": {
+        "teff_av_degeneracy_note": "Gaia GSP-Phot teff_gaia_k=6704.8 K is Teff-Av degenerate against its cool red-dwarf CMD locus (M_G=8.51, BP-RP=2.90); the unreddened SPHEREx fit yields delta_bic_noAv=+457.0, proving the warm circumstellar disk is intrinsic regardless of Av."
+      },
       "skymapper_dr4": {
         "g": {
           "n_epochs": 5,

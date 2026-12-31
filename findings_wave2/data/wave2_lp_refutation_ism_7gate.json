@@ -44,6 +44,7 @@
         ]
       ],
       "prior_art_dec2026_hits": 0,
+      "referee_notes": {},
       "skymapper_dr4": {
         "g": {
           "n_epochs": 10,
@@ -204,6 +205,7 @@
         ]
       ],
       "prior_art_dec2026_hits": 0,
+      "referee_notes": {},
       "skymapper_dr4": {
         "g": {
           "n_epochs": 15,
