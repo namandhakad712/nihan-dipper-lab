@@ -5,7 +5,7 @@
     {
       "source_id": "2536139400439072384",
       "tier": "GOLD_NOVEL",
-      "headline": "90.6 pc South Galactic Pole M-dwarf with triple-archive MJD-locked eclipses (2.66 mag ZTF + 0.56 mag NEOWISE W1) and cold-disk SPHEREx SED",
+      "headline": "90.6 pc South Galactic Pole M-dwarf (prior art: Frostbyrne/Xu/Lindh 2026) with MJD-locked July 2019 ZTF+NEOWISE large-grain opacity A_W1/A_r=0.257 (4-6x ISM) on a photospheric host (CCM89 dBIC=-4.7)",
       "ra_deg": 15.843757,
       "dec_deg": -0.592805,
       "l_deg": 129.5877,
@@ -1956,7 +1956,7 @@
     {
       "source_id": "2061363785601201280",
       "tier": "GOLD_NOVEL",
-      "headline": "Unclassified razor-flat F/G dwarf with dual ~70-day dust-reddened eclipses 5.57 yr apart (2017 Gaia + 2022 ZTF, R_dip=+0.460) and 969 K SPHEREx warm dust disk (dBIC=+149.5)",
+      "headline": "Unclassified F/G dwarf (prior art: Frostbyrne/Xu 2026) with 4-dip P=1,042.1 d recurrence (R=0.976, next Feb-May 2028) and WCS+CatWISE2020 blend catch (9.06\" SSE 4.54x red giant removed; CCM89 photosphere dBIC=+0.3, A_V=2.25)",
       "ra_deg": 304.57503,
       "dec_deg": 39.186203,
       "l_deg": 76.8379,
@@ -4698,7 +4698,7 @@
     {
       "source_id": "3340997133336271232",
       "tier": "GOLD_NOVEL",
-      "headline": "Bright (G=14.32) 396 pc off-plane completely isolated K-dwarf (0 neighbors in 15\") with multi-epoch dips and 735 K SPHEREx warm dust disk (dBIC=+151.7)",
+      "headline": "Bright (G=14.32) 396 pc off-plane completely isolated K-dwarf (0 neighbors in 20\") with multi-epoch dips and CCM89 964 K warm dust disk (SPHEREx dBIC=+130.9, deblended CatWISE2020 dBIC=+11.4)",
       "ra_deg": 83.026716,
       "dec_deg": 12.48947,
       "l_deg": 192.425,

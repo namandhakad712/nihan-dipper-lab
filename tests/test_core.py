@@ -236,7 +236,7 @@ def test_strict_rfc8259_json_no_nan() -> None:
         raise ValueError(f"Illegal non-RFC-8259 JSON constant: {token}")
 
     checked = 0
-    for rel_dir in ("docs", "data", "findings"):
+    for rel_dir in ("docs", "data", "findings", "findings_wave2"):
         root = repo_root / rel_dir
         if not root.exists():
             continue
@@ -245,5 +245,5 @@ def test_strict_rfc8259_json_no_nan() -> None:
             json.loads(text, parse_constant=_reject_non_finite)
             checked += 1
 
-    assert checked >= 5, f"Expected at least 5 JSON files checked, got {checked}"
+    assert checked >= 8, f"Expected at least 8 JSON files checked, got {checked}"
 

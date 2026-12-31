@@ -975,17 +975,17 @@
       <div class="brand">
         <span class="brand-mark"></span>
         <span class="brand-title">Project Eclipse-Ice</span>
-        <span class="brand-sub">Gaia DR4 &times; ZTF DR23 &times; NEOWISE &times; SPHEREx DR1 &times; CatWISE2020</span>
+        <span class="brand-sub">Gaia DR4 &times; ZTF DR23 &times; SkyMapper DR4 &times; TESS &times; NEOWISE &times; SPHEREx DR1</span>
       </div>
       <nav class="navlinks">
         <a href="#hero-lab">3D Transit Lab</a>
         <a href="#funnel-audit">Forensic Audit</a>
         <a href="#celestial-sphere">3D Sky Sphere</a>
         <a href="#workbench">Light Curve &amp; SED</a>
-        <a href="#proof-gallery">Proof Plates</a>
-        <a href="#ledger">9-Star Ledger</a>
+        <a href="#proof-gallery">11 Proof Plates</a>
+        <a href="#ledger">15-Star Ledger</a>
         <a href="https://github.com/namandhakad712/nihan-dipper-lab" target="_blank" rel="noopener">GitHub Repo</a>
-        <span class="ver-pill">v1.2-observatory</span>
+        <span class="ver-pill">v2.0-allsky</span>
       </nav>
     </div>
   </header>
@@ -997,10 +997,10 @@
 
     <div class="hero-top-grid">
       <div class="hero-editorial">
-        <div class="eyebrow">All-Sky Circumstellar Dipper Observatory &middot; v1.2</div>
-        <h1 class="hero-title">Falsification-First Dippers Across Four Space &amp; Ground Archives</h1>
+        <div class="eyebrow">All-Sky Circumstellar Dipper Observatory &middot; v2.0-allsky</div>
+        <h1 class="hero-title">Falsification-First All-Sky Dippers Across North &amp; South Archives</h1>
         <p class="hero-lead" id="hero-headline">
-          Loading referee-verified Gaia DR4, ZTF DR23, NEOWISE, SPHEREx DR1, and deblended CatWISE2020 measurements&hellip;
+          Loading referee-verified Gaia DR4, ZTF DR23, SkyMapper DR4, MAST TESS, NEOWISE-R, SPHEREx DR1, and deblended CatWISE2020 measurements&hellip;
         </p>
         <div id="hero-forensic-badge" class="forensic-badge">
           <span class="forensic-dot"></span>
@@ -1019,9 +1019,9 @@
           <div class="hud-kv"><label>Coords (J2000)</label><strong id="hud-coords">&mdash;</strong></div>
           <div class="hud-kv"><label>Distance / M_G</label><strong id="hud-dist">&mdash;</strong></div>
           <div class="hud-kv"><label>Gaia T_eff / A_V</label><strong id="hud-teff">&mdash;</strong></div>
-          <div class="hud-kv"><label>Max ZTF / Gaia &Delta;m</label><strong id="hud-depth">&mdash;</strong></div>
+          <div class="hud-kv"><label>Max Opt / Gaia &Delta;m</label><strong id="hud-depth">&mdash;</strong></div>
           <div class="hud-kv"><label>Raw SPHEREx &Delta;BIC</label><strong id="hud-raw-dbic">&mdash;</strong></div>
-          <div class="hud-kv"><label>Deblended CW &Delta;BIC</label><strong id="hud-deb-dbic">&mdash;</strong></div>
+          <div class="hud-kv"><label>Deblended / WCS</label><strong id="hud-deb-dbic">&mdash;</strong></div>
         </div>
         <div class="flux-meter">
           <div class="flux-head">
@@ -1045,7 +1045,7 @@
     <div class="hero-dock">
       <div class="dock-bar">
         <div class="dock-meta">
-          <span>TARGET SELECTOR (6 GOLD + 2 REF YSO + 1 SILVER WATCHLIST) &middot; DRAG 3D SCENE TO ORBIT &middot; SCROLL TO ZOOM</span>
+          <span>ALL-SKY TARGET SELECTOR (6 WAVE 1 NORTH GOLD + 6 WAVE 2 SOUTH GOLD + 3 REF/SILVER) &middot; DRAG 3D SCENE TO ORBIT &middot; SCROLL TO ZOOM</span>
           <span id="dock-occulter-mode">OCCULTER MODEL: &mdash;</span>
         </div>
         <div id="hero-target-strip" class="target-strip"></div>
@@ -1054,55 +1054,55 @@
   </section>
 
   <main class="content">
-    <!-- SECTION 02: GSAP SCIENTIFIC NARRATIVE, FUNNEL & 5-CATCH FORENSIC AUDIT -->
+    <!-- SECTION 02: GSAP SCIENTIFIC NARRATIVE, FUNNEL & ALL-SKY FORENSIC AUDIT -->
     <section id="funnel-audit" class="band gs-reveal">
       <div class="sec-head">
         <div>
           <div class="sec-num">Section 02 &middot; All-Sky Census &amp; Referee Forensics</div>
-          <h2 class="sec-title">10,535 Skewed Sources to Six 7-Gate GOLD Survivors</h2>
+          <h2 class="sec-title">15,956 Skewed &amp; Neural-Latent Sources to Twelve 7-Gate GOLD Survivors</h2>
           <p class="sec-desc">
-            Every finalist passed alias-free Lomb-Scargle/BLS periodicity vetoes, matched ZTF field-star controls (0/10 to 0/15 false triggers), CCM89 interstellar extinction refits with Gaia DR4 T<sub>eff</sub> priors, and FITS WCS + CatWISE2020 deblending.
+            Wave 1 (North, ZTF DR23) and Wave 2 (South &delta; &lt; &minus;30&deg;, SkyMapper DR4 + MAST TESS + NEOWISE-R + gaiadr4.vari_unsupervised 18-D latent k-NN) apply identical alias-free periodicity vetoes, matched field-star controls (0/10 to 0/15 false triggers), CCM89 SED refits, FITS WCS deblending, and dense SPHEREx D4 foreground ISM controls.
           </p>
         </div>
       </div>
 
       <div class="kpi-strip">
         <div class="kpi-box gs-card">
-          <div class="k-lbl">All-Sky Funnel (7 Octants)</div>
-          <div class="k-val" data-count="10535">10,535 &rarr; 6</div>
-          <div class="k-note">6 GOLD survivors &middot; 0/10&ndash;0/15 matched field controls</div>
+          <div class="k-lbl">All-Sky Funnel (North + South)</div>
+          <div class="k-val">15,956 &rarr; 12</div>
+          <div class="k-note">6 Wave 1 North + 6 Wave 2 South GOLD &middot; 0/10&ndash;0/15 controls</div>
         </div>
         <div class="kpi-box gs-card">
-          <div class="k-lbl">2536139400439072384 Opacity</div>
-          <div class="k-val" style="color:var(--amber);">A<sub>W1</sub>/A<sub>r</sub> = 0.257</div>
-          <div class="k-note">Range 0.172&ndash;0.337 (4&ndash;6&times; ISM) at MJD 58671.17</div>
+          <div class="k-lbl">Wave 1 Opacity &amp; Ephemeris</div>
+          <div class="k-val" style="color:var(--amber);">0.257 / 1,042 d</div>
+          <div class="k-note">A<sub>W1</sub>/A<sub>r</sub> = 0.257 (4&ndash;6&times; ISM) &middot; 2061363 4-dip cycle (2028)</div>
         </div>
         <div class="kpi-box gs-card">
-          <div class="k-lbl">2061363785601201280 Ephemeris</div>
-          <div class="k-val" style="color:var(--cyan);">P = 1,042.1 d</div>
-          <div class="k-note">4 dips (R = 0.976) &middot; Next: Feb&ndash;May 2028</div>
+          <div class="k-lbl">Wave 2 Southern Seesaw</div>
+          <div class="k-val" style="color:var(--cyan);">5540986 Seesaw</div>
+          <div class="k-note">&Delta;g=1.58 plunge + 0.53&ndash;0.72 mag NEOWISE brightening</div>
         </div>
         <div class="kpi-box gs-card">
-          <div class="k-lbl">WCS Forensic Blend Catch</div>
-          <div class="k-val" style="color:var(--crimson);">+183.0 &rarr; +0.3</div>
-          <div class="k-note">9.06&Prime; SSE 4.54&times; red giant removed via CatWISE2020</div>
+          <div class="k-lbl">WCS Blend &amp; ISM Catches</div>
+          <div class="k-val" style="color:var(--crimson);">+183&rarr;+0.3 / +26.6&sigma;</div>
+          <div class="k-note">9.06&Prime; SSE red giant removed &middot; Vela PAH ISM disqualified</div>
         </div>
         <div class="kpi-box gs-card">
-          <div class="k-lbl">IR-Clean Warm-Disk Survivors</div>
-          <div class="k-val" style="color:var(--emerald);">4 GOLD Disks</div>
-          <div class="k-note">Deblended CatWISE2020 &Delta;BIC +11.4 to +91.3</div>
+          <div class="k-lbl">Catalog Refutations</div>
+          <div class="k-val" style="color:var(--emerald);">4 Refuted Giants</div>
+          <div class="k-note">3 North VSX &lsquo;SR&rsquo; + 1 South SIMBAD &lsquo;LP?&rsquo; (BRAN 103)</div>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="panel gs-card">
-          <div class="panel-title">All-Sky Selection Funnel (Gaia DR4 &times; ZTF DR23 &times; SPHEREx DR1)</div>
-          <div class="panel-sub">Log-scaled survivorship across seven HEALPix octants and seven falsification gates</div>
+          <div class="panel-title">All-Sky Selection Funnel (Wave 1 North + Wave 2 South / Latent k-NN)</div>
+          <div class="panel-sub">Log-scaled survivorship across both hemispheres and seven falsification gates</div>
           <div id="funnel-bars" class="funnel-list"></div>
         </div>
 
         <div class="panel gs-card">
-          <div class="panel-title">CCM89 Raw SPHEREx vs. PSF-Deblended CatWISE2020 &Delta;BIC</div>
+          <div class="panel-title">12-Star GOLD CCM89 Raw SPHEREx vs. Deblended CatWISE2020 &Delta;BIC</div>
           <div class="panel-sub">Click any bar to jump to that target. Dashed line marks &Delta;BIC = +10 warm-dust confirmation.</div>
           <div id="plot-audit" class="plot-box-audit"></div>
         </div>
@@ -1116,20 +1116,20 @@
 
       <div class="catch-grid">
         <div class="catch-card warn gs-card">
-          <h3>Catch 1 &middot; Prior Art &amp; Large-Grain Opacity</h3>
-          <p>Credited Frostbyrne (2026), R. Xu (2026), and Olof Lindh (@lindh, 2026) on 2536139400439072384 &amp; 2061363785601201280. Exact July 2019 NEOWISE+ZTF ratio yields A<sub>W1</sub>/A<sub>r</sub> = 0.257 (4&ndash;6&times; ISM, ~1&ndash;3 &mu;m grains).</p>
-        </div>
-        <div class="catch-card gs-card">
-          <h3>Catch 2 &middot; 4-Episode 1,042.1 d Recurrence</h3>
-          <p>All four dips on 2061363785601201280 (2017, 2019&ndash;20, 2022, 2025) phase-lock at P = 1,042.1 d (2.853 yr, RMS 35.9 d, Rayleigh R = 0.976), predicting eclipse n=4 in Feb&ndash;May 2028 (MJD 61806&ndash;61914).</p>
+          <h3>Wave 1 &middot; Large Grains &amp; 1,042.1 d Cycle</h3>
+          <p>Credited Frostbyrne/Xu/Lindh (2026) on 2536139400439072384 (A<sub>W1</sub>/A<sub>r</sub> = 0.257, 4&ndash;6&times; ISM) and 2061363785601201280 (4-dip P = 1,042.1 d, R = 0.976, next Feb&ndash;May 2028).</p>
         </div>
         <div class="catch-card danger gs-card">
-          <h3>Catch 3 &amp; 4 &middot; CCM89 + WCS Blend Retraction</h3>
-          <p>FITS WCS overlays caught a 4.54&times;-brighter red giant (2MASS 20181827+3911018) 9.06&Prime; SSE of 2061363785601201280. Deblended CatWISE2020 collapses its dust excess (+183.0 &rarr; +0.3, pure CCM89 A<sub>V</sub>=2.25 photosphere).</p>
+          <h3>Forensic Catches &middot; WCS Blend &amp; Vela ISM PAH</h3>
+          <p>FITS WCS caught a 9.06&Prime; SSE 4.54&times; red giant on 2061363785601201280 (&Delta;BIC +183.0 &rarr; +0.3). Dense D4 ISM controls (+26.6&sigma;/+24.9&sigma;) caught diffuse Vela PAH on 5525357782860223232.</p>
+        </div>
+        <div class="catch-card gs-card">
+          <h3>Wave 2 &middot; Seesaw Wall Puffing &amp; ALMA CrA-52</h3>
+          <p>Uncatalogued 5540986034983495040 plunges 1.58 mag optically while NEOWISE W1/W2 brightens 0.53&ndash;0.72 mag. 6731268601100885888 gives the first 4-archive dipper + SPHEREx study of ALMA Class II disk CrA-52 (Cazzoletti+ 2019).</p>
         </div>
         <div class="catch-card ok gs-card">
-          <h3>Catch 5 &middot; 4 IR-Clean Disks &amp; Ice Upper Limits</h3>
-          <p>Isolated YSO 3340997133336271232 (0 neighbors in 20&Prime;) and all 3 VSX &lsquo;SR&rsquo; refutations survive CCM89 + CatWISE2020 (&Delta;BIC +11.4 to +91.3). Narrow H<sub>2</sub>O/PAH/CO<sub>2</sub> bands stay &lt;2.5&sigma; upper limits.</p>
+          <h3>All-Sky Refutations &middot; 3 VSX &lsquo;SR&rsquo; + 1 SIMBAD &lsquo;LP?&rsquo;</h3>
+          <p>Gaia DR4 parallaxes + CCM89 SPHEREx refute three northern VSX SR labels (M<sub>G</sub>=4.53&ndash;4.73) and southern SIMBAD LP? candidate 5534852134489437952 (M<sub>K0</sub>=+0.46, BRAN 103 UXOR, &Delta;BIC=+969.4).</p>
         </div>
       </div>
     </section>
@@ -1139,9 +1139,9 @@
       <div class="sec-head">
         <div>
           <div class="sec-num">Section 03 &middot; 3D Spatial Census</div>
-          <h2 class="sec-title">Interactive 3D All-Sky Galactic Celestial Sphere</h2>
+          <h2 class="sec-title">Interactive 3D All-Sky Galactic Celestial Sphere (North + South)</h2>
           <p class="sec-desc">
-            All nine audited finalists plotted at exact equatorial (RA, Dec) with radial parallax-scaled stems (1/d) against the inclined Galactic Plane (62.87&deg; tilt). Click any marker or sidebar star to fly the camera and sync the inspector.
+            All fifteen audited all-sky finalists (6 Wave 1 North GOLD, 6 Wave 2 South GOLD, 3 Ref/Silver) plotted at exact equatorial (RA, Dec) with radial parallax-scaled stems (1/d) against the inclined Galactic Plane (62.87&deg; tilt). Click any marker or sidebar star to fly the camera and sync the inspector.
           </p>
         </div>
       </div>
@@ -1153,14 +1153,15 @@
           </div>
         </div>
         <div class="panel sky-legend">
-          <div class="panel-title">All-Sky Finalist Coordinates</div>
+          <div class="panel-title">All-Sky Finalist Coordinates (15 Stars)</div>
           <div class="panel-sub" id="sky-selected-summary">Click any target to fly-to its Galactic position</div>
           <div id="sky-star-list" class="sky-star-list"></div>
           <div style="margin-top:auto;padding-top:0.65rem;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:0.71rem;color:var(--muted);">
-            <span style="color:var(--cyan);">&#9679;</span> Bundle 1 Clean &nbsp;
-            <span style="color:var(--crimson);">&#9679;</span> WCS Blend Flag &nbsp;
-            <span style="color:var(--emerald);">&#9679;</span> VSX SR Refuted &nbsp;
-            <span style="color:var(--amber);">&#9679;</span> Ref/Watchlist
+            <span style="color:var(--cyan);">&#9679;</span> North GOLD &nbsp;
+            <span style="color:#A855F7;">&#9679;</span> South GOLD &nbsp;
+            <span style="color:var(--emerald);">&#9679;</span> Refuted Giant &nbsp;
+            <span style="color:var(--crimson);">&#9679;</span> WCS Blend &nbsp;
+            <span style="color:#94A3B8;">&#9679;</span> Ref/Silver
           </div>
         </div>
       </div>
@@ -1209,14 +1210,14 @@
       </div>
     </section>
 
-    <!-- SECTION 05: HIGH-DPI PROOF PLATES LIGHTBOX & FILTERABLE 9-STAR LEDGER -->
+    <!-- SECTION 05: HIGH-DPI PROOF PLATES LIGHTBOX & FILTERABLE 15-STAR ALL-SKY LEDGER -->
     <section id="proof-gallery" class="band gs-reveal">
       <div class="sec-head">
         <div>
-          <div class="sec-num">Section 05 &middot; Publication Figures &amp; Verification Ledger</div>
-          <h2 class="sec-title">High-DPI Visual Proof Plates (Click to Inspect Full-Screen)</h2>
+          <div class="sec-num">Section 05 &middot; Publication Figures &amp; All-Sky Verification Ledger</div>
+          <h2 class="sec-title">11 High-DPI All-Sky Visual Proof Plates (Click to Inspect Full-Screen)</h2>
           <p class="sec-desc">
-            Every v1.1 proof plate includes exact FITS WCS crosshairs, &lt;15&Prime; IR neighbor markers, CCM89 extinction refits, and matched control diagnostics.
+            Five Wave 1 Northern plates plus six Wave 2 Southern plates: exact FITS WCS crosshairs, &lt;15&Prime; IR neighbor markers, CCM89 extinction refits, dense D4 ISM controls, and multi-archive light curves.
           </p>
         </div>
       </div>
@@ -1226,14 +1227,14 @@
       <div id="ledger" style="padding-top:1.4rem;">
         <div class="wb-header">
           <div>
-            <h3 class="panel-title" style="font-size:1.12rem;">Filterable 9-Star Referee Forensic Ledger</h3>
+            <h3 class="panel-title" style="font-size:1.12rem;">Filterable 15-Star All-Sky Forensic Ledger (Wave 1 North + Wave 2 South)</h3>
             <div class="panel-sub" style="margin-bottom:0;">Click any row to synchronize the 3D Transit Lab, Celestial Sphere, and Plotly Workbench</div>
           </div>
           <div id="ledger-filters" class="filter-row">
-            <button class="mini-btn active" data-filter="ALL" type="button">All (9)</button>
-            <button class="mini-btn" data-filter="GOLD_NOVEL" type="button">Bundle 1 GOLD (3)</button>
-            <button class="mini-btn" data-filter="GOLD_VSX_REFUTATION" type="button">VSX SR Refuted (3)</button>
-            <button class="mini-btn" data-filter="OTHER" type="button">Ref YSO &amp; Watchlist (3)</button>
+            <button class="mini-btn active" data-filter="ALL" type="button">All (15)</button>
+            <button class="mini-btn" data-filter="WAVE1_NORTH" type="button">Wave 1 North (6)</button>
+            <button class="mini-btn" data-filter="WAVE2_SOUTH" type="button">Wave 2 South (6)</button>
+            <button class="mini-btn" data-filter="REFUTATIONS" type="button">Refutations (4)</button>
           </div>
         </div>
 
@@ -1242,18 +1243,18 @@
             <thead>
               <tr>
                 <th>Gaia DR4 Source ID</th>
-                <th>v1.1 Classification</th>
+                <th>v2.0 All-Sky Classification</th>
                 <th class="num">d (pc)</th>
                 <th class="num">M<sub>G</sub> (mag)</th>
                 <th class="num">T<sub>eff</sub> (K)</th>
-                <th class="num">Max ZTF &Delta;m (mag)</th>
+                <th class="num">Max Opt &Delta;m (mag)</th>
                 <th class="num">Raw SPHEREx &Delta;BIC</th>
-                <th class="num">Deblended CW &Delta;BIC</th>
+                <th class="num">CW / No-A<sub>V</sub> &Delta;BIC</th>
                 <th class="num">T<sub>dust</sub> (K)</th>
                 <th class="num">W1&minus;W2 (mag)</th>
                 <th class="num">WCS Peak (&Prime;)</th>
                 <th class="num">Z<sub>3.05</sub> / Z<sub>PAH</sub> (&sigma;)</th>
-                <th>IR Audit</th>
+                <th>IR / ISM Audit</th>
               </tr>
             </thead>
             <tbody id="ledger-tbody"></tbody>
@@ -1282,21 +1283,21 @@
 
   <footer class="obs-footer">
     <div>
-      <h4>Prior-Art Provenance (December 2026)</h4>
+      <h4>Prior-Art Provenance (All-Sky Census)</h4>
       <p>
-        Gaia DR4 2536139400439072384 &amp; 2061363785601201280 independently discovered by Frostbyrne (2026-12-07, Zenodo 10.5281/zenodo.24943347), R. Xu (2026, Zenodo 10.5281/zenodo.25037381), and Olof Lindh (@lindh, 2026-12-11, rpinho/on-off-stars-2026 / Zenodo 10.5281/zenodo.25106902). Cross-checked against V. Mathur (Zenodo 10.5281/zenodo.25104247) and macrogrants/skydex (3,173 findings).
+        Wave 1 North: 2536139400439072384 &amp; 2061363785601201280 credited to Frostbyrne (Zenodo 24943347), R. Xu (25037381), and O. Lindh (@lindh, 25106902); cross-checked vs. V. Mathur (25104247) &amp; macrogrants/skydex. Wave 2 South: 6731268601100885888 explicitly credited as ALMA 1.3 mm Class II M1 disk CrA-52 (Cazzoletti et al. 2019, A&amp;A 626, A11).
       </p>
     </div>
     <div>
       <h4>Honest Caveats &amp; Falsification Discipline</h4>
       <p>
-        2061363785601201280&rsquo;s v1.0 SPHEREx warm-dust claim is explicitly retracted after WCS + CatWISE2020 deblending exposed 2MASS 20181827+3911018 (9.06&Prime; SSE, 4.54&times; brighter). Narrow 3.05 &mu;m H<sub>2</sub>O, 3.29 &mu;m PAH, and 4.27 &mu;m CO<sub>2</sub> features remain &lt;2.5&sigma; upper limits across all nine finalists.
+        2061363785601201280&rsquo;s v1.0 warm-dust claim is retracted (9.06&Prime; SSE 4.54&times; red-giant blend). 5525357782860223232&rsquo;s 3.29 &mu;m PAH excess is disqualified as Vela foreground ISM (+26.59/+24.91&sigma; in D4 controls). CrA-52&rsquo;s tentative 2.41&sigma; 3.05 &mu;m dip is single-channel-weighted and may include M1 photospheric H<sub>2</sub>O steam; Gaia GSP-Phot T<sub>eff</sub>&ndash;A<sub>V</sub> degeneracy is documented on CrA-52 &amp; 5543419872695742208.
       </p>
     </div>
     <div>
-      <h4>Reproducibility &amp; Verification</h4>
+      <h4>Reproducibility &amp; Verification (v2.0-allsky)</h4>
       <p class="mono" style="font-size:0.74rem;">
-        Strict RFC-8259 JSON (allow_nan=False) &middot; 11/11 pytest &middot; 5/5 harness_lock.sha256 OK &middot; Skydex check_finding.py exit 0 &middot; <a href="https://github.com/namandhakad712/nihan-dipper-lab" target="_blank" rel="noopener">namandhakad712/nihan-dipper-lab</a>
+        Strict RFC-8259 JSON (allow_nan=False) &middot; pytest 100% green &middot; 5/5 harness_lock.sha256 OK &middot; 4/4 Skydex check_finding.py exit 0 &middot; <a href="https://github.com/namandhakad712/nihan-dipper-lab" target="_blank" rel="noopener">namandhakad712/nihan-dipper-lab</a>
       </p>
     </div>
   </footer>
@@ -1307,34 +1308,70 @@
 
   const PROOF_PLATES = [
     {
-      kicker: 'Proof Plate 01 · Bundle 1',
+      kicker: 'Wave 1 · Plate 01 (North)',
       title: '2536139400439072384 — Large-Grain Opacity Test (A_W1/A_r = 0.257)',
       src: 'assets/proofs/proof_01_2536139400439072384_triple_archive.jpg',
       caption: '90.6 pc SGP M-dwarf (prior art: Frostbyrne/Xu/Lindh 2026). MJD-locked July 2019 NEOWISE W1 + ZTF eclipse gives A_W1/A_r = 0.257 (4–6x ISM, ~1–3 um grains) on a photospheric host (CCM89 dBIC = -4.7).'
     },
     {
-      kicker: 'Proof Plate 02 · Bundle 1',
+      kicker: 'Wave 1 · Plate 02 (North)',
       title: '2061363785601201280 — 4-Dip 1,042.1 d Fold & WCS Blend Catch',
       src: 'assets/proofs/proof_02_2061363785601201280_dual_70d_warm_disk.jpg',
       caption: 'Four dips (2017–2025) phase-lock at P = 1,042.1 d (R = 0.976, next Feb–May 2028). WCS cutout exposes 2MASS 20181827+3911018 (9.06" SSE, 4.54x brighter); deblended CatWISE2020 collapses dust dBIC +183.0 -> +0.3.'
     },
     {
-      kicker: 'Proof Plate 03 · Bundle 1',
+      kicker: 'Wave 1 · Plate 03 (North)',
       title: '3340997133336271232 — Isolated 964 K Warm-Disk YSO',
       src: 'assets/proofs/proof_03_3340997133336271232_isolated_735K_disk.jpg',
       caption: '396 pc off-plane Gaia DR4 YSO K-dwarf with 0 neighbors within 20" across Gaia/2MASS/CatWISE2020 and 0 Dec 2026 dipper catalog hits. CCM89 confirms 964 K warm disk (SPHEREx dBIC = +130.9, deblended +11.4).'
     },
     {
-      kicker: 'Proof Plate 04 · Bundle 2',
+      kicker: 'Wave 1 · Plate 04 (North)',
       title: 'VSX "SR" Refutation Trio — Warm-Disk FGK Dippers',
       src: 'assets/proofs/proof_04_vsx_sr_refutation_trio.jpg',
-      caption: 'Refutes automated AAVSO VSX semiregular red-giant labels on 446000815749652608, 2058938331676835328, and 1836886632662855680. Gaia DR4 M_G (4.53–4.72) + CCM89 SPHEREx + CatWISE2020 confirm 1483–1786 K warm-disk FGK dippers.'
+      caption: 'Refutes automated AAVSO VSX semiregular red-giant labels on 446000815749652608, 2058938331676835328, and 1836886632662855680. Gaia DR4 M_G (4.53–4.72) + CCM89 SPHEREx + CatWISE2020 confirm 1,483–1,786 K warm-disk FGK dippers.'
     },
     {
-      kicker: 'Proof Plate 05 · All-Sky Census',
-      title: 'All-Sky Funnel, Galactic Aitoff, CMD & Locked CD Benchmark',
+      kicker: 'Wave 1 · Plate 05 (North)',
+      title: 'Wave 1 Funnel, Galactic Aitoff, CMD & Locked CD Benchmark',
       src: 'assets/proofs/proof_05_allsky_funnel_and_cd_benchmark.jpg',
-      caption: 'Complete seven-octant survivorship funnel (10,535 -> 6 GOLD), Galactic distribution, Gaia DR4 color-magnitude diagram, and sealed 60/40 Computational Discovery benchmark (Run 8370713963654021121).'
+      caption: 'Seven-octant Wave 1 survivorship funnel (10,535 -> 6 GOLD), Galactic distribution, Gaia DR4 CMD, and sealed 60/40 Computational Discovery benchmark (Run 8370713963654021121).'
+    },
+    {
+      kicker: 'Wave 2 · Plate 06 (South)',
+      title: '5540986034983495040 — Anti-Correlated Seesaw Disk Dipper',
+      src: 'assets/proofs/wave2_proof_01_5540986034983495040_uncatalogued_deep_dipper.jpg',
+      caption: 'Uncatalogued Southern dipper (0 SIMBAD/VSX hits): SkyMapper g plunges 1.58 mag near MJD 58834 while NEOWISE-R brightens 0.53 mag (W1) / 0.72 mag (W2) — classic inner-wall puffing seesaw + 950 K SPHEREx disk (dBIC = +307.5).'
+    },
+    {
+      kicker: 'Wave 2 · Plate 07 (South)',
+      title: '5875610269978669952 — Quadruple-Archive 1,615 K UNCLASSIFIED Dipper',
+      src: 'assets/proofs/wave2_proof_02_5875610269978669952_quadruple_archive_unclass.jpg',
+      caption: 'Gaia DR4 UNCLASSIFIED Southern dipper confirmed across Gaia + SkyMapper DR4 + NEOWISE-R + MAST TESS. CCM89 confirms 1,615 K sublimation-rim disk (dBIC = +342.2, WCS 0.22", 0/14 controls, 0.40 mag mid-IR variability).'
+    },
+    {
+      kicker: 'Wave 2 · Plate 08 (South)',
+      title: '6731268601100885888 (CrA-52) — ALMA Class II M1 Disk & D4 Control',
+      src: 'assets/proofs/wave2_proof_03_6731268601100885888_cra_h2o_ice_dipper.jpg',
+      caption: 'First quadruple-archive dipper & SPHEREx DR1 characterization of ALMA Class II disk CrA-52 (Cazzoletti+ 2019, M1, 1.95 mJy). Localized tentative 2.41 sigma 3.05 um dip vs. 3 dense D4 controls (caveat: single low channel + M1 H2O steam).'
+    },
+    {
+      kicker: 'Wave 2 · Plate 09 (South)',
+      title: '5543419872695742208 — Nearby 364.5 pc Red-Dwarf Warm Disk',
+      src: 'assets/proofs/wave2_proof_04_5543419872695742208_365pc_red_dwarf_disk.jpg',
+      caption: '364.5 pc Southern red dwarf (M_G = 8.51, BP-RP = 2.90) with 0.85 mag SkyMapper dips, NEOWISE-R variability, and 930 K SPHEREx disk (dBIC = +553.0; unreddened dBIC_noAv = +457.0 proves intrinsic excess despite GSP-Phot Teff–Av degeneracy).'
+    },
+    {
+      kicker: 'Wave 2 · Plate 10 (South)',
+      title: '5534852134489437952 — SIMBAD "LP?" Refutation in BRAN 103',
+      src: 'assets/proofs/wave2_proof_05_5534852134489437952_simbad_lp_refutation_bran103.jpg',
+      caption: 'Refutes SIMBAD long-period giant candidate (LP?) in reflection nebula BRAN 103: Gaia DR4 39-sigma parallax gives M_K0 = +0.46 (6–9 mag fainter than AGB/Mira), paired with 1,800 K hot disk (dBIC = +969.4, WCS 0.15").'
+    },
+    {
+      kicker: 'Wave 2 · Plate 11 (South)',
+      title: '5525357782860223232 — Vela Disk & Dense D4 ISM PAH False-Positive Catch',
+      src: 'assets/proofs/wave2_proof_06_5525357782860223232_vela_disk_ism_pah_control.jpg',
+      caption: 'Isolated Vela warm-disk dipper (0 Gaia neighbors <15", dBIC = +298.0, Td = 1,800 K) whose apparent +12.57 sigma 3.29 um PAH bump is caught and disqualified by dense D4 foreground ISM controls (+26.59/+24.91 sigma).'
     }
   ];
 
@@ -1409,11 +1446,12 @@
   }
 
   function shortLabel(s) {
+    if (s.short_label) return s.short_label;
     const sid = sidOf(s);
-    if (sid === '2536139400439072384') return 'Large-Grain M-Dwarf';
-    if (sid === '2061363785601201280') return '1,042 d · WCS Blend';
-    if (sid === '3340997133336271232') return 'Isolated 964 K YSO';
-    if (s.tier === 'GOLD_VSX_REFUTATION') return 'VSX SR Refuted';
+    if (sid === '2536139400439072384') return 'N · Large-Grain M-Dwarf';
+    if (sid === '2061363785601201280') return 'N · 1,042 d · WCS Blend';
+    if (sid === '3340997133336271232') return 'N · Isolated 964 K YSO';
+    if (s.tier === 'GOLD_VSX_REFUTATION') return 'N · VSX SR Refuted';
     if (s.tier === 'REFERENCE_YSO') return 'Ref YSO';
     return 'Silver Watchlist';
   }
@@ -1422,6 +1460,9 @@
     const v11 = s.v11_audit || {};
     if (v11.spherex_blend_flagged === true) return '#F43F5E';
     if (sidOf(s) === '2536139400439072384') return '#F59E0B';
+    if (s.tier === 'GOLD_SOUTH_ISM_BENCHMARK') return '#F59E0B';
+    if (s.tier === 'GOLD_SOUTH_NOVEL') return '#A855F7';
+    if (s.tier === 'GOLD_LP_REFUTATION') return '#10B981';
     if (s.tier === 'GOLD_NOVEL') return '#38BDF8';
     if (s.tier === 'GOLD_VSX_REFUTATION') return '#10B981';
     return '#94A3B8';
@@ -2001,20 +2042,20 @@
   }
 
   /* =====================================================================
-   * SECTION 02: FUNNEL, BENCHMARK & AUDIT CHART
+   * SECTION 02: FUNNEL, BENCHMARK & 12-STAR ALL-SKY AUDIT CHART
    * ===================================================================== */
   function renderFunnelAndBenchmark() {
     const funnelHost = document.getElementById('funnel-bars');
+    const w2f = DATA.wave2_funnel || {};
     const steps = [
-      ['1. Gaia DR4 Deep-Skew (7 Octants)', 10535, '#64748B'],
-      ['2. FGKM Parallax Cut (M_G>3.5)', 1651, '#475569'],
-      ['3. Clean Spurious Filter', 1399, '#3B82F6'],
-      ['4. Non-Periodic Pool (UNCL+YSO)', 288, '#2563EB'],
-      ['5. ZTF Footprint Audited', 175, '#0EA5E9'],
-      ['6. ZTF Dimming >= 0.4 mag', 72, '#06B6D4'],
-      ['7. Alias-Free Aperiodic', 30, '#F59E0B'],
-      ['8. Audited All-Sky Finalists', 9, '#F97316'],
-      ['9. 7-Gate GOLD Survivors', 6, '#10B981']
+      ['1. Wave 1 North (7 Octants): Gaia Deep-Skew', 10535, '#64748B'],
+      ['2. Wave 2 South + 18-D Latent k-NN Combined', w2f.stage1_combined_unique || 5421, '#7C3AED'],
+      ['3. Wave 1 FGKM Clean -> ZTF Footprint Audited', 175, '#0EA5E9'],
+      ['4. Wave 2 Clean FGKM Pool (South + Octant 8)', w2f.stage1_clean_fgkm_pool || 160, '#8B5CF6'],
+      ['5. Wave 2 Zero-Hit vs. Dec 2026 Prior Art', w2f.stage2a_zero_hit_surviving || 80, '#A855F7'],
+      ['6. Wave 2 Non-Gaia Optical Confirmed', w2f.stage2_optically_confirmed_non_gaia || 24, '#C084FC'],
+      ['7. All-Sky Audited Observatory Finalists', STARS.length || 15, '#F97316'],
+      ['8. All-Sky 7-Gate GOLD Survivors (6 N + 6 S)', STARS.filter(s => String(s.tier || '').startsWith('GOLD')).length || 12, '#10B981']
     ];
     const maxLog = Math.log10(10535);
     funnelHost.innerHTML = steps.map(([lbl, n, col]) => {
@@ -2022,7 +2063,7 @@
       return `<div class="funnel-row">
         <div class="funnel-label">${lbl}</div>
         <div class="funnel-track"><div class="funnel-fill" style="width:${pct.toFixed(1)}%;background:${col};"></div></div>
-        <div class="funnel-count">${n.toLocaleString()}</div>
+        <div class="funnel-count">${Number(n).toLocaleString()}</div>
       </div>`;
     }).join('');
 
@@ -2042,38 +2083,61 @@
     </div>`).join('');
 
     if (typeof Plotly === 'undefined') return;
-    const gold = STARS.filter(s => s.v11_audit && s.v11_audit.ccm89_deblended_catwise);
-    const xLbl = gold.map(s => sidOf(s).slice(0, 7) + '…');
-    const rawVals = gold.map(s => numOrNull(s.v11_audit.ccm89_raw_spherex && s.v11_audit.ccm89_raw_spherex.delta_bic_dust));
-    const debVals = gold.map(s => numOrNull(s.v11_audit.ccm89_deblended_catwise && s.v11_audit.ccm89_deblended_catwise.delta_bic_dust));
+    const gold = STARS.filter(s => String(s.tier || '').startsWith('GOLD'));
+    const xLbl = gold.map(s => (s.wave === 'wave2' ? 'S:' : 'N:') + sidOf(s).slice(0, 6) + '…');
+    const rawVals = gold.map(s => numOrNull(s.v11_audit && s.v11_audit.ccm89_raw_spherex && s.v11_audit.ccm89_raw_spherex.delta_bic_dust));
+    const secVals = gold.map(s => {
+      const v11 = s.v11_audit || {};
+      if (v11.ccm89_deblended_catwise && numOrNull(v11.ccm89_deblended_catwise.delta_bic_dust) !== null) {
+        return v11.ccm89_deblended_catwise.delta_bic_dust;
+      }
+      if (v11.ccm89_noav_spherex && numOrNull(v11.ccm89_noav_spherex.delta_bic_dust) !== null) {
+        return v11.ccm89_noav_spherex.delta_bic_dust;
+      }
+      return null;
+    });
+
+    const idx2061 = gold.findIndex(s => sidOf(s) === '2061363785601201280');
+    const idx5534 = gold.findIndex(s => sidOf(s) === '5534852134489437952');
+    const auditAnn = [];
+    if (idx2061 >= 0) {
+      auditAnn.push({
+        x: idx2061, y: (rawVals[idx2061] || 183) + 20, text: '9.06" Blend<br>+183→+0.3',
+        showarrow: true, arrowhead: 2, ax: 24, ay: -28,
+        font: { family: 'JetBrains Mono, monospace', size: 9.5, color: '#F43F5E' }
+      });
+    }
+    if (idx5534 >= 0) {
+      auditAnn.push({
+        x: idx5534, y: (rawVals[idx5534] || 969) + 15, text: 'BRAN 103 LP? Refuted<br>+969.4',
+        showarrow: true, arrowhead: 2, ax: -34, ay: -18,
+        font: { family: 'JetBrains Mono, monospace', size: 9.5, color: '#6EE7B7' }
+      });
+    }
 
     Plotly.newPlot('plot-audit', [
       {
         x: xLbl, y: rawVals, type: 'bar', name: 'Raw SPHEREx DR1 CCM89 ΔBIC',
-        marker: { color: gold.map(s => s.v11_audit.spherex_blend_flagged ? '#F43F5E' : '#38BDF8') },
-        text: rawVals.map(v => fmt(v, 1, true)), textposition: 'outside',
-        textfont: { family: 'JetBrains Mono, monospace', size: 10, color: '#E6EDF3' }
+        marker: { color: gold.map(s => (s.v11_audit && s.v11_audit.spherex_blend_flagged) ? '#F43F5E' : (s.wave === 'wave2' ? '#A855F7' : '#38BDF8')) },
+        text: rawVals.map(v => fmt(v, 0, true)), textposition: 'outside',
+        textfont: { family: 'JetBrains Mono, monospace', size: 9.5, color: '#E6EDF3' }
       },
       {
-        x: xLbl, y: debVals, type: 'bar', name: 'Deblended Gaia+2MASS+CatWISE2020 ΔBIC',
-        marker: { color: gold.map(s => s.v11_audit.spherex_blend_flagged ? '#F59E0B' : '#10B981') },
-        text: debVals.map(v => fmt(v, 1, true)), textposition: 'outside',
-        textfont: { family: 'JetBrains Mono, monospace', size: 10, color: '#E6EDF3' }
+        x: xLbl, y: secVals, type: 'bar', name: 'Deblended CW (N) / Unreddened A_V=0 (S) ΔBIC',
+        marker: { color: gold.map(s => (s.v11_audit && s.v11_audit.spherex_blend_flagged) ? '#F59E0B' : '#10B981') },
+        text: secVals.map(v => fmt(v, 0, true)), textposition: 'outside',
+        textfont: { family: 'JetBrains Mono, monospace', size: 9.5, color: '#E6EDF3' }
       }
     ], {
       barmode: 'group',
-      margin: { t: 28, r: 16, b: 42, l: 54 },
+      margin: { t: 34, r: 16, b: 56, l: 54 },
       paper_bgcolor: '#0B1019', plot_bgcolor: '#0B1019',
       font: { family: 'Inter, sans-serif', color: '#CBD5E1', size: 11 },
-      xaxis: { gridcolor: '#1C2536', tickfont: { family: 'JetBrains Mono, monospace', size: 11 } },
+      xaxis: { gridcolor: '#1C2536', tickangle: -25, tickfont: { family: 'JetBrains Mono, monospace', size: 10 } },
       yaxis: { title: 'Warm-Dust Evidence ΔBIC', gridcolor: '#1C2536', zerolinecolor: '#475569' },
-      legend: { orientation: 'h', y: 1.15, x: 0, font: { size: 11 } },
+      legend: { orientation: 'h', y: 1.16, x: 0, font: { size: 10.5 } },
       shapes: [{ type: 'line', x0: -0.5, x1: gold.length - 0.5, y0: 10, y1: 10, line: { color: '#10B981', width: 1.2, dash: 'dash' } }],
-      annotations: [{
-        x: 1, y: 195, text: '9.06" SSE Blend<br>+183.0 → +0.3',
-        showarrow: true, arrowhead: 2, ax: 42, ay: -24,
-        font: { family: 'JetBrains Mono, monospace', size: 10, color: '#F43F5E' }
-      }]
+      annotations: auditAnn
     }, { responsive: true, displaylogo: false }).then(gd => {
       if (gd && typeof gd.on === 'function') {
         gd.on('plotly_click', ev => {
@@ -2100,19 +2164,36 @@
   function renderWorkbench(s) {
     if (typeof Plotly === 'undefined') return;
     const sid = sidOf(s);
+    const isW2 = (s.wave === 'wave2');
     const v11 = s.v11_audit || {};
     const raw = v11.ccm89_raw_spherex || {};
     const deb = v11.ccm89_deblended_catwise || null;
+    const noav = v11.ccm89_noav_spherex || null;
     const nb = v11.deblend_neighbors || {};
     const lp = v11.long_period_recurrence || {};
     const wcs = v11.wcs_cutout_audit || {};
     const ctrl = s.controls_and_blends || {};
 
-    // Blend alert banner
+    // Context / Forensic alert banner
     const alertEl = document.getElementById('wb-blend-alert');
     if (v11.spherex_blend_flagged === true) {
       alertEl.className = 'blend-alert show';
       alertEl.innerHTML = '<strong>WCS + CatWISE2020 Forensic Contamination Flag (Gaia DR4 ' + sid + '):</strong> SPHEREx DR1 (6.2&Prime; aperture) peaks <strong>' + fmt(wcs.global_peak_sep_arcsec, 2) + '&Prime; SSE</strong> on neighbor <strong>2MASS 20181827+3911018 / CatWISE2020 J201818.26+391101.7</strong> (9.06&Prime; SSE, W1 = 11.598 vs. target 13.240, <strong>4.54&times; brighter</strong>; AllWISE cc_flags = 00OO). PSF-deblended Gaia + 2MASS + CatWISE2020 (green diamonds below) collapses dust evidence from raw &Delta;BIC = +183.0 to <strong>&Delta;BIC = +0.3 (pure CCM89 reddened photosphere, A<sub>V</sub> = 2.25 mag)</strong>.';
+    } else if (sid === '5525357782860223232') {
+      alertEl.className = 'blend-alert show';
+      alertEl.innerHTML = '<strong>Dense D4 Foreground ISM PAH False-Positive Catch (Vela &middot; Gaia DR4 ' + sid + '):</strong> Although the 1,800 K warm disk (&Delta;BIC = +298.0, 0 Gaia neighbors &lt;15&Prime;) is real, the apparent 3.29 &mu;m PAH excess (+12.57&sigma;) is <strong>disqualified as diffuse Vela foreground ISM</strong> because two nearby dense D4 field stars (0.76&prime;&ndash;1.95&prime; away) show even stronger 3.29 &mu;m PAH emission (<strong>+26.59&sigma; and +24.91&sigma;</strong>).';
+    } else if (sid === '6731268601100885888') {
+      alertEl.className = 'blend-alert show';
+      alertEl.innerHTML = '<strong>ALMA Class II Disk CrA-52 (Cazzoletti+ 2019, A&amp;A 626, A11) &amp; M1 Steam Caveat:</strong> First quadruple-archive dipper &amp; SPHEREx DR1 characterization of CrA-52 (ALMA 1.3 mm = 1.95 &plusmn; 0.17 mJy, spectroscopic M1 ~3,700 K vs. reddening-biased Gaia GSP-Phot 6,305 K). The tentative 2.41&sigma; 3.05 &mu;m dip is localized relative to 3 dense D4 controls (Z = &minus;0.87, &minus;0.14, +0.15) but is driven heavily by one low channel (2.947 &mu;m) where M1 photospheric H<sub>2</sub>O steam (2.7&ndash;3.0 &mu;m) may contribute.';
+    } else if (sid === '5540986034983495040') {
+      alertEl.className = 'blend-alert show';
+      alertEl.innerHTML = '<strong>Anti-Correlated Seesaw Inner-Wall Physics (Gaia DR4 ' + sid + '):</strong> Right at MJD ~58834&ndash;58836 when SkyMapper optical bands plunge by <strong>1.58 mag (g)</strong>, 10-year NEOWISE-R mid-IR bands simultaneously <strong>brighten by 0.53 mag (W1: 12.155 &rarr; 11.622 mag) and 0.72 mag (W2: 11.795 &rarr; 11.078 mag)</strong> &mdash; the hallmark of puffed inner-disk wall scale-height occultations.';
+    } else if (sid === '5543419872695742208') {
+      alertEl.className = 'blend-alert show';
+      alertEl.innerHTML = '<strong>GSP-Phot T<sub>eff</sub>&ndash;A<sub>V</sub> Degeneracy &amp; Unreddened Disk Proof (364.5 pc Red Dwarf):</strong> Gaia GSP-Phot reports 6,705 K on a cool red dwarf (M<sub>G</sub> = 8.51, BP&minus;RP = 2.90) due to extinction degeneracy. Even at zero reddening (A<sub>V</sub> = 0), SPHEREx recovers <strong>&Delta;BIC<sub>noAv</sub> = +457.0</strong> (full CCM89 +553.0), proving the 930 K warm disk is strictly intrinsic.';
+    } else if (sid === '5875610269978669952') {
+      alertEl.className = 'blend-alert show';
+      alertEl.innerHTML = '<strong>Quadruple-Archive UNCLASSIFIED Dipper Note:</strong> 0 bright Gaia neighbors within 6&Prime; (one faint G = 20.79 star at 1.93&Prime;, negligible IR flux) and WCS peak 0.22&Prime; on target. Intrinsic 0.40 mag mid-IR NEOWISE variability accounts for the modest AllWISE&ndash;SPHEREx epoch flux offset.';
     } else {
       alertEl.className = 'blend-alert';
       alertEl.textContent = '';
@@ -2154,20 +2235,51 @@
         marker: { color: '#10B981', size: 4.2, opacity: 0.78 }
       });
     }
+
+    // Wave 2 SkyMapper DR4 multi-band traces
+    const smBands = (s.skymapper && s.skymapper.bands) ? s.skymapper.bands : {};
+    const smPalette = { g: '#10B981', r: '#F43F5E', i: '#38BDF8', z: '#A855F7', v: '#60A5FA', u: '#94A3B8' };
+    ['g', 'r', 'i', 'z'].forEach(b => {
+      if (smBands[b] && smBands[b].mjd && smBands[b].mjd.length) {
+        lcTraces.push({
+          x: mapX(smBands[b].mjd), y: smBands[b].dm, mode: 'markers', name: 'SkyMapper ' + b,
+          marker: { color: smPalette[b], size: 5.5, opacity: 0.88 }
+        });
+      }
+    });
+
+    // Wave 2 MAST TESS binned light curve
+    if (s.tess && Array.isArray(s.tess.mjd) && s.tess.mjd.length >= 10) {
+      lcTraces.push({
+        x: mapX(s.tess.mjd), y: s.tess.dm, mode: 'markers', name: 'MAST TESS',
+        marker: { color: '#E2E8F0', size: 3.5, opacity: 0.78 }
+      });
+    }
+
+    // NEOWISE-R W1 (and W2 for Wave 2 seesaw/mid-IR variability)
     const nwVisits = (s.neowise && Array.isArray(s.neowise.visits)) ? s.neowise.visits : [];
     if (nwVisits.length) {
       const baseW1 = (sid === '2536139400439072384') ? 11.7775 : null;
-      const nwX = [], nwY = [];
+      const nwX = [], nwY = [], nw2X = [], nw2Y = [];
       nwVisits.forEach(v => {
         const t = numOrNull(v.mjd);
         const y = baseW1 !== null ? (numOrNull(v.w1_mag) !== null ? v.w1_mag - baseW1 : null) : numOrNull(v.w1_dm);
+        const y2 = numOrNull(v.w2_dm);
         if (t !== null && y !== null) { nwX.push(t); nwY.push(y); }
+        if (t !== null && y2 !== null) { nw2X.push(t); nw2Y.push(y2); }
       });
       if (nwX.length) {
         lcTraces.push({
           x: mapX(nwX), y: nwY, mode: 'markers+lines', name: 'NEOWISE W1',
           marker: { color: '#F59E0B', size: 6.5, symbol: 'square' },
           line: { color: 'rgba(245,158,11,0.55)', width: 1.2, dash: 'dot' }
+        });
+      }
+      if (isW2 && nw2X.length) {
+        lcTraces.push({
+          x: mapX(nw2X), y: nw2Y, mode: 'markers+lines', name: 'NEOWISE W2',
+          marker: { color: '#FB923C', size: 5.5, symbol: 'diamond' },
+          line: { color: 'rgba(251,146,60,0.48)', width: 1.1, dash: 'dash' }
         });
       }
     }
@@ -2180,9 +2292,12 @@
     } else if (lcMode === 'ts' && sid === '2536139400439072384') {
       lcShapes.push({ type: 'line', x0: 58671.17, x1: 58671.17, y0: 0, y1: 1, yref: 'paper', line: { color: '#F59E0B', width: 1.5, dash: 'dash' } });
       lcAnn.push({ x: 58671.17, y: 0.92, yref: 'paper', xanchor: 'left', text: ' MJD 58671.17 · A_W1/A_r = 0.257 (4–6× ISM)', showarrow: false, font: { family: 'JetBrains Mono, monospace', size: 10, color: '#FCD34D' } });
+    } else if (lcMode === 'ts' && sid === '5540986034983495040') {
+      lcShapes.push({ type: 'line', x0: 58834.5, x1: 58834.5, y0: 0, y1: 1, yref: 'paper', line: { color: '#A855F7', width: 1.5, dash: 'dash' } });
+      lcAnn.push({ x: 58834.5, y: 0.93, yref: 'paper', xanchor: 'left', text: ' MJD ~58834 · Seesaw: Opt -1.58m / W1-W2 +0.53–0.72m', showarrow: false, font: { family: 'JetBrains Mono, monospace', size: 9.8, color: '#E9D5FF' } });
     }
 
-    document.getElementById('lc-panel-title').textContent = 'Gaia DR4 ' + sid + (lcMode === 'fold' ? ' — Phase-Folded Dimming Curve' : ' — Multi-Archive Dimming Curve');
+    document.getElementById('lc-panel-title').textContent = 'Gaia DR4 ' + sid + (lcMode === 'fold' ? ' — Phase-Folded Dimming Curve' : (isW2 ? ' — Southern Multi-Archive Dimming Curve' : ' — Multi-Archive Dimming Curve'));
     Plotly.react('plot-lc', lcTraces, {
       margin: { t: 18, r: 16, b: 46, l: 54 },
       paper_bgcolor: '#0B1019', plot_bgcolor: '#0B1019',
@@ -2193,20 +2308,26 @@
         range: lcMode === 'fold' ? [-0.52, 0.52] : undefined
       },
       yaxis: {
-        title: 'Dimming Depth Δm (mag, fainter down)',
+        title: 'Relative Δm (mag, fainter down / brighter up)',
         autorange: 'reversed',
         gridcolor: '#1C2536', zerolinecolor: '#334155'
       },
-      legend: { orientation: 'h', y: 1.13, x: 0 },
+      legend: { orientation: 'h', y: 1.15, x: 0, font: { size: 10.5 } },
       shapes: lcShapes, annotations: lcAnn
     }, { responsive: true, displaylogo: false });
 
-    document.getElementById('lc-stats').innerHTML = [
+    const lcStatRows = isW2 ? [
+      ['Gaia DR4 Range ΔG', fmt(s.gaia_ep && s.gaia_ep.max_dm, 3) + ' mag'],
+      ['SkyMapper Max Δm', fmt(s.skymapper && s.skymapper.max_dm, 3) + ' mag'],
+      ['TESS / NEOWISE', (s.tess && s.tess.n_sectors ? (s.tess.n_sectors + ' sec (' + fmt(s.tess.max_dim_mag, 2) + 'm)') : '0 sec') + ' · ' + ((s.neowise && s.neowise.n_visits) || 0) + ' NW'],
+      ['Matched Controls', (ctrl.n_controls_coinc_dip != null ? ctrl.n_controls_coinc_dip : 0) + '/' + (ctrl.n_controls_ztf != null ? ctrl.n_controls_ztf : 0)]
+    ] : [
       ['Gaia DR4 Max Δm', fmt(s.gaia_ep && s.gaia_ep.max_dm, 3) + ' mag'],
       ['ZTF Max Δm', fmt(s.ztf && s.ztf.depth_max_mag, 3) + ' mag'],
       ['Chromatic R_dip', fmt(s.ztf && s.ztf.r_dip, 3, true)],
       ['Matched Controls', (ctrl.n_controls_coinc_dip != null ? ctrl.n_controls_coinc_dip : 0) + '/' + (ctrl.n_controls_ztf != null ? ctrl.n_controls_ztf : 0)]
-    ].map(([k, v]) => `<div class="wb-stat"><span>${k}</span><strong>${v}</strong></div>`).join('');
+    ];
+    document.getElementById('lc-stats').innerHTML = lcStatRows.map(([k, v]) => `<div class="wb-stat"><span>${k}</span><strong>${v}</strong></div>`).join('');
 
     // SPHEREx DR1 vs Deblended 2MASS + CatWISE2020 SED
     const sp = s.spherex || {};
@@ -2224,8 +2345,8 @@
         error_y: { type: 'data', array: spE, visible: true, thickness: 1, width: 2, color: 'rgba(148,163,184,0.55)' },
         mode: 'markers+lines',
         name: v11.spherex_blend_flagged ? 'Raw SPHEREx DR1 (6.2" BLENDED)' : 'SPHEREx DR1 (0.75–5.0 μm)',
-        marker: { color: v11.spherex_blend_flagged ? '#F43F5E' : '#38BDF8', size: 5 },
-        line: { color: v11.spherex_blend_flagged ? 'rgba(244,63,94,0.45)' : 'rgba(56,189,248,0.45)', width: 1.2 }
+        marker: { color: v11.spherex_blend_flagged ? '#F43F5E' : (isW2 ? '#A855F7' : '#38BDF8'), size: 5 },
+        line: { color: v11.spherex_blend_flagged ? 'rgba(244,63,94,0.45)' : (isW2 ? 'rgba(168,85,247,0.45)' : 'rgba(56,189,248,0.45)'), width: 1.2 }
       });
     }
 
@@ -2250,7 +2371,7 @@
     ];
     const sedAnn = [
       { x: Math.log10(3.05), y: 0.96, yref: 'paper', text: 'H2O ' + fmt(raw.z_305, 1, true) + 'σ', showarrow: false, font: { family: 'JetBrains Mono, monospace', size: 9.5, color: '#7DD3FC' } },
-      { x: Math.log10(3.29), y: 0.87, yref: 'paper', text: 'PAH ' + fmt(raw.z_pah_329, 1, true) + 'σ', showarrow: false, font: { family: 'JetBrains Mono, monospace', size: 9.5, color: '#FCD34D' } },
+      { x: Math.log10(3.29), y: 0.87, yref: 'paper', text: 'PAH ' + fmt(raw.z_pah_329, 1, true) + 'σ' + (sid === '5525357782860223232' ? ' (ISM!)' : ''), showarrow: false, font: { family: 'JetBrains Mono, monospace', size: 9.5, color: sid === '5525357782860223232' ? '#F43F5E' : '#FCD34D' } },
       { x: Math.log10(4.27), y: 0.96, yref: 'paper', text: 'CO2 ' + fmt(raw.z_427, 1, true) + 'σ', showarrow: false, font: { family: 'JetBrains Mono, monospace', size: 9.5, color: '#6EE7B7' } }
     ];
 
@@ -2265,9 +2386,14 @@
       shapes: sedShapes, annotations: sedAnn
     }, { responsive: true, displaylogo: false });
 
+    const secSedLabel = isW2 ? 'Unreddened A_V=0 ΔBIC' : 'Deblended CW ΔBIC';
+    const secSedVal = isW2
+      ? (noav ? fmt(noav.delta_bic_dust, 1, true) : 'N/A')
+      : (deb ? (fmt(deb.delta_bic_dust, 1, true) + ' (A_V=' + fmt(deb.av_fit_h0, 2) + ')') : 'Ref Benchmark');
+
     document.getElementById('sed-stats').innerHTML = [
       ['CCM89 Raw ΔBIC', fmt(raw.delta_bic_dust, 1, true) + ' (T_d=' + fmt(raw.t_dust_k, 0) + ' K)'],
-      ['Deblended CW ΔBIC', deb ? (fmt(deb.delta_bic_dust, 1, true) + ' (A_V=' + fmt(deb.av_fit_h0, 2) + ')') : 'Ref Benchmark'],
+      [secSedLabel, secSedVal],
       ['CatWISE W1−W2', nb.catwise_w1_w2 != null ? (fmt(nb.catwise_w1_w2, 3, true) + ' mag') : 'N/A'],
       ['WCS Peak Offset', wcs.global_peak_sep_arcsec != null ? (fmt(wcs.global_peak_sep_arcsec, 2) + '"') : 'N/A']
     ].map(([k, v]) => `<div class="wb-stat"><span>${k}</span><strong>${v}</strong></div>`).join('');
@@ -2278,21 +2404,32 @@
    * ===================================================================== */
   function updateHeroHUD(s) {
     const sid = sidOf(s);
+    const isW2 = (s.wave === 'wave2');
     const v11 = s.v11_audit || {};
     const raw = v11.ccm89_raw_spherex || {};
     const deb = v11.ccm89_deblended_catwise || null;
+    const noav = v11.ccm89_noav_spherex || null;
     const irsa = v11.irsa_dust || {};
 
     document.getElementById('hero-headline').textContent = s.headline || '';
-    document.getElementById('hud-sid').textContent = 'Gaia DR4 ' + sid;
+    document.getElementById('hud-sid').textContent = 'Gaia DR4 ' + sid + (isW2 ? ' (South)' : ' (North)');
 
     const tierEl = document.getElementById('hud-tier');
     if (v11.spherex_blend_flagged === true) {
       tierEl.className = 'hud-tier danger';
       tierEl.textContent = 'WCS BLEND CATCH';
+    } else if (sid === '5525357782860223232') {
+      tierEl.className = 'hud-tier warn';
+      tierEl.textContent = 'ISM PAH CATCH';
     } else if (sid === '2536139400439072384') {
       tierEl.className = 'hud-tier warn';
       tierEl.textContent = 'LARGE-GRAIN TEST';
+    } else if (s.tier === 'GOLD_LP_REFUTATION') {
+      tierEl.className = 'hud-tier ok';
+      tierEl.textContent = 'SIMBAD LP? REFUTED';
+    } else if (s.tier === 'GOLD_SOUTH_NOVEL') {
+      tierEl.className = 'hud-tier ok';
+      tierEl.textContent = sid === '6731268601100885888' ? 'ALMA CrA-52 DISK' : 'SOUTH GOLD DISK';
     } else if (s.tier === 'GOLD_NOVEL' || s.tier === 'GOLD_VSX_REFUTATION') {
       tierEl.className = 'hud-tier ok';
       tierEl.textContent = s.tier === 'GOLD_VSX_REFUTATION' ? 'VSX SR REFUTED' : 'IR-CLEAN DISK';
@@ -2306,22 +2443,42 @@
     document.getElementById('hud-teff').textContent = fmt(s.teff_gaia_k, 0) + ' K / ' + fmt(irsa.av_sfd, 2);
     document.getElementById('hud-depth').textContent = fmt(s.ztf && s.ztf.depth_max_mag, 2) + ' / ' + fmt(s.gaia_ep && s.gaia_ep.max_dm, 2) + ' mag';
     document.getElementById('hud-raw-dbic').textContent = fmt(raw.delta_bic_dust, 1, true);
-    document.getElementById('hud-deb-dbic').textContent = deb ? fmt(deb.delta_bic_dust, 1, true) : 'Ref / N/A';
+    document.getElementById('hud-deb-dbic').textContent = deb
+      ? fmt(deb.delta_bic_dust, 1, true)
+      : (noav ? (fmt(noav.delta_bic_dust, 1, true) + ' (noAv)') : 'Ref / N/A');
 
     const fb = document.getElementById('hero-forensic-badge');
     const ft = document.getElementById('hero-forensic-text');
     if (sid === '2061363785601201280') {
       fb.className = 'forensic-badge danger';
-      ft.innerHTML = '<strong>v1.1 Forensic Catch &amp; 4-Dip Cycle:</strong> Credited to Frostbyrne &amp; R. Xu (2026). All 4 episodes lock onto <strong>P = 1,042.1 d (R = 0.976, next Feb&ndash;May 2028)</strong>. WCS deblending removed a <strong>9.06&Prime; SSE 4.54&times; red giant</strong>, collapsing dust &Delta;BIC +183.0 &rarr; <strong>+0.3</strong> (pure CCM89 photosphere).';
+      ft.innerHTML = '<strong>Wave 1 Forensic Catch &amp; 4-Dip Cycle:</strong> Credited to Frostbyrne &amp; R. Xu (2026). All 4 episodes lock onto <strong>P = 1,042.1 d (R = 0.976, next Feb&ndash;May 2028)</strong>. WCS deblending removed a <strong>9.06&Prime; SSE 4.54&times; red giant</strong>, collapsing dust &Delta;BIC +183.0 &rarr; <strong>+0.3</strong> (pure CCM89 photosphere).';
     } else if (sid === '2536139400439072384') {
       fb.className = 'forensic-badge warn';
-      ft.innerHTML = '<strong>v1.1 Large-Grain Opacity Measurement:</strong> Credited to Frostbyrne, R. Xu &amp; Olof Lindh (@lindh, 2026). MJD-locked July 2019 NEOWISE + ZTF ratio yields <strong>A<sub>W1</sub>/A<sub>r</sub> = 0.257 (4&ndash;6&times; ISM)</strong>, confirming ~1&ndash;3 &mu;m eclipsing dust grains on a photospheric M-dwarf.';
+      ft.innerHTML = '<strong>Wave 1 Large-Grain Opacity Measurement:</strong> Credited to Frostbyrne, R. Xu &amp; Olof Lindh (@lindh, 2026). MJD-locked July 2019 NEOWISE + ZTF ratio yields <strong>A<sub>W1</sub>/A<sub>r</sub> = 0.257 (4&ndash;6&times; ISM)</strong>, confirming ~1&ndash;3 &mu;m eclipsing dust grains on a photospheric M-dwarf.';
     } else if (sid === '3340997133336271232') {
       fb.className = 'forensic-badge ok';
-      ft.innerHTML = '<strong>Isolated 0-Dec-2026-Hit Warm-Disk Dipper:</strong> 0 neighbors within 20&Prime; across Gaia DR4, 2MASS &amp; CatWISE2020. CCM89 refit confirms a <strong>964 K warm disk</strong> (SPHEREx &Delta;BIC = +130.9, deblended +11.4, W1&minus;W2 = +0.344).';
+      ft.innerHTML = '<strong>Wave 1 Isolated Warm-Disk Dipper:</strong> 0 neighbors within 20&Prime; across Gaia DR4, 2MASS &amp; CatWISE2020. CCM89 refit confirms a <strong>964 K warm disk</strong> (SPHEREx &Delta;BIC = +130.9, deblended +11.4, W1&minus;W2 = +0.344).';
     } else if (s.tier === 'GOLD_VSX_REFUTATION') {
       fb.className = 'forensic-badge ok';
-      ft.innerHTML = '<strong>VSX &lsquo;SR&rsquo; Refutation Confirmed:</strong> Refutes automated red-giant classification (' + (s.vsx_name || 'VSX') + '). Gaia DR4 M<sub>G</sub> = ' + fmt(s.abs_mag_g, 2) + ' (&gt;5 mag fainter than RGB/AGB) + deblended CatWISE2020 &Delta;BIC = <strong>' + fmt(deb && deb.delta_bic_dust, 1, true) + '</strong> confirm an IR-clean warm-disk FGK dipper.';
+      ft.innerHTML = '<strong>Wave 1 VSX &lsquo;SR&rsquo; Refutation Confirmed:</strong> Refutes automated red-giant classification (' + (s.vsx_name || 'VSX') + '). Gaia DR4 M<sub>G</sub> = ' + fmt(s.abs_mag_g, 2) + ' (&gt;5 mag fainter than RGB/AGB) + deblended CatWISE2020 &Delta;BIC = <strong>' + fmt(deb && deb.delta_bic_dust, 1, true) + '</strong> confirm an IR-clean warm-disk FGK dipper.';
+    } else if (sid === '5540986034983495040') {
+      fb.className = 'forensic-badge ok';
+      ft.innerHTML = '<strong>Wave 2 South Anti-Correlated Seesaw Dipper:</strong> Uncatalogued (0 SIMBAD/VSX hits). At MJD ~58834 SkyMapper g plunges <strong>1.58 mag</strong> while NEOWISE-R brightens <strong>0.53&ndash;0.72 mag (W1/W2)</strong>, paired with a 950 K SPHEREx disk (&Delta;BIC = +307.5).';
+    } else if (sid === '5875610269978669952') {
+      fb.className = 'forensic-badge ok';
+      ft.innerHTML = '<strong>Wave 2 South Quadruple-Archive UNCLASSIFIED Dipper:</strong> Confirmed across Gaia DR4 + SkyMapper DR4 + NEOWISE-R + TESS with a <strong>1,615 K hot sublimation-rim disk</strong> (&Delta;BIC = +342.2, WCS 0.22&Prime;, 0/14 controls).';
+    } else if (sid === '6731268601100885888') {
+      fb.className = 'forensic-badge warn';
+      ft.innerHTML = '<strong>Wave 2 South ALMA Class II Disk CrA-52 (Cazzoletti+ 2019):</strong> First quadruple-archive dipper &amp; SPHEREx DR1 characterization of M1 disk CrA-52 (1.95 mJy at 1.3 mm). Tentative localized 2.41&sigma; 3.05 &mu;m dip (caveat: single low channel + M1 H<sub>2</sub>O steam).';
+    } else if (sid === '5543419872695742208') {
+      fb.className = 'forensic-badge ok';
+      ft.innerHTML = '<strong>Wave 2 South 364.5 pc Red-Dwarf Disk:</strong> M<sub>G</sub> = 8.51, BP&minus;RP = 2.90 with 0.85 mag SkyMapper dips and 930 K warm disk (CCM89 &Delta;BIC = +553.0; unreddened &Delta;BIC<sub>noAv</sub> = <strong>+457.0</strong> proves intrinsic excess despite GSP-Phot T<sub>eff</sub>&ndash;A<sub>V</sub> degeneracy).';
+    } else if (sid === '5534852134489437952') {
+      fb.className = 'forensic-badge ok';
+      ft.innerHTML = '<strong>Wave 2 South SIMBAD &lsquo;LP?&rsquo; Refutation (BRAN 103):</strong> Gaia DR4 39&sigma; parallax yields M<sub>K0</sub> = <strong>+0.46</strong> (6&ndash;9 mag fainter than AGB/Mira giants), paired with a <strong>1,800 K hot disk</strong> (&Delta;BIC = +969.4, WCS 0.15&Prime;).';
+    } else if (sid === '5525357782860223232') {
+      fb.className = 'forensic-badge danger';
+      ft.innerHTML = '<strong>Wave 2 South Vela Disk &amp; D4 ISM PAH Catch:</strong> Real isolated 1,800 K disk (&Delta;BIC = +298.0, 0 Gaia neighbors &lt;15&Prime;), but dense D4 foreground ISM controls (+26.59/+24.91&sigma;) catch and disqualify its apparent 3.29 &mu;m PAH excess.';
     } else {
       fb.className = 'forensic-badge';
       ft.innerHTML = '<strong>All-Sky Benchmark Finalist (' + s.tier + '):</strong> Included to anchor CCM89 warm-disk recovery and 7-gate field-control discipline (matched controls: ' + ((s.controls_and_blends && s.controls_and_blends.n_controls_coinc_dip) || 0) + '/' + ((s.controls_and_blends && s.controls_and_blends.n_controls_ztf) || 0) + ').';
@@ -2358,18 +2515,20 @@
           <span style="width:7px;height:7px;border-radius:50%;background:${badgeColor(s)};display:inline-block;"></span>
           ${sid}
         </span>
-        <span class="mono" style="color:var(--muted);font-size:0.71rem;">b=${fmt(s.b_deg, 1, true)}° · ${fmt(s.distance_pc, 0)} pc</span>
+        <span class="mono" style="color:var(--muted);font-size:0.71rem;">${s.wave === 'wave2' ? 'S' : 'N'} · b=${fmt(s.b_deg, 1, true)}° · ${fmt(s.distance_pc, 0)} pc</span>
       </div>`;
     }).join('');
     skyList.querySelectorAll('.sky-item').forEach(el => {
       el.addEventListener('click', () => selectStar(el.getAttribute('data-sid')));
     });
 
-    // Filterable ledger table
+    // Filterable 15-star Hemisphere & Refutation ledger table
     const filtered = STARS.filter(s => {
       if (activeFilter === 'ALL') return true;
-      if (activeFilter === 'OTHER') return s.tier === 'REFERENCE_YSO' || s.tier === 'WATCHLIST_SILVER';
-      return s.tier === activeFilter;
+      if (activeFilter === 'WAVE1_NORTH') return s.wave === 'wave1' && String(s.tier || '').startsWith('GOLD');
+      if (activeFilter === 'WAVE2_SOUTH') return s.wave === 'wave2';
+      if (activeFilter === 'REFUTATIONS') return s.is_refutation === true;
+      return true;
     });
 
     const tb = document.getElementById('ledger-tbody');
@@ -2378,13 +2537,23 @@
       const v11 = s.v11_audit || {};
       const raw = v11.ccm89_raw_spherex || {};
       const deb = v11.ccm89_deblended_catwise || null;
+      const noav = v11.ccm89_noav_spherex || null;
       const nb = v11.deblend_neighbors || {};
       const wcs = v11.wcs_cutout_audit || {};
       let badge = '<span class="status-tag">REF</span>';
       if (v11.spherex_blend_flagged === true) badge = '<span class="status-tag danger">BLEND 4.54&times;</span>';
+      else if (sid === '5525357782860223232') badge = '<span class="status-tag warn">ISM PAH CATCH</span>';
       else if (sid === '2536139400439072384') badge = '<span class="status-tag warn">PHOTOSPHERE</span>';
       else if (sid === '3340997133336271232') badge = '<span class="status-tag ok">ISOLATED 0 NB</span>';
+      else if (sid === '5540986034983495040') badge = '<span class="status-tag ok">SEESAW DISK</span>';
+      else if (sid === '6731268601100885888') badge = '<span class="status-tag warn">ALMA CrA-52</span>';
+      else if (s.tier === 'GOLD_LP_REFUTATION') badge = '<span class="status-tag ok">LP? REFUTED</span>';
+      else if (s.tier === 'GOLD_SOUTH_NOVEL') badge = '<span class="status-tag ok">SOUTH DISK</span>';
       else if (s.tier === 'GOLD_VSX_REFUTATION') badge = '<span class="status-tag ok">IR-CLEAN DISK</span>';
+
+      const secBicStr = deb
+        ? fmt(deb.delta_bic_dust, 1, true)
+        : (noav ? (fmt(noav.delta_bic_dust, 1, true) + '*') : 'N/A');
 
       return `<tr class="${sid === activeId ? 'active' : ''}" data-sid="${sid}">
         <td class="mono" style="font-weight:500;">${sid}</td>
@@ -2394,7 +2563,7 @@
         <td class="num">${fmt(s.teff_gaia_k, 0)}</td>
         <td class="num">${fmt(s.ztf && s.ztf.depth_max_mag, 2)}</td>
         <td class="num">${fmt(raw.delta_bic_dust, 1, true)}</td>
-        <td class="num">${deb ? fmt(deb.delta_bic_dust, 1, true) : 'N/A'}</td>
+        <td class="num">${secBicStr}</td>
         <td class="num">${fmt(raw.t_dust_k, 0)}</td>
         <td class="num">${nb.catwise_w1_w2 != null ? fmt(nb.catwise_w1_w2, 3, true) : 'N/A'}</td>
         <td class="num">${wcs.global_peak_sep_arcsec != null ? fmt(wcs.global_peak_sep_arcsec, 2) : 'N/A'}</td>

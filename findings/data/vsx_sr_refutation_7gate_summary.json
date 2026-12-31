@@ -5,7 +5,7 @@
     {
       "source_id": "446000815749652608",
       "tier": "GOLD_VSX_REFUTATION",
-      "headline": "Refutes VSX SR (P=271 d): FGK dwarf (M_G=4.73) with aperiodic dips, NEOWISE-R variability, and 1499 K SPHEREx hot dust disk (dBIC=+610.4)",
+      "headline": "Refutes VSX SR (P=271 d): FGK dwarf (M_G=4.73) with aperiodic dips, NEOWISE-R variability, and CCM89 1,659 K hot dust disk (SPHEREx dBIC=+527.9, deblended CatWISE2020 dBIC=+62.7)",
       "ra_deg": 49.491838,
       "dec_deg": 52.23691,
       "l_deg": 144.4312,
@@ -2588,7 +2588,7 @@
     {
       "source_id": "2058938331676835328",
       "tier": "GOLD_VSX_REFUTATION",
-      "headline": "Refutes VSX SR (P=132 d): FGK dwarf (M_G=4.62) with MJD-locked Gaia+ZTF dips (up to 2.36 mag) and 1500 K SPHEREx hot dust disk (dBIC=+384.5)",
+      "headline": "Refutes VSX SR (P=132 d): FGK dwarf (M_G=4.62) with MJD-locked Gaia+ZTF dips (up to 2.36 mag) and CCM89 1,786 K hot dust disk (SPHEREx dBIC=+292.4, deblended CatWISE2020 dBIC=+59.1)",
       "ra_deg": 302.526404,
       "dec_deg": 35.603432,
       "l_deg": 72.9519,
@@ -5966,7 +5966,7 @@
     {
       "source_id": "1836886632662855680",
       "tier": "GOLD_VSX_REFUTATION",
-      "headline": "Refutes VSX SR (P=88 d): FGK dwarf (M_G=4.53) with MJD-locked Gaia+ZTF dips (1.67 mag) and 1315 K SPHEREx hot dust disk (dBIC=+933.7)",
+      "headline": "Refutes VSX SR (P=88 d): FGK dwarf (M_G=4.53) with MJD-locked Gaia+ZTF dips (1.67 mag) and CCM89 1,483 K hot dust disk (SPHEREx dBIC=+696.7, deblended CatWISE2020 dBIC=+91.3)",
       "ra_deg": 302.597483,
       "dec_deg": 28.370356,
       "l_deg": 66.9209,
