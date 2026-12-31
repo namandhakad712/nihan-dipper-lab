@@ -1,0 +1,113 @@
+{
+  "version": "wave2-v1.0",
+  "branch": "wave2/southern-sky-unsupervised",
+  "funnel": {
+    "stage1_southern_unsaturated": 4129,
+    "stage1_latent_vari_unsupervised_knn": 1293,
+    "stage1_combined_unique": 5421,
+    "stage1_clean_fgkm_pool": 160,
+    "stage2a_prior_art_excluded": 80,
+    "stage2a_zero_hit_surviving": 80,
+    "stage2_optically_confirmed_non_gaia": 24,
+    "stage2b_deep_vetted": 21,
+    "stage3_full_7gate_spherex_audited": 10,
+    "stage4_novel_exported_bundle1": 4,
+    "stage4_refutation_ism_exported_bundle2": 2,
+    "stage4_total_exported": 6
+  },
+  "prior_art_index": {
+    "n_stage1_total": 160,
+    "n_prior_art_excluded": 80,
+    "n_zero_hit_surviving": 80,
+    "counts_by_source": {
+      "Wave1_findings": 0,
+      "Skydex_tree": 2,
+      "Frostbyrne_2026_24943347": 79,
+      "Xu_2026_25037381": 8,
+      "Pinho_Lindh_2026_25106902": 4,
+      "Mathur_2026_25104247": 0
+    },
+    "zenodo_index_sizes": {
+      "Frostbyrne_2026_24943347": {
+        "n_ids": 51117,
+        "n_coords": 1231,
+        "parsed_files": [
+          "Frostbyrne/gaia-dr4-fading-stars-v1.2.1.zip (5879009B -> 51117 ids, 1307 coords)"
+        ]
+      },
+      "Xu_2026_25037381": {
+        "n_ids": 74159,
+        "n_coords": 5649,
+        "parsed_files": [
+          "Ryze-ai/gaia-dr4-allsky-variable-discovery-v1.0.0.zip (15526393B -> 74159 ids, 36891 coords)"
+        ]
+      },
+      "Pinho_Lindh_2026_25106902": {
+        "n_ids": 385015,
+        "n_coords": 4248,
+        "parsed_files": [
+          "on-off-stars-2026-v3.2.zip (20651628B -> 385015 ids, 6704 coords)"
+        ]
+      },
+      "Mathur_2026_25104247": {
+        "n_ids": 6,
+        "n_coords": 0,
+        "parsed_files": [
+          "Mathur_2026_new_dipping_star_candidate_gaia_dr4.pdf (172289B -> 6 ids, 0 coords)",
+          "new_dipping_star_candidate_gaia_dr4_summary_figure.png (218009B -> 0 ids, 0 coords)"
+        ]
+      }
+    }
+  },
+  "latent_space_validation": {
+    "note": "gaiadr4.vari_unsupervised 18-D latent k-NN independently recovered confirmed non-skewed dippers missed by skew>=1.25 cuts, proving latent-space recall while 10 arcsec SIMBAD cone prevented false novelty claims",
+    "recovered_known_dippers": [
+      {
+        "source_id": 152226491513195648,
+        "simbad": "V* IP Tau",
+        "gaia_skew_g": 0.154,
+        "ztf_d2_mag": 0.769
+      },
+      {
+        "source_id": 120953327097736064,
+        "simbad": "EM* LkHA 325",
+        "gaia_skew_g": 0.667,
+        "ztf_d2_mag": 0.612
+      },
+      {
+        "source_id": 121406738205233152,
+        "simbad": "EM* LkHA 354",
+        "gaia_skew_g": 1.077,
+        "ztf_d2_mag": 0.547
+      }
+    ],
+    "rejected_stage3_controls": [
+      {
+        "source_id": 245617089332320000,
+        "reason": "SIMBAD EB* (ZTF J040506.25+462418.2), SPHEREx photosphere dBIC=-8.3, achromatic r_dip=+0.027"
+      },
+      {
+        "source_id": 182290854565820928,
+        "reason": "IR blend at 7.6 arcsec + SPHEREx photosphere dBIC=-8.3 + BLS SDE=33.3"
+      },
+      {
+        "source_id": 5373130432359325696,
+        "reason": "Dust-free photosphere SPHEREx dBIC=-8.2, W1-W2=-0.016 (possible long-period EB)"
+      },
+      {
+        "source_id": 4056935402389532672,
+        "reason": "Heavily extincted Galactic-Center giant (b=+0.07 deg, G-K=10.37, bp-rp=5.71)"
+      }
+    ]
+  },
+  "exported_bundle1_ids": [
+    5540986034983495040,
+    5875610269978669952,
+    6731268601100885888,
+    5543419872695742208
+  ],
+  "exported_bundle2_ids": [
+    5534852134489437952,
+    5525357782860223232
+  ]
+}
