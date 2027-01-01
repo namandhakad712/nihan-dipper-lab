@@ -1385,7 +1385,6 @@
     renderer.setSize(wrap.clientWidth, wrap.clientHeight);
     wrap.innerHTML = '';
     renderer.domElement.id = 'transit-canvas';
-    renderer.domElement.id = 'galaxy-canvas';
     wrap.appendChild(renderer.domElement);
 
     // Subtle deep background starfield
@@ -1790,6 +1789,7 @@
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    renderer.domElement.id = 'galaxy-canvas';
     wrap.appendChild(renderer.domElement);
 
     const R = 3.0;
@@ -2277,7 +2277,7 @@
     ];
     const sedAnn = [
       { x: Math.log10(3.05), y: 0.96, yref: 'paper', text: 'H2O ' + fmt(raw.z_305, 1, true) + 'σ', showarrow: false, font: { family: 'IBM Plex Mono, monospace', size: 9.5, color: '#7DD3FC' } },
-      { x: Math.log10(3.29), y: 0.87, yref: 'paper', text: 'PAH ' + fmt(raw.z_pah_329, 1, true) + 'σ' + (sid === '5525357782860223232' ? ' (ISM!)' : ''), showarrow: false, font: { family: 'IBM Plex Mono, monospace', size: 9.5, color: sid === '5525357782860223232' ? '#F43F5E' : '#FCD34D' } },
+      { x: Math.log10(3.29), y: 0.06, yref: 'paper', text: 'PAH ' + fmt(raw.z_pah_329, 1, true) + 'σ' + (sid === '5525357782860223232' ? ' (ISM!)' : ''), showarrow: false, font: { family: 'IBM Plex Mono, monospace', size: 9.5, color: sid === '5525357782860223232' ? '#F43F5E' : '#FCD34D' } },
       { x: Math.log10(4.27), y: 0.96, yref: 'paper', text: 'CO2 ' + fmt(raw.z_427, 1, true) + 'σ', showarrow: false, font: { family: 'IBM Plex Mono, monospace', size: 9.5, color: '#6EE7B7' } }
     ];
 
