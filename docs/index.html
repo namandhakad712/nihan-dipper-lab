@@ -1384,6 +1384,8 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(wrap.clientWidth, wrap.clientHeight);
     wrap.innerHTML = '';
+    renderer.domElement.id = 'transit-canvas';
+    renderer.domElement.id = 'galaxy-canvas';
     wrap.appendChild(renderer.domElement);
 
     // Subtle deep background starfield
@@ -2251,14 +2253,17 @@
       });
     }
 
-    const bbX = [], bbY = [], bbT = [];
+    const bbX = [], bbY = [], bbT = [], bbPos = [];
     [['J', '2mass_j'], ['H', '2mass_h'], ['Ks', '2mass_ks'], ['W1', 'catwise_w1'], ['W2', 'catwise_w2']].forEach(([band, key]) => {
       const mjy = magToMjy(nb[key], band);
-      if (mjy !== null) { bbX.push(BAND_LAM_UM[band]); bbY.push(mjy); bbT.push(band); }
+      if (mjy !== null) {
+        bbX.push(BAND_LAM_UM[band]); bbY.push(mjy); bbT.push(band);
+        bbPos.push(band === 'W1' ? 'bottom center' : 'top center');
+      }
     });
     if (bbX.length) {
       sedTraces.push({
-        x: bbX, y: bbY, text: bbT, mode: 'markers+text', textposition: 'top center',
+        x: bbX, y: bbY, text: bbT, mode: 'markers+text', textposition: bbPos,
         textfont: { family: 'IBM Plex Mono, monospace', size: 10, color: '#6EE7B7' },
         name: 'Deblended 2MASS + CatWISE2020',
         marker: { color: '#10B981', size: 9.5, symbol: 'diamond', line: { color: '#05070B', width: 1.3 } }

@@ -69,12 +69,13 @@ SETUP_CODE = """%pip install -q numpy pandas scipy scikit-learn pyarrow
 
 import os
 import pathlib
+import tempfile
 from abc import ABC, abstractmethod
 import numpy as np
 import pandas as pd
 
 DATA_DIR = pathlib.Path(os.environ.get("CD_DATA_DIR", "/data/input"))
-OUTPUT_DIR = pathlib.Path(os.environ.get("CD_OUTPUT_DIR", "/tmp/cd_output"))
+OUTPUT_DIR = pathlib.Path(os.environ.get("CD_OUTPUT_DIR") or (pathlib.Path(tempfile.gettempdir()) / "cd_output"))
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 META_DF = pd.read_parquet(DATA_DIR / "dipper_opt_meta.parquet")
@@ -304,12 +305,14 @@ SCORING_CODE = """# [exclude_from_prompt]
 import json
 import os
 import pathlib
+import tempfile
 import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score, fbeta_score
 
 _EVAL_DATA_DIR = pathlib.Path(os.environ.get("CD_DATA_DIR", "/data/input"))
-_EVAL_OUT_DIR = pathlib.Path(os.environ.get("CD_OUTPUT_DIR", "/tmp/cd_output"))
+import tempfile as _tempfile
+_EVAL_OUT_DIR = pathlib.Path(os.environ.get("CD_OUTPUT_DIR") or (pathlib.Path(_tempfile.gettempdir()) / "cd_output"))
 _EVAL_OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Re-load inputs cleanly before calling DETECTOR.predict so mutable cells cannot tamper with inputs

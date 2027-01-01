@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import socket
 import sys
+import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -26,8 +27,8 @@ from nihan_dipper_lab.lightcurve_client import fetch_snad_ztf_lightcurve
 from nihan_dipper_lab.spherex_client import fetch_2mass_allwise_irsa, fetch_spherex_spectrum
 
 MANIFEST_PATH = ROOT / "data" / "benchmark_manifest_raw.parquet"
-STAR_CACHE = Path("/tmp/bench_stars_v1")
-SHARD_OUT = Path("/tmp/bench_shards_v1/000")
+STAR_CACHE = Path(tempfile.gettempdir()) / "bench_stars_v1"
+SHARD_OUT = Path(tempfile.gettempdir()) / "bench_shards_v1" / "000"
 
 
 def fetch_one_star(row_dict: Dict[str, Any]) -> Dict[str, Any]:

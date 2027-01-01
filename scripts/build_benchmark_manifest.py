@@ -1,12 +1,13 @@
 """Resilient, disk-cached real-star Gaia DR4 benchmark manifest builder.
 
-Caches every TAP query to /tmp/dipper_bench_cache/ and uses
+Caches every TAP query to a temporary cache directory (dipper_bench_cache) and uses
 lean candidate pools (~700 IDs -> only 2 chunks per enrichment table) with polite spacing
 so ESA Gaia DR4 TAP never rate-limits.
 """
 from __future__ import annotations
 
 import socket
+import tempfile
 import time
 import urllib.parse
 import urllib.request
@@ -23,7 +24,7 @@ from nihan_dipper_lab.gaia_client import query_table_batch, tap_query
 socket.setdefaulttimeout(25)
 
 ROOT = Path(__file__).resolve().parents[1]
-CACHE_DIR = Path("/tmp/dipper_bench_cache")
+CACHE_DIR = Path(tempfile.gettempdir()) / "dipper_bench_cache"
 OUT_MANIFEST = ROOT / "data" / "benchmark_manifest_raw.parquet"
 VIZIER_CFA_URL = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"
 
