@@ -5,6 +5,8 @@
 
 \usepackage{amsmath}
 \usepackage{amssymb}
+\raggedbottom
+\addtolength{\headheight}{5pt}
 
 \shorttitle{All-Sky Gaia DR4 + SPHEREx DR1 Dipper Census}
 \shortauthors{Dhakad}
@@ -14,7 +16,7 @@
 \title{All-Sky Gaia DR4, Multi-Archive Time-Domain, and SPHEREx DR1 Characterization of Twelve Circumstellar Disk Dippers and Catalog Refutations}
 
 \author[0009-0006-8490-6169]{Naman Dhakad}
-\affiliation{Independent Researcher, Jhansi, India}
+\affiliation{Independent Researcher, India}
 \email{thisisnaman@duck.com}
 
 \begin{abstract}
@@ -34,10 +36,10 @@ Our two-wave census applied seven gates:
 Every GOLD star passed: (1) multi-archive dimming; (2) alias-free periodicity and $P\in[180,2{,}500]\,$d scans across multi-year baselines (Gaia+ZTF North; Gaia+SkyMapper+10-yr NEOWISE-R, 27-d TESS South); (3) 0 coincident dips in 10--15 matched controls; (4) Gaia DR4 astrometry (uncorrected $M_G>3.5$, $\mathrm{RUWE}<1.4$ where reported, $\varpi/\sigma_\varpi>10$ for screening; extinction-corrected $M_{K,0}$ for refutations); (5) reddened Planck plus warm-dust fits ($T_d\le1{,}800\,$K ceiling) to 66--86-channel SPHEREx DR1 spectra (6\% floor) with \citet{Cardelli1989} ($R_V=3.1$) $A_V$ and Gaia $T_{\mathrm{eff}}$ prior---re-testing all 12 SEDs with \citet{Gordon2023} ($R_V=3.1$) mid-IR extinction confirms all $\Delta\mathrm{BIC}>+50$ disks; (6) $20''$ Gaia/2MASS/CatWISE2020 deblending and FITS WCS centroiding, with \texttt{deb.}\ $\Delta\mathrm{BIC}$ from 6-band PSF-deblended Gaia+2MASS+CatWISE2020 fits (smaller $|\Delta\mathrm{BIC}|$ from $N=6$ vs.\ $N\approx80$, separating $>+11$ disks from $+0.3$ photospheres); and (7) dense SPHEREx D4 foreground ISM controls (Table~\ref{tab:dippers}).
 
 \begingroup
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.2pt}
 \begin{deluxetable*}{lcccccl}
 \tabletypesize{\scriptsize}
-\tablewidth{0pt}
+\tablewidth{\textwidth}
 \tablecaption{Unified 12-Star GOLD All-Sky Dipper and Refutation Sample (6 North + 6 South)\label{tab:dippers}}
 \tablehead{
 \colhead{Gaia DR4 \texttt{source\_id}} & \colhead{Role} & \colhead{$\delta / b$} & \colhead{$d / M_G$} & \colhead{Multi-Archive $\Delta m$} & \colhead{CCM89 $\Delta\mathrm{BIC} / T_d$} & \colhead{Control / Primary Finding} \\
@@ -45,14 +47,14 @@ Every GOLD star passed: (1) multi-archive dimming; (2) alias-free periodicity an
 }
 \startdata
 2536139400439072384 & N Ext. & $-0.6/-63.3$ & 90.6 / 10.95 & ZTF 2.66, $G$ 0.77, W1 0.56 & $-4.7$ (deb.\ $-3.2$) / phot. & 0/10; $A_{W1}/A_r=0.257$ \\
-2061363785601201280 & N Ext. & $+39.2/+1.9$ & 1994.5 / 4.57 & ZTF 1.17, $G$ 0.84 & $+183.0\to +0.3$ deb./phot. & 0/15; $9.06''$ blend; $1042.1\,$d \\
+2061363785601201280 & N Ext. & $+39.2/+1.9$ & 1994.5 / 4.57 & ZTF 1.17, $G$ 0.84 & $+183\to +0.3$ (deb./phot.) & 0/15; $9.06''$ blend, $1042\,$d \\
 3340997133336271232 & N Disk & $+12.5/-11.3$ & 396.1 / 6.33 & ZTF 1.02, $G$ 0.70 & $+130.9$ (deb.\ $+11.4$) / 964 & 0/15; 0 nb $<20''$ \\
 446000815749652608 & N SR Ref. & $+52.2/-4.4$ & 1719.5 / 4.73 & ZTF 0.72, $G$ 0.59, W1 & $+527.9$ (deb.\ $+62.7$) / 1659 & 0/15; refutes SR 271\,d \\
 2058938331676835328 & N SR Ref. & $+35.6/+1.3$ & 1886.9 / 4.62 & ZTF 2.36, $G$ 0.98 & $+292.4$ (deb.\ $+59.1$) / 1786 & 0/15; refutes SR 132\,d \\
 1836886632662855680 & N SR Ref. & $+28.4/-2.7$ & 1305.8 / 4.53 & ZTF 1.67, $G$ 0.48 & $+696.7$ (deb.\ $+91.3$) / 1483 & 0/15; refutes SR 88\,d \\
 5540986034983495040 & S Seesaw & $-38.4/-2.8$ & 1440.5 / 5.59 & SM 1.58, $G$ 1.00, W1/W2 & $+307.5$ / 950 & 0/13; W1/W2 0.53--0.72 bright \\
 5875610269978669952 & S UNCL & $-61.0/-3.5$ & 879.7 / 3.78 & SM 0.45, $G$ 0.47, W1, TESS & $+342.2$ / 1615 & 0/14; 4-archive hot rim \\
-6731268601100885888 & S CrA-52 & $-36.6/-17.4$ & 155.4 / 7.04 & SM 0.64, $G$ 0.47, T 0.33, W1 0.15 & $+71.4$ / 655 & 0/13; ALMA disk; $Z_{305}=+2.41$ \\
+6731268601100885888 & S CrA-52 & $-36.6/-17.4$ & 155.4 / 7.04 & SM 0.64, $G$ 0.47, T 0.33, W1 & $+71.4$ / 655 & 0/13; ALMA disk; $Z_{305}=+2.41$ \\
 5543419872695742208 & S M-Dw. & $-34.9/+2.2$ & 364.5 / 8.51 & SM 0.85, $G$ 0.84, W2 0.25 & $+553.0$ (no-$A_V$ $+457$) / 930 & 0/13; 365\,pc M-dwarf disk \\
 5534852134489437952 & S LP? Ref. & $-39.2/-4.0$ & 936.7 / 6.39 & SM 0.34, $G$ 0.55, W1/W2 0.05/0.06 & $+969.4$ / 1800 & 0/15; $M_{K,0}=+0.46$ BRAN 103 \\
 5525357782860223232 & S ISM Ctrl & $-41.6/+1.4$ & 1001.8 / 4.58 & SM 0.52, $G$ 0.59, W2 0.27 & $+298.0$ / 1800 & 0/15; Vela PAH $+26.6\sigma$ \\

@@ -1,186 +1,230 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project Eclipse-Ice — Gaia DR4 × ZTF DR23 × SPHEREx DR1 Dipper Observatory (v2.0-allsky)</title>
-  <meta name="description" content="Referee-verified all-sky Gaia DR4, ZTF DR23, NEOWISE, SPHEREx DR1, and CatWISE2020 observatory for rare circumstellar dippers, CCM89 warm-disk refits, WCS blend forensics, and VSX SR refutations." />
+  <title>Project Eclipse-Ice (v2.1-final) — All-Sky Gaia DR4 × SPHEREx DR1 Dipper Observatory</title>
+  <meta name="description" content="All-sky North+South Gaia DR4, multi-archive time-domain, and SPHEREx DR1 (0.75-5.0 um) characterization of 12 circumstellar disk dippers and giant refutations." />
   <script>
-    window.__ECLIPSE_ICE_ERRORS__ = [];
-    (function () {
-      function recordErr(msg) {
-        window.__ECLIPSE_ICE_ERRORS__.push(String(msg));
-        var b = document.getElementById('fatal-banner');
-        if (b) {
-          b.style.display = 'block';
-          b.textContent = 'Observatory runtime error: ' + msg;
-        }
-      }
-      window.addEventListener('error', function (e) { recordErr(e.message || String(e)); });
-      window.addEventListener('unhandledrejection', function (e) {
-        recordErr(e.reason && e.reason.message ? e.reason.message : String(e.reason));
-      });
-    })();
+    window.__ECLIPSE_ERRORS__ = [];
+    window.addEventListener('error', function (e) {
+      window.__ECLIPSE_ERRORS__.push((e && e.message) ? e.message : String(e));
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      window.__ECLIPSE_ERRORS__.push(String((e && e.reason) || e));
+    });
   </script>
+
+  <!-- Editorial Monograph Typography: Cormorant Garamond + IBM Plex Sans + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Visualization Stack -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
   <style>
     :root {
-      --bg: #05070B;
-      --surface: #0B1019;
-      --surface-elev: #101724;
-      --surface-soft: rgba(11, 16, 25, 0.84);
-      --border: #1C2536;
-      --border-hi: #2B3952;
-      --text: #E6EDF3;
-      --muted: #8B949E;
-      --dim: #5F6B7A;
-      --cyan: #38BDF8;
-      --amber: #F59E0B;
-      --emerald: #10B981;
-      --crimson: #F43F5E;
-      --font-head: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --bg: #08080a;
+      --bg-elev: #101115;
+      --bg-panel: #14151a;
+      --surface: #14151a;
+      --surface-elev: #101115;
+      --bg-subtle: rgba(235, 228, 214, 0.035);
+      --border: rgba(235, 228, 214, 0.12);
+      --border-strong: rgba(235, 228, 214, 0.24);
+      --ink: #efece6;
+      --ink-muted: #a29c91;
+      --ink-faint: #6f6a61;
+      --text: var(--ink);
+      --muted: var(--ink-muted);
+      --gold: #d4a359;
+      --gold-soft: rgba(212, 163, 89, 0.14);
+      --blue: #6fa8d6;
+      --blue-soft: rgba(111, 168, 214, 0.14);
+      --cyan: var(--blue);
+      --green: #5fa683;
+      --green-soft: rgba(95, 166, 131, 0.14);
+      --emerald: var(--green);
+      --amber: #d9823b;
+      --amber-soft: rgba(217, 130, 59, 0.15);
+      --red: #c85a4b;
+      --red-soft: rgba(200, 90, 75, 0.15);
+      --crimson: var(--red);
+      --violet: #9a86c8;
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius: 2px;
+      --max-w: 1380px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f3ec;
+      --bg-elev: #fdfbf7;
+      --bg-panel: #ffffff;
+      --surface: #ffffff;
+      --surface-elev: #fdfbf7;
+      --bg-subtle: rgba(24, 22, 18, 0.035);
+      --border: rgba(24, 22, 18, 0.13);
+      --border-strong: rgba(24, 22, 18, 0.28);
+      --ink: #161513;
+      --ink-muted: #555048;
+      --ink-faint: #847e73;
+      --text: var(--ink);
+      --muted: var(--ink-muted);
+      --gold: #9a6922;
+      --gold-soft: rgba(154, 105, 34, 0.11);
+      --blue: #235d8a;
+      --blue-soft: rgba(35, 93, 138, 0.11);
+      --cyan: var(--blue);
+      --green: #226b4a;
+      --green-soft: rgba(34, 107, 74, 0.11);
+      --emerald: var(--green);
+      --amber: #b35916;
+      --amber-soft: rgba(179, 89, 22, 0.11);
+      --red: #a33326;
+      --red-soft: rgba(163, 51, 38, 0.11);
+      --crimson: var(--red);
+      --violet: #5e4894;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html {
-      scroll-behavior: smooth;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      -webkit-font-smoothing: antialiased;
-    }
-
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
     body {
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.62;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    a { color: var(--cyan); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    a { color: var(--gold); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s ease, color 0.2s ease; }
+    a:hover { border-bottom-color: var(--gold); }
 
     #fatal-banner {
       display: none;
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      z-index: 9999;
-      max-width: 520px;
-      padding: 12px 16px;
-      border-radius: 8px;
-      background: rgba(127, 29, 29, 0.96);
-      border: 1px solid var(--crimson);
-      color: #fff;
+      background: var(--red-soft);
+      border-bottom: 1px solid var(--red);
+      color: var(--ink);
+      padding: 0.75rem 1.5rem;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 0.78rem;
     }
 
-    /* Top Observatory Nav */
-    header.topbar {
+    /* Top Architectural Masthead */
+    header.masthead {
       position: sticky;
       top: 0;
-      z-index: 80;
-      background: rgba(5, 7, 11, 0.90);
-      backdrop-filter: blur(12px);
+      z-index: 60;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-
-    .topbar-inner {
-      max-width: 1440px;
+    .masthead-inner {
+      max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0.72rem 1.4rem;
+      padding: 0.72rem 1.75rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
+      gap: 1.25rem;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.72rem;
-    }
-
-    .brand-mark {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--amber);
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.55);
-      border: 2px solid var(--cyan);
-      flex-shrink: 0;
-    }
-
+    .brand { display: flex; align-items: baseline; gap: 0.75rem; white-space: nowrap; }
     .brand-title {
-      font-family: var(--font-head);
-      font-size: 1.02rem;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
       font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--text);
+      letter-spacing: 0.03em;
+      color: var(--ink);
     }
-
-    .brand-sub {
+    .brand-tag {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      border-left: 1px solid var(--border);
-      padding-left: 0.72rem;
+      font-size: 0.67rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border-strong);
+      padding: 0.12rem 0.48rem;
+      border-radius: var(--radius);
     }
-
-    nav.navlinks {
-      display: flex;
+    nav.nav-links { display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap; }
+    nav.nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-bottom: none;
+    }
+    nav.nav-links a:hover { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 0.55rem; }
+    .btn-ghost, .mini-btn {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      padding: 0.34rem 0.66rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
-      gap: 1.2rem;
-      flex-wrap: wrap;
-      font-size: 0.82rem;
+      gap: 0.35rem;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .btn-ghost:hover, .mini-btn:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+    .mini-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
       font-weight: 500;
     }
+    .mini-btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
-    nav.navlinks a {
-      color: var(--muted);
-      transition: color 0.15s ease;
-    }
-    nav.navlinks a:hover { color: var(--text); text-decoration: none; }
-
-    .ver-pill {
+    /* Hero Optical Stage (Obsidian Bench framed cleanly in both Darkroom & Archival Light) */
+    .hero-meta-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1.15rem 1.75rem 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 0.24rem 0.6rem;
-      border-radius: 4px;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      background: rgba(16, 185, 129, 0.10);
-      color: var(--emerald);
+      font-size: 0.71rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
     }
+    .hero-meta-wrap .accent { color: var(--gold); }
 
-    /* Section 01: Full-Bleed 3D Hero Stage */
     section.hero-stage {
       position: relative;
-      width: 100%;
-      min-height: 82vh;
-      border-bottom: 1px solid var(--border);
-      background: radial-gradient(circle at 58% 46%, #0D1524 0%, #05070B 72%);
-      overflow: hidden;
+      background: #08080a;
+      color: #efece6;
+      border-bottom: 1px solid var(--border-strong);
+      min-height: 670px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow: hidden;
     }
-
     #hero-canvas-wrap {
       position: absolute;
       inset: 0;
@@ -188,823 +232,611 @@
       cursor: grab;
     }
     #hero-canvas-wrap:active { cursor: grabbing; }
-    #hero-canvas-wrap canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
+    #hero-canvas-wrap canvas { display: block; width: 100%; height: 100%; }
     .hero-scrim-left {
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background: linear-gradient(90deg, rgba(5,7,11,0.90) 0%, rgba(5,7,11,0.48) 38%, rgba(5,7,11,0.06) 68%, rgba(5,7,11,0.68) 100%),
-                  linear-gradient(180deg, rgba(5,7,11,0.45) 0%, rgba(5,7,11,0.0) 22%, rgba(5,7,11,0.0) 74%, rgba(5,7,11,0.94) 100%);
+      background: linear-gradient(95deg, rgba(8, 8, 10, 0.88) 0%, rgba(8, 8, 10, 0.45) 45%, rgba(8, 8, 10, 0.16) 72%, rgba(8, 8, 10, 0.78) 100%);
     }
 
     .hero-top-grid {
       position: relative;
-      z-index: 5;
-      max-width: 1440px;
+      z-index: 4;
+      max-width: var(--max-w);
       width: 100%;
       margin: 0 auto;
-      padding: 2rem 1.4rem 1rem;
+      padding: 2.1rem 1.75rem 1.25rem;
       display: grid;
-      grid-template-columns: minmax(310px, 500px) 1fr minmax(270px, 340px);
-      gap: 1.25rem;
+      grid-template-columns: minmax(0, 440px) 1fr minmax(300px, 380px);
+      gap: 1.4rem;
       align-items: start;
       pointer-events: none;
     }
-
     .hero-editorial, .hero-hud { pointer-events: auto; }
-
     .eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.11em;
+      font-size: 0.69rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 0.65rem;
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
+      color: #d4a359;
+      margin-bottom: 0.55rem;
     }
-
-    .eyebrow::before {
-      content: '';
-      width: 18px;
-      height: 1px;
-      background: var(--cyan);
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 3.3vw, 3.15rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: #efece6;
+      letter-spacing: -0.015em;
     }
-
-    h1.hero-title {
-      font-family: var(--font-head);
-      font-size: clamp(1.95rem, 3.1vw, 2.85rem);
-      font-weight: 700;
-      line-height: 1.09;
-      letter-spacing: -0.025em;
-      color: var(--text);
-      margin-bottom: 0.85rem;
-    }
-
+    .hero-title em { font-style: italic; font-weight: 500; color: #d4a359; }
     .hero-lead {
-      font-size: 0.94rem;
-      color: #C2CCD8;
-      max-width: 46ch;
-      margin-bottom: 1.15rem;
+      margin-top: 0.85rem;
+      font-size: 0.9rem;
+      color: #c7c1b6;
+      line-height: 1.58;
     }
-
     .forensic-badge {
-      display: inline-flex;
+      margin-top: 1rem;
+      display: flex;
       align-items: flex-start;
       gap: 0.6rem;
-      padding: 0.65rem 0.85rem;
-      border-radius: 6px;
-      border: 1px solid var(--border-hi);
-      background: rgba(11, 16, 25, 0.90);
-      backdrop-filter: blur(8px);
-      font-size: 0.80rem;
-      line-height: 1.42;
-      max-width: 490px;
+      padding: 0.68rem 0.85rem;
+      background: rgba(16, 17, 21, 0.84);
+      border: 1px solid rgba(235, 228, 214, 0.18);
+      border-left: 2px solid #d4a359;
+      border-radius: var(--radius);
+      font-size: 0.78rem;
+      color: #efece6;
+      backdrop-filter: blur(6px);
     }
-    .forensic-badge.danger { border-color: rgba(244, 63, 94, 0.55); background: rgba(45, 12, 20, 0.82); }
-    .forensic-badge.ok { border-color: rgba(16, 185, 129, 0.50); background: rgba(8, 34, 26, 0.82); }
-    .forensic-badge.warn { border-color: rgba(245, 158, 11, 0.50); background: rgba(42, 27, 8, 0.82); }
-
+    .forensic-badge.warn { border-left-color: #d9823b; }
+    .forensic-badge.danger { border-left-color: #c85a4b; }
+    .forensic-badge.ok { border-left-color: #5fa683; }
     .forensic-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
+      background: #d4a359;
       margin-top: 0.35rem;
       flex-shrink: 0;
-      background: var(--cyan);
     }
-    .forensic-badge.danger .forensic-dot { background: var(--crimson); }
-    .forensic-badge.ok .forensic-dot { background: var(--emerald); }
-    .forensic-badge.warn .forensic-dot { background: var(--amber); }
 
-    /* Right Telemetry HUD */
     .hero-hud {
-      background: rgba(11, 16, 25, 0.86);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.95rem 1.05rem;
+      background: rgba(12, 13, 17, 0.88);
+      border: 1px solid rgba(235, 228, 214, 0.2);
+      border-radius: var(--radius);
+      padding: 1rem;
+      backdrop-filter: blur(8px);
+      color: #efece6;
     }
-
+    .hero-hud .mini-btn { color: #efece6; border-color: rgba(235, 228, 214, 0.24); }
+    .hero-hud .mini-btn.active { background: rgba(212, 163, 89, 0.18); border-color: #d4a359; color: #d4a359; }
     .hud-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.55rem;
+      gap: 0.5rem;
+      padding-bottom: 0.65rem;
       margin-bottom: 0.7rem;
+      border-bottom: 1px solid rgba(235, 228, 214, 0.14);
     }
-
-    .hud-id {
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
+    .hud-id { font-family: var(--font-mono); font-size: 0.77rem; font-weight: 600; color: #efece6; }
     .hud-tier {
       font-family: var(--font-mono);
-      font-size: 0.67rem;
-      padding: 0.16rem 0.45rem;
-      border-radius: 3px;
+      font-size: 0.63rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border: 1px solid var(--border-hi);
-      color: var(--cyan);
+      padding: 0.14rem 0.48rem;
+      border: 1px solid rgba(212, 163, 89, 0.55);
+      color: #d4a359;
+      border-radius: var(--radius);
+      white-space: nowrap;
     }
-    .hud-tier.danger { color: var(--crimson); border-color: rgba(244, 63, 94, 0.45); background: rgba(244, 63, 94, 0.10); }
-    .hud-tier.ok { color: var(--emerald); border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.10); }
-    .hud-tier.warn { color: var(--amber); border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.10); }
+    .hud-tier.ok { border-color: #5fa683; color: #5fa683; }
+    .hud-tier.warn { border-color: #d9823b; color: #d9823b; }
+    .hud-tier.danger { border-color: #c85a4b; color: #c85a4b; }
 
     .hud-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.55rem 0.8rem;
-      margin-bottom: 0.8rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
     }
-
+    .hud-kv {
+      background: rgba(235, 228, 214, 0.04);
+      border: 1px solid rgba(235, 228, 214, 0.11);
+      padding: 0.42rem 0.55rem;
+      border-radius: var(--radius);
+    }
     .hud-kv label {
       display: block;
-      font-size: 0.67rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
+      letter-spacing: 0.05em;
+      color: #9e988d;
     }
     .hud-kv strong {
+      display: block;
       font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #efece6;
+      margin-top: 0.12rem;
       font-variant-numeric: tabular-nums;
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--text);
     }
 
-    .flux-meter {
-      border-top: 1px solid var(--border);
-      padding-top: 0.68rem;
-    }
-
+    .flux-meter { border-top: 1px solid rgba(235, 228, 214, 0.14); padding-top: 0.7rem; }
     .flux-head {
       display: flex;
       justify-content: space-between;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
+      font-size: 0.68rem;
+      color: #a29c91;
       margin-bottom: 0.35rem;
     }
-
     .flux-bar-track {
-      height: 7px;
-      background: #141C2B;
-      border-radius: 99px;
+      height: 5px;
+      background: rgba(235, 228, 214, 0.1);
+      border-radius: var(--radius);
       overflow: hidden;
-      border: 1px solid var(--border);
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.6rem;
     }
+    .flux-bar-fill { height: 100%; width: 100%; background: #d4a359; transition: width 0.08s linear; }
+    .scrub-row, .cam-row { display: flex; align-items: center; gap: 0.45rem; }
+    .cam-row { margin-top: 0.5rem; }
+    #phase-slider { flex: 1; accent-color: #d4a359; cursor: pointer; }
 
-    .flux-bar-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--crimson), var(--amber), var(--cyan));
-      transition: width 0.08s linear;
-    }
-
-    .scrub-row {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      margin-bottom: 0.55rem;
-    }
-
-    .scrub-row input[type="range"] {
-      flex: 1;
-      accent-color: var(--cyan);
-      cursor: pointer;
-    }
-
-    .mini-btn {
-      cursor: pointer;
-      font-family: var(--font-mono);
-      font-size: 0.70rem;
-      padding: 0.3rem 0.58rem;
-      border-radius: 4px;
-      border: 1px solid var(--border-hi);
-      background: var(--surface-elev);
-      color: var(--text);
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .mini-btn:hover { border-color: var(--cyan); }
-    .mini-btn.active { border-color: var(--cyan); background: rgba(56, 189, 248, 0.14); color: var(--cyan); }
-
-    .cam-row {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-
-    /* Bottom Hero Target Dock */
+    /* Target Dock inside Hero */
     .hero-dock {
       position: relative;
-      z-index: 6;
-      max-width: 1440px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0.75rem 1.4rem 1.25rem;
+      z-index: 4;
+      background: rgba(8, 8, 10, 0.9);
+      border-top: 1px solid rgba(235, 228, 214, 0.14);
+      backdrop-filter: blur(8px);
     }
-
     .dock-bar {
-      background: rgba(11, 16, 25, 0.88);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem 0.9rem;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.72rem 1.75rem 0.9rem;
     }
-
     .dock-meta {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
       flex-wrap: wrap;
+      gap: 0.5rem;
       font-family: var(--font-mono);
-      font-size: 0.71rem;
-      color: var(--muted);
+      font-size: 0.64rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9e988d;
       margin-bottom: 0.55rem;
     }
-
     .target-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.42rem;
+      gap: 0.38rem;
     }
-
     .target-chip {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      padding: 0.34rem 0.6rem;
+      border: 1px solid rgba(235, 228, 214, 0.18);
+      background: rgba(20, 21, 26, 0.85);
+      color: #c7c1b6;
+      border-radius: var(--radius);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.42rem 0.68rem;
-      border-radius: 5px;
-      border: 1px solid var(--border);
-      background: #0F1624;
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      transition: border-color 0.15s, background 0.15s;
+      gap: 0.42rem;
+      transition: all 0.15s ease;
     }
-    .target-chip:hover { border-color: var(--cyan); }
-    .target-chip.active {
-      border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.15);
-      color: #fff;
-    }
-    .target-chip .chip-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .target-chip .chip-tag {
-      font-family: var(--font-body);
-      font-size: 0.68rem;
-      color: var(--muted);
-    }
-    .target-chip.active .chip-tag { color: #CBEAFF; }
+    .target-chip:hover { border-color: rgba(235, 228, 214, 0.4); color: #efece6; }
+    .target-chip.active { background: rgba(212, 163, 89, 0.18); border-color: #d4a359; color: #d4a359; font-weight: 500; }
+    .chip-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
 
-    /* Shared Main Sections */
-    main.content {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 0 1.4rem 4rem;
-    }
-
-    section.band {
-      padding: 3.4rem 0 1.2rem;
-      border-bottom: 1px solid var(--border);
-    }
-    section.band:last-of-type { border-bottom: none; }
-
+    /* Main Content & Editorial Sections */
+    main.content { max-width: var(--max-w); margin: 0 auto; padding: 0 1.75rem; }
+    section.band { padding: 4.1rem 0; border-bottom: 1px solid var(--border); }
     .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1.45rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.4rem 1.4rem;
+      align-items: baseline;
+      margin-bottom: 2rem;
     }
-
+    .section-roman {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--gold);
+    }
     .sec-num {
       font-family: var(--font-mono);
-      font-size: 0.73rem;
-      letter-spacing: 0.1em;
+      font-size: 0.7rem;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 0.35rem;
-    }
-
-    h2.sec-title {
-      font-family: var(--font-head);
-      font-size: clamp(1.38rem, 2.2vw, 1.85rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .sec-desc {
-      font-size: 0.90rem;
-      color: var(--muted);
-      max-width: 68ch;
-      margin-top: 0.35rem;
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.15rem 1.25rem;
-    }
-
-    .panel-title {
-      font-family: var(--font-head);
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--text);
+      color: var(--ink-faint);
       margin-bottom: 0.25rem;
     }
-
-    .panel-sub {
-      font-size: 0.80rem;
-      color: var(--muted);
-      margin-bottom: 0.9rem;
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3vw, 2.55rem);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+    .sec-desc {
+      grid-column: 2;
+      max-width: 82ch;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      margin-top: 0.45rem;
     }
 
-    /* Section 02 Layouts */
+    /* Hairline KPI Ledger */
     .kpi-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.9rem;
-      margin-bottom: 1.3rem;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      margin-bottom: 1.4rem;
     }
-
     .kpi-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.95rem 1.05rem;
+      padding: 0.95rem 0.9rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
     }
-    .kpi-box .k-lbl {
+    .k-lbl {
       font-family: var(--font-mono);
-      font-size: 0.69rem;
-      text-transform: uppercase;
+      font-size: 0.64rem;
       letter-spacing: 0.06em;
-      color: var(--muted);
+      text-transform: uppercase;
+      color: var(--ink-faint);
     }
-    .kpi-box .k-val {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 1.38rem;
+    .k-val {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
       font-weight: 600;
-      margin: 0.28rem 0 0.2rem;
-      color: var(--text);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-top: 0.28rem;
+      font-variant-numeric: tabular-nums;
     }
-    .kpi-box .k-note {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    .k-note { font-size: 0.75rem; color: var(--ink-muted); margin-top: 0.22rem; line-height: 1.45; }
 
+    /* Grids & Panels */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
-      gap: 1.1rem;
-      margin-bottom: 1.1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.3rem;
+      margin-bottom: 1.3rem;
+      align-items: start;
     }
-
-    .funnel-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.62rem;
-    }
-
-    .funnel-row {
-      display: grid;
-      grid-template-columns: 215px 1fr 68px;
-      gap: 0.7rem;
-      align-items: center;
-      font-size: 0.80rem;
-    }
-
-    .funnel-label { color: #CBD5E1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .funnel-track {
-      height: 10px;
-      background: #121926;
-      border-radius: 3px;
+    .panel {
       border: 1px solid var(--border);
-      overflow: hidden;
+      background: var(--bg-panel);
+      border-radius: var(--radius);
+      padding: 1.25rem;
     }
-    .funnel-fill {
-      height: 100%;
-      background: var(--cyan);
-      border-radius: 2px;
-      transform-origin: left center;
-    }
-    .funnel-count {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      text-align: right;
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .catch-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 0.85rem;
-      margin-top: 1.1rem;
-    }
-
-    .catch-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--cyan);
-      border-radius: 6px;
-      padding: 0.9rem 1rem;
-    }
-    .catch-card.danger { border-left-color: var(--crimson); }
-    .catch-card.ok { border-left-color: var(--emerald); }
-    .catch-card.warn { border-left-color: var(--amber); }
-
-    .catch-card h3 {
-      font-family: var(--font-head);
-      font-size: 0.88rem;
+    .panel-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
       font-weight: 600;
-      margin-bottom: 0.35rem;
-      color: var(--text);
+      color: var(--ink);
+      margin-bottom: 0.2rem;
     }
-    .catch-card p {
-      font-size: 0.80rem;
-      color: var(--muted);
-    }
+    .panel-sub { font-size: 0.82rem; color: var(--ink-muted); margin-bottom: 0.95rem; }
 
-    /* Section 03: 3D Celestial Sphere */
-    .sky-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.65fr) minmax(290px, 0.85fr);
-      gap: 1.1rem;
-      align-items: stretch;
-    }
+    /* Funnel Bars */
+    .funnel-list { display: flex; flex-direction: column; gap: 0.68rem; }
+    .funnel-row { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(80px, 1fr) auto; gap: 0.65rem; align-items: center; }
+    .funnel-label { font-size: 0.79rem; color: var(--ink); }
+    .funnel-track { height: 7px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .funnel-fill { height: 100%; }
+    .funnel-count { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ink); text-align: right; min-width: 52px; }
 
+    /* Catch Cards */
+    .catch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .catch-card {
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--gold);
+      background: var(--bg-elev);
+      padding: 1rem;
+      border-radius: var(--radius);
+    }
+    .catch-card.warn { border-top-color: var(--amber); }
+    .catch-card.danger { border-top-color: var(--red); }
+    .catch-card.ok { border-top-color: var(--green); }
+    .catch-card h3 { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; color: var(--ink); margin-bottom: 0.35rem; }
+    .catch-card p { font-size: 0.8rem; color: var(--ink-muted); line-height: 1.52; }
+
+    /* 3D Celestial Sphere */
+    .sky-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.95fr); gap: 1.3rem; align-items: stretch; }
     #sky-canvas-wrap {
       position: relative;
-      width: 100%;
-      height: 470px;
-      background: radial-gradient(circle at 50% 50%, #0C1322 0%, #05070B 78%);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      background: #08080a;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      min-height: 490px;
       overflow: hidden;
       cursor: grab;
     }
     #sky-canvas-wrap:active { cursor: grabbing; }
     #sky-canvas-wrap canvas { display: block; width: 100%; height: 100%; }
-
     .sky-overlay-note {
       position: absolute;
-      left: 12px;
-      bottom: 12px;
+      top: 0.75rem;
+      left: 0.85rem;
       z-index: 4;
-      background: rgba(5, 7, 11, 0.84);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 0.45rem 0.7rem;
-      font-family: var(--font-mono);
-      font-size: 0.70rem;
-      color: var(--muted);
       pointer-events: none;
+      background: rgba(8, 8, 10, 0.82);
+      border: 1px solid rgba(235, 228, 214, 0.16);
+      padding: 0.36rem 0.65rem;
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.05em;
+      color: #b7b1a6;
     }
-
-    .sky-legend {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .sky-star-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.38rem;
-      max-height: 315px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
+    .sky-legend { display: flex; flex-direction: column; gap: 0.7rem; }
+    .sky-star-list { display: flex; flex-direction: column; gap: 0.35rem; max-height: 365px; overflow-y: auto; padding-right: 0.2rem; }
     .sky-item {
-      cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.46rem 0.65rem;
-      border-radius: 5px;
+      padding: 0.44rem 0.62rem;
       border: 1px solid var(--border);
-      background: var(--surface-elev);
-      font-size: 0.77rem;
-      transition: border-color 0.15s;
+      background: var(--bg-elev);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
     }
-    .sky-item:hover { border-color: var(--cyan); }
-    .sky-item.active { border-color: var(--cyan); background: rgba(56, 189, 248, 0.13); }
+    .sky-item:hover { border-color: var(--border-strong); }
+    .sky-item.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
 
-    /* Section 04: Plotly Workbench */
+    /* Workbench & Plots */
+    .blend-alert {
+      display: none;
+      margin-bottom: 1.1rem;
+      padding: 0.85rem 1.05rem;
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--amber);
+      background: var(--amber-soft);
+      border-radius: var(--radius);
+      font-size: 0.84rem;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .blend-alert.show { display: block; }
     .wb-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 0.8rem;
+      align-items: flex-start;
       flex-wrap: wrap;
-      margin-bottom: 0.7rem;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
     }
-
-    .plot-box { width: 100%; height: 390px; }
-    .plot-box-audit { width: 100%; height: 310px; }
-
-    .blend-alert {
-      display: none;
-      margin-bottom: 0.85rem;
-      padding: 0.72rem 0.95rem;
-      border-radius: 6px;
-      border: 1px solid rgba(244, 63, 94, 0.55);
-      background: rgba(50, 12, 22, 0.75);
-      font-size: 0.82rem;
-      color: #FECDD3;
-    }
-    .blend-alert.show { display: block; }
-
+    .plot-box { width: 100%; height: 370px; }
+    .plot-box-audit { width: 100%; height: 340px; }
     .wb-meta-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 0.65rem;
-      margin-top: 0.8rem;
-      padding-top: 0.8rem;
-      border-top: 1px solid var(--border);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-top: 0.75rem;
     }
+    .wb-stat {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--radius);
+    }
+    .wb-stat span { display: block; font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase; color: var(--ink-faint); }
+    .wb-stat strong { display: block; font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink); margin-top: 0.14rem; }
 
-    .wb-stat span {
-      display: block;
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
-    .wb-stat strong {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.84rem;
-      color: var(--text);
-    }
-
-    /* Section 05: Proof Plates Gallery & Table */
+    /* 11 Proof Plates */
     .plates-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
       margin-bottom: 1.5rem;
     }
-
     .plate-card {
-      cursor: pointer;
-      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      background: var(--bg-panel);
+      border-radius: var(--radius);
       overflow: hidden;
-      transition: border-color 0.16s, transform 0.16s;
+      cursor: zoom-in;
       display: flex;
       flex-direction: column;
+      transition: border-color 0.18s ease;
     }
-    .plate-card:hover {
-      border-color: var(--cyan);
-      transform: translateY(-2px);
-    }
-    .plate-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      background: #080C14;
-      border-bottom: 1px solid var(--border);
-      display: block;
-    }
-    .plate-body {
-      padding: 0.78rem 0.9rem;
-    }
-    .plate-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--cyan);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .plate-title {
-      font-family: var(--font-head);
-      font-size: 0.90rem;
-      font-weight: 600;
-      margin: 0.22rem 0 0.28rem;
-      color: var(--text);
-    }
-    .plate-cap {
-      font-size: 0.77rem;
-      color: var(--muted);
-    }
+    .plate-card:hover { border-color: var(--gold); }
+    .plate-thumb { aspect-ratio: 16 / 10; background: #08080a; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .plate-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .plate-meta { padding: 0.85rem 0.95rem; flex: 1; }
+    .plate-tag { font-family: var(--font-mono); font-size: 0.63rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+    .plate-meta h3 { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 600; color: var(--ink); margin: 0.2rem 0 0.3rem; line-height: 1.2; }
+    .plate-meta p { font-size: 0.78rem; color: var(--ink-muted); line-height: 1.48; }
 
-    /* Ledger Table */
-    .filter-row {
-      display: flex;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.8rem;
-    }
-
+    /* 15-Star Forensic Ledger */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .tbl-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
+      background: var(--bg-panel);
+      border-radius: var(--radius);
     }
-
     table.ledger {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.80rem;
-    }
-
-    table.ledger th, table.ledger td {
-      padding: 0.65rem 0.75rem;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    table.ledger th {
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      background: var(--surface-elev);
-    }
-
-    table.ledger td.num, table.ledger th.num {
-      text-align: right;
-      font-family: var(--font-mono);
+      font-size: 0.76rem;
       font-variant-numeric: tabular-nums;
     }
-
-    table.ledger tbody tr {
-      cursor: pointer;
-      transition: background 0.12s;
+    table.ledger th {
+      background: var(--bg-elev);
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      padding: 0.62rem 0.58rem;
+      border-bottom: 1px solid var(--border-strong);
+      text-align: left;
+      white-space: nowrap;
     }
-    table.ledger tbody tr:hover { background: rgba(56, 189, 248, 0.07); }
-    table.ledger tbody tr.active { background: rgba(56, 189, 248, 0.14); }
-
-    .status-tag {
+    table.ledger th.num, table.ledger td.num { text-align: right; font-family: var(--font-mono); }
+    table.ledger td {
+      padding: 0.54rem 0.58rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+      vertical-align: top;
+    }
+    table.ledger tbody tr { cursor: pointer; transition: background 0.14s ease; }
+    table.ledger tbody tr:hover { background: var(--bg-subtle); }
+    table.ledger tbody tr.active-row { background: var(--gold-soft); }
+    .pill {
       display: inline-block;
       font-family: var(--font-mono);
-      font-size: 0.69rem;
-      padding: 0.16rem 0.44rem;
-      border-radius: 3px;
-      border: 1px solid var(--border-hi);
+      font-size: 0.61rem;
+      text-transform: uppercase;
+      padding: 0.12rem 0.44rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      white-space: nowrap;
     }
-    .status-tag.danger { color: var(--crimson); border-color: rgba(244, 63, 94, 0.45); background: rgba(244, 63, 94, 0.12); }
-    .status-tag.ok { color: var(--emerald); border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.12); }
-    .status-tag.warn { color: var(--amber); border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.12); }
+    .pill.ok { color: var(--green); border-color: var(--green); background: var(--green-soft); }
+    .pill.warn { color: var(--amber); border-color: var(--amber); background: var(--amber-soft); }
+    .pill.danger { color: var(--red); border-color: var(--red); background: var(--red-soft); }
 
-    /* Lightbox Modal */
+    /* Lightbox */
     .lightbox {
-      display: none;
       position: fixed;
       inset: 0;
-      z-index: 200;
-      background: rgba(3, 5, 9, 0.94);
-      backdrop-filter: blur(8px);
-      padding: 1.5rem;
+      z-index: 120;
+      background: rgba(8, 8, 10, 0.94);
+      display: none;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
     }
     .lightbox.open { display: flex; }
-
     .lb-top {
-      width: 100%;
-      max-width: 1320px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      margin-bottom: 0.8rem;
+      gap: 0.65rem;
+      padding: 0.85rem 1.35rem;
+      border-bottom: 1px solid rgba(235, 228, 214, 0.16);
+      color: #efece6;
     }
-
-    .lb-stage {
-      width: 100%;
-      max-width: 1320px;
-      max-height: 76vh;
-      overflow: auto;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border: 1px solid var(--border-hi);
-      border-radius: 8px;
-      background: #080C14;
-      padding: 0.5rem;
-    }
-    .lb-stage img {
-      max-width: 100%;
-      max-height: 73vh;
-      object-fit: contain;
-      transition: transform 0.2s ease;
-      cursor: zoom-in;
-    }
-    .lb-stage img.zoomed {
-      max-width: none;
-      max-height: none;
-      width: 165%;
-      cursor: zoom-out;
-    }
-
-    .lb-caption {
-      width: 100%;
-      max-width: 1320px;
-      margin-top: 0.75rem;
-      font-size: 0.84rem;
-      color: #CBD5E1;
-      text-align: center;
-    }
+    .lb-top .mini-btn { color: #efece6; border-color: rgba(235, 228, 214, 0.28); }
+    .lb-stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 1rem; overflow: auto; }
+    .lb-stage img { max-width: 94vw; max-height: 78vh; object-fit: contain; transition: transform 0.2s ease; cursor: zoom-in; }
+    .lb-stage img.zoomed { max-width: none; max-height: none; transform: scale(1.25); cursor: zoom-out; }
+    .lb-caption { padding: 0.7rem 1.35rem; border-top: 1px solid rgba(235, 228, 214, 0.14); font-size: 0.8rem; color: #b7b1a6; text-align: center; }
 
     /* Footer */
     footer.obs-footer {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 2rem 1.4rem 3rem;
+      background: var(--bg-elev);
       border-top: 1px solid var(--border);
-      font-size: 0.80rem;
-      color: var(--muted);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.4rem;
+      padding: 3.25rem 0 2.6rem;
     }
-    footer.obs-footer h4 {
-      font-family: var(--font-head);
-      font-size: 0.86rem;
-      color: var(--text);
-      margin-bottom: 0.45rem;
+    .footer-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+    .footer-grid h4 { font-family: var(--font-serif); font-size: 1.22rem; font-weight: 600; color: var(--ink); margin-bottom: 0.55rem; }
+    .footer-grid p { font-size: 0.82rem; color: var(--ink-muted); line-height: 1.56; }
+    .footer-colophon {
+      max-width: var(--max-w);
+      margin: 2.1rem auto 0;
+      padding: 1.2rem 1.75rem 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
     }
 
     @media (max-width: 1120px) {
       .hero-top-grid { grid-template-columns: 1fr; }
-      .sky-grid { grid-template-columns: 1fr; }
-      .grid-2 { grid-template-columns: 1fr; }
+      .grid-2, .sky-grid, .footer-grid { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .catch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .plates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .masthead-inner { padding: 0.65rem 1rem; flex-wrap: wrap; }
+      nav.nav-links { display: none; }
+      .hero-meta-wrap, .hero-top-grid, .dock-bar, main.content, .footer-grid, .footer-colophon { padding-left: 1rem; padding-right: 1rem; }
+      .sec-head { grid-template-columns: 1fr; }
+      .sec-desc { grid-column: 1; }
+      .kpi-strip, .catch-grid, .plates-grid, .wb-meta-row { grid-template-columns: 1fr; }
+      .funnel-row { grid-template-columns: 1fr auto; }
+      .funnel-track { grid-column: 1 / -1; }
     }
   </style>
 </head>
 <body>
   <div id="fatal-banner"></div>
 
-  <header class="topbar">
-    <div class="topbar-inner">
+  <header class="masthead">
+    <div class="masthead-inner">
       <div class="brand">
-        <span class="brand-mark"></span>
         <span class="brand-title">Project Eclipse-Ice</span>
-        <span class="brand-sub">Gaia DR4 &times; ZTF DR23 &times; SkyMapper DR4 &times; TESS &times; NEOWISE &times; SPHEREx DR1</span>
+        <span class="brand-tag">GAIA DR4 × SPHEREx DR1 · v2.1</span>
       </div>
-      <nav class="navlinks">
-        <a href="#hero-lab">3D Transit Lab</a>
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#hero-lab">Transit Lab</a>
         <a href="#funnel-audit">Forensic Audit</a>
-        <a href="#celestial-sphere">3D Sky Sphere</a>
+        <a href="#celestial-sphere">3D Sky</a>
         <a href="#workbench">Light Curve &amp; SED</a>
-        <a href="#proof-gallery">11 Proof Plates</a>
+        <a href="#proof-gallery">11 Plates</a>
         <a href="#ledger">15-Star Ledger</a>
-        <a href="https://github.com/namandhakad712/nihan-dipper-lab" target="_blank" rel="noopener">GitHub Repo</a>
-        <span class="ver-pill">v2.0-allsky</span>
       </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn-ghost" type="button" aria-label="Toggle dark and light archival theme">Light Mode</button>
+        <a class="btn-ghost" href="https://github.com/namandhakad712/nihan-dipper-lab" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
     </div>
   </header>
 
-  <!-- SECTION 01: FULL-BLEED 3D OCCULTER & TRANSIT LAB -->
+  <div class="hero-meta-wrap">
+    <span>Naman Dhakad · Independent Researcher, India · ORCID <span class="accent">0009-0006-8490-6169</span></span>
+    <span>Zenodo <a href="https://doi.org/10.5281/zenodo.25839365" target="_blank" rel="noopener">10.5281/zenodo.25839365</a> · Harness Lock <span class="accent">5/5 SHA-256</span></span>
+  </div>
+
+  <!-- SECTION I: 3D OCCULTER & TRANSIT LAB -->
   <section id="hero-lab" class="hero-stage">
     <div id="hero-canvas-wrap" aria-label="Interactive 3D circumstellar dipper and occulter WebGL viewport"></div>
     <div class="hero-scrim-left"></div>
 
     <div class="hero-top-grid">
       <div class="hero-editorial">
-        <div class="eyebrow">All-Sky Circumstellar Dipper Observatory &middot; v2.0-allsky</div>
-        <h1 class="hero-title">Falsification-First All-Sky Dippers Across North &amp; South Archives</h1>
+        <div class="eyebrow">Section I · All-Sky Circumstellar Dipper Observatory · v2.1-final</div>
+        <h1 class="hero-title">All-Sky <em>Gaia DR4</em> &amp; <em>SPHEREx DR1</em> Disk Dippers and Refutations</h1>
         <p class="hero-lead" id="hero-headline">
-          Loading referee-verified Gaia DR4, ZTF DR23, SkyMapper DR4, MAST TESS, NEOWISE-R, SPHEREx DR1, and deblended CatWISE2020 measurements&hellip;
+          Loading verified Gaia DR4, ZTF DR23, SkyMapper DR4, MAST TESS, NEOWISE-R, SPHEREx DR1, and deblended CatWISE2020 measurements&hellip;
         </p>
         <div id="hero-forensic-badge" class="forensic-badge">
           <span class="forensic-dot"></span>
-          <div id="hero-forensic-text">Initializing 7-gate referee audit telemetry&hellip;</div>
+          <div id="hero-forensic-text">Initializing seven-gate audit telemetry&hellip;</div>
         </div>
       </div>
 
@@ -1025,8 +857,8 @@
         </div>
         <div class="flux-meter">
           <div class="flux-head">
-            <span>TRANSIT PHASE <strong id="phase-val" style="color:var(--cyan);">0.000</strong></span>
-            <span>FLUX <strong id="flux-val" style="color:var(--text);">100.0%</strong> (&Delta;m=<strong id="dm-val">0.00</strong>)</span>
+            <span>TRANSIT PHASE <strong id="phase-val" style="color:#6fa8d6;">0.000</strong></span>
+            <span>FLUX <strong id="flux-val" style="color:#efece6;">100.0%</strong> (&Delta;m=<strong id="dm-val">0.00</strong>)</span>
           </div>
           <div class="flux-bar-track"><div id="flux-bar-fill" class="flux-bar-fill"></div></div>
           <div class="scrub-row">
@@ -1045,7 +877,7 @@
     <div class="hero-dock">
       <div class="dock-bar">
         <div class="dock-meta">
-          <span>ALL-SKY TARGET SELECTOR (6 WAVE 1 NORTH GOLD + 6 WAVE 2 SOUTH GOLD + 3 REF/SILVER) &middot; DRAG 3D SCENE TO ORBIT &middot; SCROLL TO ZOOM</span>
+          <span>ALL-SKY TARGET SELECTOR (6 NORTH GOLD + 6 SOUTH GOLD + 3 REF/SILVER) &middot; DRAG 3D SCENE TO ORBIT &middot; SCROLL TO ZOOM</span>
           <span id="dock-occulter-mode">OCCULTER MODEL: &mdash;</span>
         </div>
         <div id="hero-target-strip" class="target-strip"></div>
@@ -1054,43 +886,44 @@
   </section>
 
   <main class="content">
-    <!-- SECTION 02: GSAP SCIENTIFIC NARRATIVE, FUNNEL & ALL-SKY FORENSIC AUDIT -->
+    <!-- SECTION II: ALL-SKY CENSUS & FORENSIC AUDIT -->
     <section id="funnel-audit" class="band gs-reveal">
       <div class="sec-head">
+        <span class="section-roman">II.</span>
         <div>
-          <div class="sec-num">Section 02 &middot; All-Sky Census &amp; Referee Forensics</div>
-          <h2 class="sec-title">15,956 Skewed &amp; Neural-Latent Sources to Twelve 7-Gate GOLD Survivors</h2>
-          <p class="sec-desc">
-            Wave 1 (North, ZTF DR23) and Wave 2 (South &delta; &lt; &minus;30&deg;, SkyMapper DR4 + MAST TESS + NEOWISE-R + gaiadr4.vari_unsupervised 18-D latent k-NN) apply identical alias-free periodicity vetoes, matched field-star controls (0/10 to 0/15 false triggers), CCM89 SED refits, FITS WCS deblending, and dense SPHEREx D4 foreground ISM controls.
-          </p>
+          <div class="sec-num">All-Sky Census &amp; Seven-Gate Forensics</div>
+          <h2 class="sec-title">15,956 Skewed and Latent-Space Sources to Twelve GOLD Survivors</h2>
         </div>
+        <p class="sec-desc">
+          Wave 1 (North, ZTF DR23) and Wave 2 (South &delta; &lt; &minus;30&deg;, SkyMapper DR4 + MAST TESS + NEOWISE-R + <span class="mono">gaiadr4.vari_unsupervised</span> 18-D latent k-NN) enforce identical alias-free periodicity vetoes, matched controls (0/10 to 0/15 false triggers), CCM89 and Gordon et al. (2023) SED checks, FITS WCS deblending, and dense SPHEREx D4 foreground ISM controls.
+        </p>
       </div>
 
       <div class="kpi-strip">
         <div class="kpi-box gs-card">
-          <div class="k-lbl">All-Sky Funnel (North + South)</div>
+          <div class="k-lbl">All-Sky Funnel (N + S)</div>
           <div class="k-val">15,956 &rarr; 12</div>
-          <div class="k-note">6 Wave 1 North + 6 Wave 2 South GOLD &middot; 0/10&ndash;0/15 controls</div>
+          <div class="k-note">6 North + 6 South GOLD &middot; 0/10&ndash;0/15 controls</div>
         </div>
         <div class="kpi-box gs-card">
-          <div class="k-lbl">Wave 1 Opacity &amp; Ephemeris</div>
-          <div class="k-val" style="color:var(--amber);">0.257 / 1,042 d</div>
-          <div class="k-note">A<sub>W1</sub>/A<sub>r</sub> = 0.257 (4&ndash;6&times; ISM) &middot; 2061363 4-dip cycle (2028)</div>
+          <div class="k-lbl">Wave 1 Opacity &amp; Cycle</div>
+          <div class="k-val" style="color:var(--gold);">0.257 / 1,042 d</div>
+          <div class="k-note">A<sub>W1</sub>/A<sub>r</sub> = 0.257 (4&ndash;6&times; ISM) &middot; 2061363 4-dip cycle</div>
         </div>
         <div class="kpi-box gs-card">
-          <div class="k-lbl">Wave 2 Southern Seesaw</div>
-          <div class="k-val" style="color:var(--cyan);">5540986 Seesaw</div>
+          <div class="k-lbl">Southern Seesaw</div>
+          <div class="k-val" style="color:var(--blue);">5540986</div>
           <div class="k-note">&Delta;g=1.58 plunge + 0.53&ndash;0.72 mag NEOWISE brightening</div>
         </div>
         <div class="kpi-box gs-card">
-          <div class="k-lbl">WCS Blend &amp; ISM Catches</div>
-          <div class="k-val" style="color:var(--crimson);">+183&rarr;+0.3 / +26.6&sigma;</div>
-          <div class="k-note">9.06&Prime; SSE red giant removed &middot; Vela PAH ISM disqualified</div>
+          <div class="k-lbl">Blend &amp; ISM Catches</div>
+          <div class="k-val" style="color:var(--red);">+183&rarr;+0.3 / +26.6&sigma;</div>
+          <div class="k-note">9.06&Prime; red giant removed &middot; Vela PAH ISM vetoed</div>
         </div>
         <div class="kpi-box gs-card">
           <div class="k-lbl">Catalog Refutations</div>
-          <div class="k-val" style="color:var(--emerald);">4 Refuted Giants</div>
-          <div class="k-note">3 North VSX &lsquo;SR&rsquo; + 1 South SIMBAD &lsquo;LP?&rsquo; (BRAN 103)</div>
+          <div class="k-val" style="color:var(--green);">4 Refuted Giants</div>
+          <div class="k-note">3 North VSX SR + 1 South SIMBAD LP? (BRAN 103)</div>
         </div>
       </div>
 
@@ -1108,75 +941,77 @@
         </div>
       </div>
 
-      <div class="panel gs-card" style="margin-bottom:1.1rem;">
-        <div class="panel-title">Locked 60/40 Computational Discovery Benchmark (Run 8370713963654021121)</div>
-        <div class="panel-sub">Frozen harness_lock.sha256 (5/5 OK, zero holdout leakage) comparing Starter c1 against Evolutionary Champion c674</div>
+      <div class="panel gs-card" style="margin-bottom:1.25rem;">
+        <div class="panel-title">Locked 60/40 Dipper Benchmark (SHA-256 Harness Lock 5/5 OK)</div>
+        <div class="panel-sub">Frozen ground-truth evaluation comparing Starter c1 against Evolutionary Champion c674 (zero holdout leakage)</div>
         <div id="cd-benchmark-grid" class="kpi-strip" style="margin-bottom:0;"></div>
       </div>
 
       <div class="catch-grid">
         <div class="catch-card warn gs-card">
           <h3>Wave 1 &middot; Large Grains &amp; 1,042.1 d Cycle</h3>
-          <p>Credited Frostbyrne/Xu/Lindh (2026) on 2536139400439072384 (A<sub>W1</sub>/A<sub>r</sub> = 0.257, 4&ndash;6&times; ISM) and 2061363785601201280 (4-dip P = 1,042.1 d, R = 0.976, next Feb&ndash;May 2028).</p>
+          <p>Credited Frostbyrne/Xu/Pinho &amp; Lindh (2026) on 2536139400439072384 (A<sub>W1</sub>/A<sub>r</sub> = 0.257, 4&ndash;6&times; ISM) and 2061363785601201280 (4-dip P = 1,042.1 d, R = 0.976, next Feb&ndash;May 2028).</p>
         </div>
         <div class="catch-card danger gs-card">
-          <h3>Forensic Catches &middot; WCS Blend &amp; Vela ISM PAH</h3>
-          <p>FITS WCS caught a 9.06&Prime; SSE 4.54&times; red giant on 2061363785601201280 (&Delta;BIC +183.0 &rarr; +0.3). Dense D4 ISM controls (+26.6&sigma;/+24.9&sigma;) caught diffuse Vela PAH on 5525357782860223232.</p>
+          <h3>Forensic Catches &middot; WCS Blend &amp; Vela ISM</h3>
+          <p>FITS WCS caught a 9.06&Prime; SSE 4.54&times; red giant on 2061363785601201280 (&Delta;BIC +183.0 &rarr; +0.3). Dense D4 ISM controls (+26.6&sigma;/+24.9&sigma;) disqualified diffuse Vela PAH on 5525357782860223232.</p>
         </div>
         <div class="catch-card gs-card">
           <h3>Wave 2 &middot; Seesaw Wall Puffing &amp; ALMA CrA-52</h3>
-          <p>Uncatalogued 5540986034983495040 plunges 1.58 mag optically while NEOWISE W1/W2 brightens 0.53&ndash;0.72 mag. 6731268601100885888 gives the first 4-archive dipper + SPHEREx study of ALMA Class II disk CrA-52 (Cazzoletti+ 2019).</p>
+          <p>Uncatalogued 5540986034983495040 plunges 1.58 mag optically while NEOWISE W1/W2 brightens 0.53&ndash;0.72 mag. 6731268601100885888 delivers the first 4-archive dipper + SPHEREx study of ALMA Class II disk CrA-52 (Cazzoletti+ 2019).</p>
         </div>
         <div class="catch-card ok gs-card">
-          <h3>All-Sky Refutations &middot; 3 VSX &lsquo;SR&rsquo; + 1 SIMBAD &lsquo;LP?&rsquo;</h3>
-          <p>Gaia DR4 parallaxes + CCM89 SPHEREx refute three northern VSX SR labels (M<sub>G</sub>=4.53&ndash;4.73) and southern SIMBAD LP? candidate 5534852134489437952 (M<sub>K0</sub>=+0.46, BRAN 103 UXOR, &Delta;BIC=+969.4).</p>
+          <h3>All-Sky Refutations &middot; 3 VSX SR + 1 SIMBAD LP?</h3>
+          <p>Gaia DR4 parallaxes + M<sub>K,0</sub> + CCM89/G23 SPHEREx refute three northern VSX SR labels (M<sub>G</sub>=4.53&ndash;4.73) and southern SIMBAD LP? star 5534852134489437952 (M<sub>K,0</sub>=+0.46, BRAN 103, &Delta;BIC=+969.4).</p>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 03: INTERACTIVE 3D ALL-SKY GALACTIC CELESTIAL SPHERE -->
+    <!-- SECTION III: INTERACTIVE 3D ALL-SKY GALACTIC CELESTIAL SPHERE -->
     <section id="celestial-sphere" class="band gs-reveal">
       <div class="sec-head">
+        <span class="section-roman">III.</span>
         <div>
-          <div class="sec-num">Section 03 &middot; 3D Spatial Census</div>
+          <div class="sec-num">3D Spatial Census</div>
           <h2 class="sec-title">Interactive 3D All-Sky Galactic Celestial Sphere (North + South)</h2>
-          <p class="sec-desc">
-            All fifteen audited all-sky finalists (6 Wave 1 North GOLD, 6 Wave 2 South GOLD, 3 Ref/Silver) plotted at exact equatorial (RA, Dec) with radial parallax-scaled stems (1/d) against the inclined Galactic Plane (62.87&deg; tilt). Click any marker or sidebar star to fly the camera and sync the inspector.
-          </p>
         </div>
+        <p class="sec-desc">
+          All fifteen audited finalists (6 North GOLD, 6 South GOLD, 3 Ref/Silver) plotted at exact equatorial (RA, Dec) with parallax-scaled radial stems against the inclined Galactic Plane (62.87&deg; tilt). Click any marker or sidebar row to fly the camera and synchronize the workbench.
+        </p>
       </div>
 
       <div class="sky-grid">
         <div id="sky-canvas-wrap" aria-label="Interactive 3D celestial sphere">
           <div class="sky-overlay-note">
-            DRAG TO ROTATE SPHERE &middot; CLICK MARKER TO FLY-TO &middot; AMBER RING = GALACTIC PLANE (b = 0&deg;)
+            DRAG TO ROTATE SPHERE &middot; CLICK MARKER TO FLY-TO &middot; GOLD RING = GALACTIC PLANE (b = 0&deg;)
           </div>
         </div>
         <div class="panel sky-legend">
           <div class="panel-title">All-Sky Finalist Coordinates (15 Stars)</div>
           <div class="panel-sub" id="sky-selected-summary">Click any target to fly-to its Galactic position</div>
           <div id="sky-star-list" class="sky-star-list"></div>
-          <div style="margin-top:auto;padding-top:0.65rem;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:0.71rem;color:var(--muted);">
-            <span style="color:var(--cyan);">&#9679;</span> North GOLD &nbsp;
-            <span style="color:#A855F7;">&#9679;</span> South GOLD &nbsp;
-            <span style="color:var(--emerald);">&#9679;</span> Refuted Giant &nbsp;
-            <span style="color:var(--crimson);">&#9679;</span> WCS Blend &nbsp;
-            <span style="color:#94A3B8;">&#9679;</span> Ref/Silver
+          <div style="margin-top:auto;padding-top:0.65rem;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-muted);">
+            <span style="color:var(--blue);">&#9679;</span> North GOLD &nbsp;
+            <span style="color:var(--violet);">&#9679;</span> South GOLD &nbsp;
+            <span style="color:var(--green);">&#9679;</span> Refuted Giant &nbsp;
+            <span style="color:var(--red);">&#9679;</span> WCS Blend &nbsp;
+            <span style="color:var(--ink-faint);">&#9679;</span> Ref/Silver
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 04: DUAL-MODE LIGHT CURVE + PHASE FOLD + CCM89/CATWISE2020 SED WORKBENCH -->
+    <!-- SECTION IV: DUAL-MODE LIGHT CURVE + PHASE FOLD + CCM89/CATWISE2020 SED WORKBENCH -->
     <section id="workbench" class="band gs-reveal">
       <div class="sec-head">
+        <span class="section-roman">IV.</span>
         <div>
-          <div class="sec-num">Section 04 &middot; Interactive Photometry &amp; Spectroscopy</div>
-          <h2 class="sec-title">Dual-Mode Light Curve, Phase Fold &amp; CCM89 SED Workbench</h2>
-          <p class="sec-desc">
-            Inspect raw Gaia DR4 G, ZTF DR23 zr/zg, and NEOWISE W1 dimming alongside 0.75&ndash;5.0 &mu;m SPHEREx DR1 spectra and PSF-deblended 2MASS + CatWISE2020 photometry.
-          </p>
+          <div class="sec-num">Interactive Photometry &amp; Spectroscopy</div>
+          <h2 class="sec-title">Dual-Mode Light Curve, Phase Fold, and CCM89 SED Workbench</h2>
         </div>
+        <p class="sec-desc">
+          Inspect Gaia DR4 G, ZTF DR23 zr/zg, SkyMapper DR4 griz, MAST TESS, and NEOWISE-R W1/W2 variability alongside 0.75&ndash;5.0 &mu;m SPHEREx DR1 spectra and PSF-deblended 2MASS + CatWISE2020 photometry.
+        </p>
       </div>
 
       <div id="wb-blend-alert" class="blend-alert"></div>
@@ -1186,7 +1021,7 @@
           <div class="wb-header">
             <div>
               <div class="panel-title" id="lc-panel-title">Multi-Archive Dimming Curve</div>
-              <div class="panel-sub" style="margin-bottom:0;" id="lc-panel-sub">Gaia DR4 G, ZTF DR23 zr/zg &amp; NEOWISE W1 relative to bright baseline (&Delta;m, fainter down)</div>
+              <div class="panel-sub" style="margin-bottom:0;" id="lc-panel-sub">Relative dimming (&Delta;m, fainter down / brighter up)</div>
             </div>
             <div style="display:flex;gap:0.4rem;">
               <button id="btn-mode-ts" class="mini-btn active" type="button">Time Series (MJD)</button>
@@ -1210,24 +1045,25 @@
       </div>
     </section>
 
-    <!-- SECTION 05: HIGH-DPI PROOF PLATES LIGHTBOX & FILTERABLE 15-STAR ALL-SKY LEDGER -->
+    <!-- SECTION V: 11 PROOF PLATES & 15-STAR LEDGER -->
     <section id="proof-gallery" class="band gs-reveal">
       <div class="sec-head">
+        <span class="section-roman">V.</span>
         <div>
-          <div class="sec-num">Section 05 &middot; Publication Figures &amp; All-Sky Verification Ledger</div>
-          <h2 class="sec-title">11 High-DPI All-Sky Visual Proof Plates (Click to Inspect Full-Screen)</h2>
-          <p class="sec-desc">
-            Five Wave 1 Northern plates plus six Wave 2 Southern plates: exact FITS WCS crosshairs, &lt;15&Prime; IR neighbor markers, CCM89 extinction refits, dense D4 ISM controls, and multi-archive light curves.
-          </p>
+          <div class="sec-num">Publication Figures &amp; Verification Ledger</div>
+          <h2 class="sec-title">Eleven All-Sky Proof Plates and 15-Star Forensic Ledger</h2>
         </div>
+        <p class="sec-desc">
+          Five Northern plates plus six Southern plates showing FITS WCS crosshairs, &lt;15&Prime; IR neighbor markers, CCM89 extinction refits, dense D4 ISM controls, and multi-archive light curves. Click any plate for zoomable full-screen view.
+        </p>
       </div>
 
       <div id="plates-grid" class="plates-grid"></div>
 
-      <div id="ledger" style="padding-top:1.4rem;">
+      <div id="ledger" style="padding-top:1.6rem;">
         <div class="wb-header">
           <div>
-            <h3 class="panel-title" style="font-size:1.12rem;">Filterable 15-Star All-Sky Forensic Ledger (Wave 1 North + Wave 2 South)</h3>
+            <h3 class="panel-title" style="font-size:1.3rem;">Filterable 15-Star All-Sky Forensic Ledger (Wave 1 North + Wave 2 South)</h3>
             <div class="panel-sub" style="margin-bottom:0;">Click any row to synchronize the 3D Transit Lab, Celestial Sphere, and Plotly Workbench</div>
           </div>
           <div id="ledger-filters" class="filter-row">
@@ -1243,7 +1079,7 @@
             <thead>
               <tr>
                 <th>Gaia DR4 Source ID</th>
-                <th>v2.0 All-Sky Classification</th>
+                <th>All-Sky Classification</th>
                 <th class="num">d (pc)</th>
                 <th class="num">M<sub>G</sub> (mag)</th>
                 <th class="num">T<sub>eff</sub> (K)</th>
@@ -1267,7 +1103,7 @@
   <!-- Full-Screen Zoomable Proof Lightbox -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Proof plate viewer">
     <div class="lb-top">
-      <div class="mono" id="lb-title" style="font-size:0.86rem;color:var(--text);"></div>
+      <div class="mono" id="lb-title" style="font-size:0.84rem;color:#efece6;"></div>
       <div style="display:flex;gap:0.45rem;">
         <button id="lb-prev" class="mini-btn" type="button">&larr; Prev</button>
         <button id="lb-next" class="mini-btn" type="button">Next &rarr;</button>
@@ -1282,28 +1118,87 @@
   </div>
 
   <footer class="obs-footer">
-    <div>
-      <h4>Prior-Art Provenance (All-Sky Census)</h4>
-      <p>
-        Wave 1 North: 2536139400439072384 &amp; 2061363785601201280 credited to Frostbyrne (Zenodo 24943347), R. Xu (25037381), and O. Lindh (@lindh, 25106902); cross-checked vs. V. Mathur (25104247) &amp; macrogrants/skydex. Wave 2 South: 6731268601100885888 explicitly credited as ALMA 1.3 mm Class II M1 disk CrA-52 (Cazzoletti et al. 2019, A&amp;A 626, A11).
-      </p>
+    <div class="footer-grid">
+      <div>
+        <h4>Prior-Art Provenance</h4>
+        <p>
+          Wave 1 North: 2536139400439072384 &amp; 2061363785601201280 extend discoveries by Frostbyrne (2026, Zenodo 24943347), R. Xu (2026, 25037381), and Pinho &amp; Lindh (2026, 25106902); cross-checked vs. V. Mathur (2026, 25104247) &amp; Skydex. Wave 2 South: 6731268601100885888 is credited as ALMA 1.3 mm Class II M1 disk CrA-52 (Cazzoletti et al. 2019, A&amp;A 626, A11).
+        </p>
+      </div>
+      <div>
+        <h4>Falsification &amp; Caveats</h4>
+        <p>
+          2061363785601201280&rsquo;s raw SPHEREx excess is retracted (9.06&Prime; SSE 4.54&times; red-giant blend). 5525357782860223232&rsquo;s 3.29 &mu;m PAH excess is disqualified as Vela foreground ISM (+26.59/+24.91&sigma; in D4 controls). CrA-52&rsquo;s tentative 2.41&sigma; 3.05 &mu;m dip is single-channel-weighted and may include M1 H<sub>2</sub>O steam; Gaia GSP-Phot T<sub>eff</sub>&ndash;A<sub>V</sub> degeneracy is documented on CrA-52 &amp; 5543419872695742208.
+        </p>
+      </div>
+      <div>
+        <h4>Reproducibility &amp; Archive (v2.1-final)</h4>
+        <p class="mono" style="font-size:0.73rem;">
+          Strict RFC-8259 JSON (allow_nan=False) &middot; pytest 11/11 passed &middot; 5/5 harness_lock.sha256 OK &middot; RNAAS Paper #2 (<a href="https://github.com/namandhakad712/nihan-dipper-lab/blob/main/paper/rnaas_submission/ms.pdf" target="_blank" rel="noopener">ms.pdf</a>) &middot; <a href="https://doi.org/10.5281/zenodo.25839365" target="_blank" rel="noopener">Zenodo 10.5281/zenodo.25839365</a>
+        </p>
+      </div>
     </div>
-    <div>
-      <h4>Honest Caveats &amp; Falsification Discipline</h4>
-      <p>
-        2061363785601201280&rsquo;s v1.0 warm-dust claim is retracted (9.06&Prime; SSE 4.54&times; red-giant blend). 5525357782860223232&rsquo;s 3.29 &mu;m PAH excess is disqualified as Vela foreground ISM (+26.59/+24.91&sigma; in D4 controls). CrA-52&rsquo;s tentative 2.41&sigma; 3.05 &mu;m dip is single-channel-weighted and may include M1 photospheric H<sub>2</sub>O steam; Gaia GSP-Phot T<sub>eff</sub>&ndash;A<sub>V</sub> degeneracy is documented on CrA-52 &amp; 5543419872695742208.
-      </p>
-    </div>
-    <div>
-      <h4>Reproducibility &amp; Verification (v2.0-allsky)</h4>
-      <p class="mono" style="font-size:0.74rem;">
-        Strict RFC-8259 JSON (allow_nan=False) &middot; pytest 100% green &middot; 5/5 harness_lock.sha256 OK &middot; 4/4 Skydex check_finding.py exit 0 &middot; <a href="https://github.com/namandhakad712/nihan-dipper-lab" target="_blank" rel="noopener">namandhakad712/nihan-dipper-lab</a>
-      </p>
+    <div class="footer-colophon">
+      <span>Naman Dhakad · Independent Researcher, India · ORCID 0009-0006-8490-6169 · Zenodo 10.5281/zenodo.25839365</span>
+      <span>MIT License · Open Archival Science</span>
     </div>
   </footer>
 
 <script>
 (function () {
+  'use strict';
+
+  /* =====================================================================
+   * THEME ENGINE: OBSIDIAN DARKROOM <-> ARCHIVAL LIGHT MONOGRAPH
+   * ===================================================================== */
+  function getThemeColors() {
+    const light = document.documentElement.dataset.theme === 'light';
+    return {
+      light,
+      paperBg: 'rgba(0,0,0,0)',
+      plotBg: light ? '#fdfbf7' : '#0b0c10',
+      grid: light ? 'rgba(24,22,18,0.11)' : 'rgba(235,228,214,0.10)',
+      zero: light ? 'rgba(24,22,18,0.28)' : 'rgba(235,228,214,0.24)',
+      font: light ? '#4c4841' : '#a29c91',
+      ink: light ? '#161513' : '#efece6',
+      legendBg: light ? 'rgba(253,251,247,0.92)' : 'rgba(16,17,21,0.88)',
+      legendBorder: light ? 'rgba(24,22,18,0.15)' : 'rgba(235,228,214,0.14)'
+    };
+  }
+
+  function rethemeAllPlots() {
+    if (typeof Plotly === 'undefined') return;
+    const t = getThemeColors();
+    const upd = {
+      paper_bgcolor: t.paperBg,
+      plot_bgcolor: t.plotBg,
+      'font.color': t.font,
+      'xaxis.gridcolor': t.grid,
+      'yaxis.gridcolor': t.grid,
+      'xaxis.zerolinecolor': t.zero,
+      'yaxis.zerolinecolor': t.zero
+    };
+    ['plot-audit', 'plot-lc', 'plot-sed'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.data) {
+        Plotly.relayout(el, upd);
+      }
+    });
+    // Also update bar text color on plot-audit for high contrast in light mode
+    const aud = document.getElementById('plot-audit');
+    if (aud && aud.data) {
+      Plotly.restyle(aud, { 'textfont.color': t.ink });
+    }
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('nihan_dipper_theme', theme); } catch (_) {}
+    const btn = document.getElementById('themeToggle');
+    if (btn) btn.textContent = theme === 'light' ? 'Darkroom' : 'Light Mode';
+    rethemeAllPlots();
+  }
+
   'use strict';
 
   const PROOF_PLATES = [
@@ -2104,14 +1999,14 @@
       auditAnn.push({
         x: idx2061, y: (rawVals[idx2061] || 183) + 20, text: '9.06" Blend<br>+183→+0.3',
         showarrow: true, arrowhead: 2, ax: 24, ay: -28,
-        font: { family: 'JetBrains Mono, monospace', size: 9.5, color: '#F43F5E' }
+        font: { family: 'IBM Plex Mono, monospace', size: 9.5, color: '#F43F5E' }
       });
     }
     if (idx5534 >= 0) {
       auditAnn.push({
         x: idx5534, y: (rawVals[idx5534] || 969) + 15, text: 'BRAN 103 LP? Refuted<br>+969.4',
         showarrow: true, arrowhead: 2, ax: -34, ay: -18,
-        font: { family: 'JetBrains Mono, monospace', size: 9.5, color: '#6EE7B7' }
+        font: { family: 'IBM Plex Mono, monospace', size: 9.5, color: '#6EE7B7' }
       });
     }
 
@@ -2120,21 +2015,21 @@
         x: xLbl, y: rawVals, type: 'bar', name: 'Raw SPHEREx DR1 CCM89 ΔBIC',
         marker: { color: gold.map(s => (s.v11_audit && s.v11_audit.spherex_blend_flagged) ? '#F43F5E' : (s.wave === 'wave2' ? '#A855F7' : '#38BDF8')) },
         text: rawVals.map(v => fmt(v, 0, true)), textposition: 'outside',
-        textfont: { family: 'JetBrains Mono, monospace', size: 9.5, color: '#E6EDF3' }
+        textfont: { family: 'IBM Plex Mono, monospace', size: 9.5, color: getThemeColors().ink }
       },
       {
         x: xLbl, y: secVals, type: 'bar', name: 'Deblended CW (N) / Unreddened A_V=0 (S) ΔBIC',
         marker: { color: gold.map(s => (s.v11_audit && s.v11_audit.spherex_blend_flagged) ? '#F59E0B' : '#10B981') },
         text: secVals.map(v => fmt(v, 0, true)), textposition: 'outside',
-        textfont: { family: 'JetBrains Mono, monospace', size: 9.5, color: '#E6EDF3' }
+        textfont: { family: 'IBM Plex Mono, monospace', size: 9.5, color: getThemeColors().ink }
       }
     ], {
       barmode: 'group',
       margin: { t: 34, r: 16, b: 56, l: 54 },
-      paper_bgcolor: '#0B1019', plot_bgcolor: '#0B1019',
-      font: { family: 'Inter, sans-serif', color: '#CBD5E1', size: 11 },
-      xaxis: { gridcolor: '#1C2536', tickangle: -25, tickfont: { family: 'JetBrains Mono, monospace', size: 10 } },
-      yaxis: { title: 'Warm-Dust Evidence ΔBIC', gridcolor: '#1C2536', zerolinecolor: '#475569' },
+      paper_bgcolor: getThemeColors().paperBg, plot_bgcolor: getThemeColors().plotBg,
+      font: { family: 'IBM Plex Mono, monospace', color: getThemeColors().font, size: 10.5 },
+      xaxis: { gridcolor: getThemeColors().grid, tickangle: -25, tickfont: { family: 'IBM Plex Mono, monospace', size: 10 } },
+      yaxis: { title: 'Warm-Dust Evidence ΔBIC', gridcolor: getThemeColors().grid, zerolinecolor: getThemeColors().zero },
       legend: { orientation: 'h', y: 1.16, x: 0, font: { size: 10.5 } },
       shapes: [{ type: 'line', x0: -0.5, x1: gold.length - 0.5, y0: 10, y1: 10, line: { color: '#10B981', width: 1.2, dash: 'dash' } }],
       annotations: auditAnn
@@ -2288,29 +2183,29 @@
     const lcAnn = [];
     if (lcMode === 'fold' && is2061) {
       lcShapes.push({ type: 'rect', x0: -0.12, x1: 0.12, y0: 0, y1: 1, yref: 'paper', fillcolor: 'rgba(244,63,94,0.12)', line: { width: 0 } });
-      lcAnn.push({ x: 0, y: 0.05, yref: 'paper', text: '97.8% faint bins within |φ| ≤ 0.12 · R = 0.976 · Next n=4: Feb–May 2028', showarrow: false, font: { family: 'JetBrains Mono, monospace', size: 10, color: '#FDA4AF' } });
+      lcAnn.push({ x: 0, y: 0.05, yref: 'paper', text: '97.8% faint bins within |φ| ≤ 0.12 · R = 0.976 · Next n=4: Feb–May 2028', showarrow: false, font: { family: 'IBM Plex Mono, monospace', size: 10, color: '#FDA4AF' } });
     } else if (lcMode === 'ts' && sid === '2536139400439072384') {
       lcShapes.push({ type: 'line', x0: 58671.17, x1: 58671.17, y0: 0, y1: 1, yref: 'paper', line: { color: '#F59E0B', width: 1.5, dash: 'dash' } });
-      lcAnn.push({ x: 58671.17, y: 0.92, yref: 'paper', xanchor: 'left', text: ' MJD 58671.17 · A_W1/A_r = 0.257 (4–6× ISM)', showarrow: false, font: { family: 'JetBrains Mono, monospace', size: 10, color: '#FCD34D' } });
+      lcAnn.push({ x: 58671.17, y: 0.92, yref: 'paper', xanchor: 'left', text: ' MJD 58671.17 · A_W1/A_r = 0.257 (4–6× ISM)', showarrow: false, font: { family: 'IBM Plex Mono, monospace', size: 10, color: '#FCD34D' } });
     } else if (lcMode === 'ts' && sid === '5540986034983495040') {
       lcShapes.push({ type: 'line', x0: 58834.5, x1: 58834.5, y0: 0, y1: 1, yref: 'paper', line: { color: '#A855F7', width: 1.5, dash: 'dash' } });
-      lcAnn.push({ x: 58834.5, y: 0.93, yref: 'paper', xanchor: 'left', text: ' MJD ~58834 · Seesaw: Opt -1.58m / W1-W2 +0.53–0.72m', showarrow: false, font: { family: 'JetBrains Mono, monospace', size: 9.8, color: '#E9D5FF' } });
+      lcAnn.push({ x: 58834.5, y: 0.93, yref: 'paper', xanchor: 'left', text: ' MJD ~58834 · Seesaw: Opt -1.58m / W1-W2 +0.53–0.72m', showarrow: false, font: { family: 'IBM Plex Mono, monospace', size: 9.8, color: '#E9D5FF' } });
     }
 
     document.getElementById('lc-panel-title').textContent = 'Gaia DR4 ' + sid + (lcMode === 'fold' ? ' — Phase-Folded Dimming Curve' : (isW2 ? ' — Southern Multi-Archive Dimming Curve' : ' — Multi-Archive Dimming Curve'));
     Plotly.react('plot-lc', lcTraces, {
       margin: { t: 18, r: 16, b: 46, l: 54 },
-      paper_bgcolor: '#0B1019', plot_bgcolor: '#0B1019',
-      font: { family: 'Inter, sans-serif', color: '#CBD5E1', size: 11 },
+      paper_bgcolor: getThemeColors().paperBg, plot_bgcolor: getThemeColors().plotBg,
+      font: { family: 'IBM Plex Mono, monospace', color: getThemeColors().font, size: 10.5 },
       xaxis: {
         title: (lcMode === 'fold' && P) ? ('Orbital Phase (P = ' + P.toFixed(1) + ' d, T0 = ' + T0.toFixed(1) + ')') : 'Modified Julian Date (MJD)',
-        gridcolor: '#1C2536', zerolinecolor: '#334155',
+        gridcolor: getThemeColors().grid, zerolinecolor: getThemeColors().zero,
         range: lcMode === 'fold' ? [-0.52, 0.52] : undefined
       },
       yaxis: {
         title: 'Relative Δm (mag, fainter down / brighter up)',
         autorange: 'reversed',
-        gridcolor: '#1C2536', zerolinecolor: '#334155'
+        gridcolor: getThemeColors().grid, zerolinecolor: getThemeColors().zero
       },
       legend: { orientation: 'h', y: 1.15, x: 0, font: { size: 10.5 } },
       shapes: lcShapes, annotations: lcAnn
@@ -2358,7 +2253,7 @@
     if (bbX.length) {
       sedTraces.push({
         x: bbX, y: bbY, text: bbT, mode: 'markers+text', textposition: 'top center',
-        textfont: { family: 'JetBrains Mono, monospace', size: 10, color: '#6EE7B7' },
+        textfont: { family: 'IBM Plex Mono, monospace', size: 10, color: '#6EE7B7' },
         name: 'Deblended 2MASS + CatWISE2020',
         marker: { color: '#10B981', size: 9.5, symbol: 'diamond', line: { color: '#05070B', width: 1.3 } }
       });
@@ -2370,18 +2265,18 @@
       { type: 'rect', x0: 4.20, x1: 4.34, y0: 0, y1: 1, yref: 'paper', fillcolor: 'rgba(16,185,129,0.11)', line: { width: 0 } }
     ];
     const sedAnn = [
-      { x: Math.log10(3.05), y: 0.96, yref: 'paper', text: 'H2O ' + fmt(raw.z_305, 1, true) + 'σ', showarrow: false, font: { family: 'JetBrains Mono, monospace', size: 9.5, color: '#7DD3FC' } },
-      { x: Math.log10(3.29), y: 0.87, yref: 'paper', text: 'PAH ' + fmt(raw.z_pah_329, 1, true) + 'σ' + (sid === '5525357782860223232' ? ' (ISM!)' : ''), showarrow: false, font: { family: 'JetBrains Mono, monospace', size: 9.5, color: sid === '5525357782860223232' ? '#F43F5E' : '#FCD34D' } },
-      { x: Math.log10(4.27), y: 0.96, yref: 'paper', text: 'CO2 ' + fmt(raw.z_427, 1, true) + 'σ', showarrow: false, font: { family: 'JetBrains Mono, monospace', size: 9.5, color: '#6EE7B7' } }
+      { x: Math.log10(3.05), y: 0.96, yref: 'paper', text: 'H2O ' + fmt(raw.z_305, 1, true) + 'σ', showarrow: false, font: { family: 'IBM Plex Mono, monospace', size: 9.5, color: '#7DD3FC' } },
+      { x: Math.log10(3.29), y: 0.87, yref: 'paper', text: 'PAH ' + fmt(raw.z_pah_329, 1, true) + 'σ' + (sid === '5525357782860223232' ? ' (ISM!)' : ''), showarrow: false, font: { family: 'IBM Plex Mono, monospace', size: 9.5, color: sid === '5525357782860223232' ? '#F43F5E' : '#FCD34D' } },
+      { x: Math.log10(4.27), y: 0.96, yref: 'paper', text: 'CO2 ' + fmt(raw.z_427, 1, true) + 'σ', showarrow: false, font: { family: 'IBM Plex Mono, monospace', size: 9.5, color: '#6EE7B7' } }
     ];
 
     document.getElementById('sed-panel-title').textContent = 'Gaia DR4 ' + sid + ' — SPHEREx DR1 & Deblended IR SED';
     Plotly.react('plot-sed', sedTraces, {
       margin: { t: 18, r: 16, b: 46, l: 58 },
-      paper_bgcolor: '#0B1019', plot_bgcolor: '#0B1019',
-      font: { family: 'Inter, sans-serif', color: '#CBD5E1', size: 11 },
-      xaxis: { title: 'Wavelength λ (μm)', type: 'log', gridcolor: '#1C2536' },
-      yaxis: { title: 'Flux Density F_ν (mJy)', type: 'log', gridcolor: '#1C2536' },
+      paper_bgcolor: getThemeColors().paperBg, plot_bgcolor: getThemeColors().plotBg,
+      font: { family: 'IBM Plex Mono, monospace', color: getThemeColors().font, size: 10.5 },
+      xaxis: { title: 'Wavelength λ (μm)', type: 'log', gridcolor: getThemeColors().grid },
+      yaxis: { title: 'Flux Density F_ν (mJy)', type: 'log', gridcolor: getThemeColors().grid },
       legend: { orientation: 'h', y: 1.13, x: 0 },
       shapes: sedShapes, annotations: sedAnn
     }, { responsive: true, displaylogo: false });
@@ -2673,6 +2568,11 @@
    * BOOTSTRAP
    * ===================================================================== */
   async function boot() {
+    let savedTheme = 'dark';
+    try { savedTheme = localStorage.getItem('nihan_dipper_theme') || 'dark'; } catch (_) {}
+    applyTheme(savedTheme);
+    const thBtn = document.getElementById('themeToggle');
+    if (thBtn) thBtn.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
     try {
       const resp = await fetch('data/eclipse_ice_v1.json', { cache: 'no-store' });
       if (!resp.ok) throw new Error('HTTP ' + resp.status + ' loading data/eclipse_ice_v1.json');

@@ -1,14 +1,15 @@
 {
-  "title": "Project Eclipse-Ice (v2.0-allsky): All-Sky Gaia DR4, Multi-Archive Time-Domain, and NASA SPHEREx DR1 Census of Circumstellar Disk Dippers and Catalog Refutations",
+  "title": "Project Eclipse-Ice (v2.1-final): All-Sky Gaia DR4, Multi-Archive Time-Domain, and NASA SPHEREx DR1 Characterization of Circumstellar Disk Dippers and Catalog Refutations",
   "upload_type": "software",
-  "description": "Reproducible code, strict RFC-8259 JSON data tables, high-DPI proof plates, interactive 3D WebGL observatory, and RNAAS manuscript draft for Project Eclipse-Ice (v2.0-allsky): an all-sky 7-gate audit of 12 Gaia DR4 + ZTF DR23 / SkyMapper DR4 / MAST TESS / NEOWISE-R + SPHEREx DR1 GOLD circumstellar disk dippers and giant-variable catalog refutations across both hemispheres, plus a frozen SHA-256-locked 60/40 Computational Discovery dipper benchmark.",
+  "description": "Reproducible pipelines, strict RFC-8259 JSON data tables, high-resolution proof plates, interactive WebGL observatory, and AASTeX RNAAS manuscript package for Project Eclipse-Ice (v2.1-final): an all-sky seven-gate audit of 12 Gaia DR4 + ZTF DR23 / SkyMapper DR4 / MAST TESS / NEOWISE-R + SPHEREx DR1 (0.75-5.0 um) circumstellar disk dippers and giant-variable catalog refutations across both hemispheres, alongside a SHA-256-locked 60/40 dipper benchmark.",
   "creators": [
     {
       "name": "Dhakad, Naman",
-      "affiliation": "Independent Researcher (nihan-dipper-lab)"
+      "affiliation": "Independent Researcher, India",
+      "orcid": "0009-0006-8490-6169"
     }
   ],
-  "version": "2.0-allsky",
+  "version": "2.1-final",
   "license": "MIT",
   "access_right": "open",
   "keywords": [
@@ -56,5 +57,5 @@
       "scheme": "doi"
     }
   ],
-  "notes": "Strictly excludes any modifications to the locked 60/40 benchmark harness (harness/harness_lock.sha256, 5/5 SHA-256 verified). All JSON payloads comply with RFC-8259 (allow_nan=False)."
+  "notes": "Strictly excludes modifications to the locked 60/40 benchmark harness (harness/harness_lock.sha256, 5/5 SHA-256 verified). All JSON payloads comply with RFC-8259 (allow_nan=False)."
 }
